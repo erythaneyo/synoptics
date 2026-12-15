@@ -20,15 +20,23 @@
 [data-hs] { position: relative; }
 [data-hs]::after { content: ""; position: absolute; top: -5px; right: -5px; bottom: -5px; left: -5px; }
 
-/* progress marks in the header */
-.syn-mark { color: #bd8580; transition: color .6s ease; }
-.syn-mark.on { color: #f0b1a4; }
+/* the three latches, in the header: just brackets */
+#synMarks { margin: 4px 0 0; line-height: 1; }
+.syn-mark { font-family: "Courier New", monospace; font-size: 11px; color: #6c3c3f; transition: color 1.4s ease; }
+.syn-mark b { font-weight: normal; display: inline-block; transition: transform .18s ease; }
+.syn-mark u { text-decoration: none; display: inline-block; width: 0; overflow: hidden; vertical-align: bottom; transition: width .16s ease; }
+.syn-mark.on { color: #a2706b; }
+.syn-mark.on u { width: .62em; }
+.syn-mark.on b:first-child { transform: translateX(1px); }
+.syn-mark.on b:last-child { transform: translateX(-1px); }
+.syn-mark.flash { color: #f6d2c6; transition: color .05s; }
+
+.syn-hint { color: #9a6b66; line-height: 1.9; }
 
 #synBioCanvas { position: fixed; top: 0; left: 0; display: block; pointer-events: none; z-index: 900; }
 
-/* the cork has no handle: the grab area sits on the cork itself */
 #synBioGrip {
-    position: fixed; left: 0; top: 0; width: 120px; height: 120px; margin: -60px 0 0 -60px;
+    position: fixed; left: 0; top: 0; width: 96px; height: 96px; margin: -48px 0 0 -48px;
     z-index: 901; background: transparent; pointer-events: none; touch-action: none;
     user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
 }
@@ -80,83 +88,83 @@ html.syn-bio-door .site-container { visibility: hidden; }
     100% { opacity: 0; transform: perspective(900px) rotateY(-78deg); }
 }
 
-/* =========================================================
-   lock bar: plain mechanical steel at the top of the PAGE.
-   Nothing shows until the first correct input. Then a chain drops
-   in at the right edge and the three locks slide out of the top.
-   ========================================================= */
-.site-container{transition:margin-top 1.6s cubic-bezier(.3,.7,.2,1)}
-html.syn-locks .site-container{margin-top:110px}
-#synMarks{transition:opacity 1s}
-html:not(.syn-locks) #synMarks{opacity:0}
+/* The lock mechanism (appears with the first correct lock) */
+#synGate {
+    position: fixed; top: 0; right: 0; bottom: 0; width: 44px; z-index: 880; pointer-events: none;
+    transform: translateX(140%); transition: transform .55s cubic-bezier(.2,.9,.25,1);
+}
+#synGate.in { transform: translateX(0); }
+#synGate.shake { animation: synRailShake .35s linear; }
+#synGate.strain { animation: synRailStrain .12s linear infinite; }
 
-#synGate,#synChain{display:none}
-html.syn-locks #synGate{display:flex}
-html.syn-chain #synChain{display:block}
+.syn-gate-rail {
+    position: absolute; inset: 0;
+    background:
+        radial-gradient(circle at 9px 16px, #80776b 0 2px, transparent 3px) 0 0 / 44px 56px,
+        radial-gradient(circle at 35px 16px, #80776b 0 2px, transparent 3px) 0 0 / 44px 56px,
+        linear-gradient(90deg, #0d0a09, #2c2622 20%, #3b332e 52%, #150f0d);
+    box-shadow: -8px 0 16px rgba(0,0,0,.65), inset 2px 0 0 rgba(255,220,190,.1);
+}
+.syn-gate-panel {
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(to bottom, #2a2420 0, #342d28 28px, #120e0c 29px, #120e0c 32px);
+    box-shadow: inset 0 -6px 12px rgba(0,0,0,.6);
+    transition: transform 1.4s cubic-bezier(.55,0,1,.45);
+}
+.syn-gate-panel.open { transform: translateY(-104%); }
 
-#synGate{position:absolute;top:0;left:0;right:0;height:84px;z-index:50;box-sizing:border-box;padding-right:50px;
-  justify-content:space-evenly;align-items:center;
-  transform:translateY(-110%);transition:transform 1.6s cubic-bezier(.3,.8,.3,1);
-  background:linear-gradient(180deg,#4a4540,#2a2622 60%,#1c1916);
-  border-bottom:4px solid #0d0b09;
-  box-shadow:0 8px 20px rgba(0,0,0,.8),inset 0 2px 0 #6a6258}
-#synGate.in{transform:none}
-#synGate.lifted{transform:translateY(-130%);transition:transform 2s cubic-bezier(.6,0,.8,.5)}
-#synGate.alarm{animation:synAlarm .5s steps(1) 3}
-#synGate.alarm.long{animation-iteration-count:infinite}
-@keyframes synAlarm{
-  0%,100%{box-shadow:0 8px 20px rgba(0,0,0,.8),inset 0 2px 0 #6a6258}
-  50%{box-shadow:0 8px 20px rgba(0,0,0,.8),0 0 30px 6px rgba(190,40,30,.7),inset 0 2px 0 #6a6258}}
+.syn-lock {
+    position: absolute; left: -14px; width: 58px; height: 30px; margin-top: -15px; overflow: hidden;
+    border-radius: 3px; border: 1px solid #0b0807; background: linear-gradient(#62564a, #2e2822);
+    box-shadow: 0 3px 7px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,232,200,.16);
+}
+.syn-pin {
+    position: absolute; top: 10px; left: 8px; width: 34px; height: 9px; border-radius: 5px;
+    background: linear-gradient(#e6dcc4, #85796a 55%, #3a332b);
+    transform: translateX(52px); transition: transform .24s cubic-bezier(.3,1.6,.5,1);
+}
+.syn-lock.on .syn-pin { transform: translateX(0); }
+.syn-led {
+    position: absolute; right: 7px; top: 12px; width: 6px; height: 6px; border-radius: 50%;
+    background: #2a120e; transition: background .2s, box-shadow .2s;
+}
+.syn-lock.on .syn-led { background: #ff5a3c; box-shadow: 0 0 8px 2px rgba(255,90,60,.8); }
 
-/* one lock: a steel plate, a slot, a bolt, a lamp */
-.lk{position:relative;flex:none;width:120px;height:52px;border-radius:4px;border:2px solid #0d0b09;
-  background:linear-gradient(#5a544d,#38332e 55%,#26221f);
-  box-shadow:inset 0 1px 0 #8a8178,inset 0 -2px 4px #000,0 3px 6px rgba(0,0,0,.7)}
-.lk::before{content:"";position:absolute;inset:3px;pointer-events:none;
-  background:
-    radial-gradient(circle at 4px 4px,#a0978b 0 1.4px,#17130f 2px,transparent 2.6px) left top/9px 9px no-repeat,
-    radial-gradient(circle at 4px 4px,#a0978b 0 1.4px,#17130f 2px,transparent 2.6px) right top/9px 9px no-repeat,
-    radial-gradient(circle at 4px 4px,#a0978b 0 1.4px,#17130f 2px,transparent 2.6px) left bottom/9px 9px no-repeat,
-    radial-gradient(circle at 4px 4px,#a0978b 0 1.4px,#17130f 2px,transparent 2.6px) right bottom/9px 9px no-repeat}
-.lk .slot{position:absolute;left:14px;right:34px;top:16px;height:16px;overflow:hidden;background:#050403;
-  border:2px solid #6a6258;box-shadow:inset 0 3px 5px #000}
-.lk .bolt{position:absolute;top:1px;bottom:1px;left:-44px;width:60px;
-  background:
-    repeating-linear-gradient(90deg,transparent 0 7px,rgba(0,0,0,.3) 7px 8px),
-    linear-gradient(#bdb4a8,#7a7268 45%,#4a443d 55%,#2e2a26)}
-.lk .led{position:absolute;right:10px;top:18px;width:12px;height:12px;border-radius:50%;
-  background:#3a1010;border:2px solid #0d0b09;box-shadow:0 0 0 2px #4a423b;transition:background .3s,box-shadow .3s}
-.lk.lit .led{background:#ff6a50;box-shadow:0 0 0 2px #4a423b,0 0 10px 3px #e0402c}
-/* slow, accelerating like a heavy weight, then a hard stop and a small recoil */
-.lk.go .bolt{animation:synBolt 1.6s linear .4s forwards}
-@keyframes synBolt{
-  0%{transform:translateX(0);animation-timing-function:cubic-bezier(.65,.05,.92,.5)}
-  82%{transform:translateX(52px);animation-timing-function:ease-out}
-  90%{transform:translateX(48px);animation-timing-function:ease-in}
-  100%{transform:translateX(52px)}}
-.lk.slam{animation:synSlam .5s ease-out}
-.lk.strain{animation:synRumble .08s linear infinite}
-.lk.jam{animation:synJam .5s linear}
-@keyframes synSlam{0%{transform:none}20%{transform:translateY(3px)}45%{transform:translateY(-1px)}100%{transform:none}}
-@keyframes synRumble{0%,100%{transform:translate(0,0)}25%{transform:translate(1px,-1px)}50%{transform:translate(-1px,1px)}75%{transform:translate(1px,1px)}}
-@keyframes synJam{0%,100%{transform:none}20%{transform:translate(-3px,0)}40%{transform:translate(3px,0)}60%{transform:translate(-2px,0)}80%{transform:translate(2px,0)}}
+/* something behind the page, seen through the gap as it is hauled up */
+#synGap {
+    position: fixed; left: 0; right: 0; top: 0; height: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(to bottom, #10020a 0, #3c0912 62%, rgba(60,9,18,0));
+    transition: height .5s ease-out;
+}
 
-/* the chain: iron, fixed to the right edge, links pay out as you scroll */
-#synChain{position:fixed;right:10px;top:0;bottom:0;width:24px;z-index:49;pointer-events:none;
-  background-repeat:repeat-y;background-size:100% auto;filter:drop-shadow(2px 0 2px rgba(0,0,0,.7))}
-#synChain.taut{animation:synTaut .09s linear infinite}
-#synChain.violent{animation:synTautHard .05s linear infinite}
-#synChain.drop{animation:synChainDrop .3s cubic-bezier(.5,0,1,.6) forwards}
-#synChain.snap{animation:none;opacity:0;transition:transform 1.1s cubic-bezier(.5,0,.9,.5),opacity 1.1s;
-  transform:translateY(130vh) rotate(10deg)}
-@keyframes synTaut{0%,100%{transform:translateX(0)}50%{transform:translateX(1px)}}
-@keyframes synTautHard{0%,100%{transform:translateX(-2px)}50%{transform:translateX(3px)}}
-@keyframes synChainDrop{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes synRailShake {
+    0% { transform: translate(0,0); } 20% { transform: translate(-3px,2px); } 40% { transform: translate(2px,-2px); }
+    60% { transform: translate(-2px,1px); } 100% { transform: translate(0,0); }
+}
+@keyframes synRailStrain {
+    0% { transform: translate(0,0); } 25% { transform: translate(-1.5px,1px); } 50% { transform: translate(1px,-1px); }
+    75% { transform: translate(-1px,-1.5px); } 100% { transform: translate(0,0); }
+}
 
-@media(max-width:520px){
-  html.syn-locks .site-container{margin-top:96px}
-  #synGate{height:72px}
-  .lk{zoom:.8}
+/* The global stylesheet switches off all motion for reduced-motion users.
+   The lock mechanism and the door are the point of this page, so they keep their motion. */
+@media (prefers-reduced-motion: reduce) {
+    #synGate { transition: transform .55s cubic-bezier(.2,.9,.25,1) !important; }
+    #synGate.shake { animation: synRailShake .35s linear !important; }
+    #synGate.strain { animation: synRailStrain .12s linear infinite !important; }
+    .syn-gate-panel { transition: transform 1.4s cubic-bezier(.55,0,1,.45) !important; }
+    .syn-pin { transition: transform .24s cubic-bezier(.3,1.6,.5,1) !important; }
+    .syn-led { transition: background .2s, box-shadow .2s !important; }
+    #synGap { transition: height .5s ease-out !important; }
+    .syn-mark { transition: color 1.4s ease !important; }
+    .syn-mark.flash { transition: color .05s !important; }
+    .syn-mark b { transition: transform .18s ease !important; }
+    .syn-mark u { transition: width .16s ease !important; }
+    #synDoorScene { transition: opacity 3s ease !important; }
+    #synDoorGlow { transition: opacity 2.6s ease-in !important; }
+    #synDoor { animation: synDoorBreath 6s ease-in-out infinite !important; }
+    #synDoor.opening { animation: synDoorOpen 3s ease-in forwards !important; }
+    #synKnobLayer .house-door-knob.knob-turning { animation: synKnobTurn .65s ease forwards !important; }
 }
 
     </style>
@@ -177,7 +185,7 @@ html.syn-chain #synChain{display:block}
 
         <p class="small-text">VISITOR RECORDS AND CORRESPONDENCE</p>
 
-        <p class="small-text" id="synMarks" aria-hidden="true">LOCKS: <span class="syn-mark">[ ]</span> <span class="syn-mark">[ ]</span> <span class="syn-mark">[ ]</span></p>
+        <p class="small-text" id="synMarks" aria-hidden="true"><span class="syn-mark"><b>[</b><u>x</u><b>]</b></span><span class="syn-mark"><b>[</b><u>x</u><b>]</b></span><span class="syn-mark"><b>[</b><u>x</u><b>]</b></span></p>
 
     </header>
 
@@ -250,6 +258,13 @@ html.syn-chain #synChain{display:block}
 
             <p class="small-text">
                 Messages are stored locally in your browser.
+            </p>
+
+            <p class="small-text syn-hint">
+                Three things in this book are latched. Open them in the order you meet them.<br>
+                A sentence that stops short: begin with the word it stopped on.<br>
+                Someone signed with no name, only a mark. Press the mark.<br>
+                The last line is shy. Stay near it, and one letter will be louder than the rest.
             </p>
 
         </section>
@@ -513,12 +528,6 @@ html.syn-chain #synChain{display:block}
 </div>
 
 
-<!-- LOCK BAR: nothing here is visible until the first correct input.
-     The three locks and the chain are built by the script below. -->
-<div id="synGate" aria-hidden="true"></div>
-<div id="synChain" aria-hidden="true"></div>
-
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="./script.js"></script>
 <script>
@@ -537,7 +546,9 @@ html.syn-chain #synChain{display:block}
     };
 
     var TAU = Math.PI * 2, K = 26;
-    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    /* Set to true to make the sequence skip its animations for people who ask their OS for reduced motion. */
+    var RESPECT_REDUCED_MOTION = false;
+    var reduce = RESPECT_REDUCED_MOTION && !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
     function mulberry(a) {
         return function () {
@@ -568,6 +579,304 @@ html.syn-chain #synChain{display:block}
         var u = gt / CFG.growSeconds;
         return clamp(.26 * ss(u / .16) + .30 * ss((u - .22) / .20) +
                      .24 * ss((u - .52) / .18) + .20 * ss((u - .76) / .24), 0, 1);
+    }
+
+    /* ---------------- audio: everything is synthesized, nothing is loaded ---------------- */
+
+    var AU = (function () {
+        var ac = null, master = null, noiseBuf = null, brownBuf = null, flesh = null, st = null;
+        var beatTimer = 0, sqTimer = 0, drainTimer = 0;
+
+        function ensure() {
+            if (ac) { if (ac.state === 'suspended' && ac.resume) ac.resume(); return true; }
+            var C = window.AudioContext || window.webkitAudioContext;
+            if (!C) return false;
+            try { ac = new C(); } catch (e) { ac = null; return false; }
+            var comp = ac.createDynamicsCompressor();
+            comp.threshold.value = -16; comp.ratio.value = 6;
+            master = ac.createGain(); master.gain.value = .75;
+            master.connect(comp); comp.connect(ac.destination);
+            var n = ac.sampleRate * 2, i, w, last = 0;
+            noiseBuf = ac.createBuffer(1, n, ac.sampleRate); brownBuf = ac.createBuffer(1, n, ac.sampleRate);
+            var d1 = noiseBuf.getChannelData(0), d2 = brownBuf.getChannelData(0);
+            for (i = 0; i < n; i++) { w = Math.random() * 2 - 1; d1[i] = w; last = (last + .02 * w) / 1.02; d2[i] = last * 3.5; }
+            return true;
+        }
+
+        /* an oscillator with a gliding pitch, optional filter, and a percussive envelope */
+        function voice(type, f0, f1, dur, vol, delay, ftype, ff0, ff1, q) {
+            var t = ac.currentTime + (delay || 0), o = ac.createOscillator(), g = ac.createGain(), out = g;
+            o.type = type; o.frequency.setValueAtTime(f0, t);
+            if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(1, f1), t + dur);
+            g.gain.setValueAtTime(.0001, t);
+            g.gain.exponentialRampToValueAtTime(Math.max(.0002, vol), t + Math.min(.012, dur / 4));
+            g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+            if (ftype) {
+                var f = ac.createBiquadFilter(); f.type = ftype; f.Q.value = q || 1;
+                f.frequency.setValueAtTime(ff0, t); if (ff1) f.frequency.exponentialRampToValueAtTime(Math.max(1, ff1), t + dur);
+                o.connect(f); f.connect(g);
+            } else o.connect(g);
+            out.connect(master); o.start(t); o.stop(t + dur + .05);
+        }
+        function tone(type, f0, f1, dur, vol, delay) { voice(type, f0, f1, dur, vol, delay); }
+
+        function noise(buf, dur, ftype, f0, f1, q, vol, delay, att) {
+            var t = ac.currentTime + (delay || 0), s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+            s.buffer = buf; s.loop = true;
+            f.type = ftype; f.Q.value = q || 1; f.frequency.setValueAtTime(f0, t);
+            if (f1) f.frequency.exponentialRampToValueAtTime(Math.max(1, f1), t + dur);
+            g.gain.setValueAtTime(.0001, t);
+            g.gain.exponentialRampToValueAtTime(Math.max(.0002, vol), t + (att || .005));
+            g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+            s.connect(f); f.connect(g); g.connect(master);
+            s.start(t, Math.random() * 1.4); s.stop(t + dur + .05);
+        }
+
+        function clunk(vol, pitch, delay) {
+            tone('sine', 110 * pitch, 44 * pitch, .3, .9 * vol, delay);
+            noise(noiseBuf, .07, 'highpass', 2200, null, .7, .5 * vol, delay);
+            noise(noiseBuf, .14, 'bandpass', 950, 480, 2, .35 * vol, delay);
+        }
+        function rattle(n, vol, delay, gap) {
+            for (var i = 0; i < n; i++) noise(noiseBuf, .035, 'bandpass', 2600 + Math.random() * 2600, null, 6, vol, (delay || 0) + i * gap);
+        }
+        function squelch(vol, delay) {
+            noise(noiseBuf, .2, 'bandpass', 480 + Math.random() * 700, 140, 5, vol, delay, .01);
+            tone('sine', 230, 85, .17, vol * .5, delay);
+        }
+
+        return {
+            lockOn: function (n) {
+                if (!ensure()) return;
+                if (n === 1) {                 /* a tumbler: small brass ticks, then a soft seat */
+                    tone('triangle', 1400, 1300, .05, .22, 0); tone('triangle', 1750, 1650, .05, .2, .07); tone('triangle', 1250, 1150, .06, .22, .14);
+                    clunk(.42, 1.35, .17);
+                } else if (n === 2) {          /* a deadbolt: the slide, then the throw */
+                    noise(noiseBuf, .22, 'bandpass', 700, 1800, 3, .14, 0, .02);
+                    clunk(.8, 1, .18); tone('sine', 300, 200, .12, .18, .2);
+                } else {                       /* the heavy latch, and a chain dropping */
+                    clunk(1.1, .8, 0); clunk(.9, .7, .2); rattle(14, .12, .12, .03);
+                }
+            },
+            bolt: function (i) { if (!ensure()) return; clunk(.55, 1 + i * .08, 0); rattle(3, .08, .04, .05); },
+            rail: function () {
+                if (!ensure()) return;
+                noise(noiseBuf, .35, 'bandpass', 400, 900, 2, .16, 0, .05); tone('sine', 60, 48, .4, .3, .1);
+            },
+            miss: function (had) {
+                if (!ensure()) return;
+                tone('sine', 130, 70, .18, .45, 0); noise(noiseBuf, .05, 'lowpass', 900, 400, 1, .3, 0);
+                if (had) {
+                    tone('square', 185, 182, .4, .1, .02); tone('square', 196, 192, .4, .09, .02);
+                    rattle(10, .14, .05, .04);
+                    tone('sine', 72, 28, .55, .85, .28); noise(brownBuf, .3, 'lowpass', 500, 200, 1, .5, .28);
+                }
+            },
+            groan: function () {
+                if (!ensure()) return;
+                voice('sawtooth', 58, 44, 2.2, .35, 0, 'lowpass', 160, 80, 1);
+                voice('sawtooth', 61, 47, 2.2, .25, 0, 'lowpass', 150, 80, 1);
+                noise(noiseBuf, 1.6, 'bandpass', 380, 620, 9, .07, .2, .5);
+                rattle(10, .06, .3, .16);
+            },
+            unlock: function (i) {
+                if (!ensure()) return;
+                clunk(.8, .9 + i * .05, 0);
+                noise(noiseBuf, .28, 'bandpass', 1600, 450, 3, .16, 0, .02);
+            },
+            thud: function () {
+                if (!ensure()) return;
+                tone('sine', 82, 26, .65, 1, 0); noise(brownBuf, .4, 'lowpass', 420, 160, 1, .8, 0, .005);
+                rattle(8, .08, .1, .05);
+            },
+            gateOpen: function () {
+                if (!ensure()) return;
+                noise(noiseBuf, 2.8, 'bandpass', 180, 2200, 1.2, .45, 0, .5);
+                noise(brownBuf, 3.4, 'lowpass', 320, 140, 1, .8, 0, .3);
+                tone('sine', 46, 30, 3, .55, 0);
+                rattle(14, .1, 0, .09);
+                for (var i = 0; i < 6; i++) squelch(.3, 1 + i * .35 + Math.random() * .2);
+            },
+            fleshStart: function () {
+                if (!ensure() || flesh) return;
+                var s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(), t = ac.currentTime;
+                s.buffer = brownBuf; s.loop = true; f.type = 'lowpass'; f.frequency.value = 200;
+                g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.55, t + 6);
+                s.connect(f); f.connect(g); g.connect(master); s.start(t);
+                flesh = { s: s, g: g };
+                beatTimer = setInterval(function () {
+                    tone('sine', 58, 38, .24, .7, 0); tone('sine', 54, 36, .22, .5, .17);
+                    noise(brownBuf, .12, 'lowpass', 260, 180, 1, .25, 0, .005);
+                }, 1150);
+                sqTimer = setInterval(function () { if (Math.random() < .65) squelch(.18 + Math.random() * .16, 0); }, 700);
+            },
+            fleshStop: function () {
+                clearInterval(beatTimer); clearInterval(sqTimer);
+                if (flesh && ac) {
+                    var fl = flesh; flesh = null;
+                    fl.g.gain.setTargetAtTime(0, ac.currentTime, .15);
+                    setTimeout(function () { try { fl.s.stop(); } catch (e) {} }, 900);
+                }
+            },
+            strain: function (q) {
+                if (!ac) return;
+                var t = ac.currentTime;
+                if (q > .03) {
+                    if (!st) {
+                        var o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+                        o.type = 'sawtooth'; o.frequency.value = 90; f.type = 'bandpass'; f.Q.value = 6; f.frequency.value = 400; g.gain.value = 0;
+                        var lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 6.5; lg.gain.value = 12;
+                        lfo.connect(lg); lg.connect(o.frequency);
+                        o.connect(f); f.connect(g); g.connect(master); o.start(t); lfo.start(t);
+                        st = { o: o, f: f, g: g, lfo: lfo, kill: 0 };
+                    }
+                    clearTimeout(st.kill); st.kill = 0;
+                    st.g.gain.setTargetAtTime(Math.min(.13, q * .15), t, .06);
+                    st.o.frequency.setTargetAtTime(80 + q * 160, t, .08);
+                    st.f.frequency.setTargetAtTime(320 + q * 800, t, .08);
+                } else if (st && !st.kill) {
+                    st.g.gain.setTargetAtTime(0, t, .08);
+                    var cur = st;
+                    st.kill = setTimeout(function () { try { cur.o.stop(); cur.lfo.stop(); } catch (e) {} if (st === cur) st = null; }, 600);
+                }
+            },
+            snap: function (q) {
+                if (!ensure()) return;
+                noise(noiseBuf, .09, 'bandpass', 2600, 1200, 3, .5, 0, .002);
+                tone('triangle', 420 + q * 300, 140, .16, .32, 0); squelch(.22, .03);
+            },
+            pop: function () {
+                if (!ensure()) return;
+                tone('sine', 75, 26, .7, 1, 0); noise(brownBuf, .5, 'lowpass', 700, 200, 1, .9, 0, .01);
+                noise(noiseBuf, .35, 'bandpass', 1200, 300, 1.5, .55, 0);
+                squelch(.7, .12); squelch(.5, .28); squelch(.4, .4); tone('sine', 200, 60, .7, .35, .15);
+            },
+            drain: function () {
+                if (!ensure()) return;
+                noise(noiseBuf, 9, 'bandpass', 1100, 130, 3, .5, .1, 1.5);
+                noise(brownBuf, 9.5, 'lowpass', 200, 90, 1, .7, 0, 2);
+                clearInterval(drainTimer);
+                drainTimer = setInterval(function () {
+                    tone('sine', 150 + Math.random() * 220, 70, .16, .14, 0);
+                    if (Math.random() < .5) squelch(.12, 0);
+                }, 230);
+                setTimeout(function () { clearInterval(drainTimer); }, 8600);
+            },
+            doorAppear: function () {
+                if (!ensure()) return;
+                voice('sawtooth', 64, 58, 1.8, .07, 0, 'lowpass', 180, 120, 1);
+                noise(noiseBuf, 1.6, 'bandpass', 230, 330, 10, .08, .2, .4);
+                tone('sine', 1250, 900, .14, .08, 1.2);
+            },
+            knob: function () {
+                if (!ensure()) return;
+                rattle(6, .1, 0, .05); tone('triangle', 390, 300, .35, .14, .02);
+                noise(noiseBuf, .04, 'highpass', 3000, null, .7, .4, .45);
+            },
+            doorOpen: function () {
+                if (!ensure()) return;
+                voice('sawtooth', 130, 290, 1.9, .08, 0, 'bandpass', 700, 900, 5);
+                noise(noiseBuf, 2.6, 'bandpass', 200, 2000, 1, .32, 0, .8);
+                [220, 277, 330].forEach(function (fq, i) {
+                    var t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+                    o.type = 'sine'; o.frequency.value = fq;
+                    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.05, t + 2); g.gain.linearRampToValueAtTime(.0001, t + 3);
+                    o.connect(g); g.connect(master); o.start(t + i * .05); o.stop(t + 3.1);
+                });
+            }
+        };
+    })();
+
+    /* ---------------- the lock mechanism ---------------- */
+
+    var L = { n: 0, built: false, gate: null, panel: null, locks: null, gap: null, lift: 0 };
+    var LIFT = [0, 4, 9, 15];
+
+    function lockBuild() {
+        if (L.built) return;
+        L.built = true;
+        container = document.querySelector('.site-container');
+        var g = document.createElement('div');
+        g.id = 'synGate'; g.setAttribute('aria-hidden', 'true');
+        g.innerHTML = '<div class="syn-gate-rail"></div><div class="syn-gate-panel"></div>' +
+            ['22%', '50%', '78%'].map(function (top) {
+                return '<div class="syn-lock" style="top:' + top + '"><i class="syn-pin"></i><i class="syn-led"></i></div>';
+            }).join('');
+        document.body.appendChild(g);
+        L.gate = g; L.panel = g.querySelector('.syn-gate-panel'); L.locks = g.querySelectorAll('.syn-lock');
+        L.gap = document.createElement('div'); L.gap.id = 'synGap'; L.gap.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(L.gap);
+    }
+
+    function setLift(px, tr) {
+        L.lift = px;
+        if (container) {
+            container.style.setProperty('transition', tr || 'transform .55s cubic-bezier(.2,.9,.25,1.2)', 'important');
+            container.style.transform = px ? 'translate3d(0,' + (-px) + 'px,0)' : '';
+        }
+        if (L.gap) L.gap.style.height = px ? (px + 70) + 'px' : '0';
+    }
+
+    function jolt(a) {
+        if (!container || !container.animate || reduce) return;
+        var y = -L.lift;
+        function f(dx, dy) { return 'translate3d(' + dx + 'px,' + (y + dy) + 'px,0)'; }
+        container.animate([{ transform: f(0, 0) }, { transform: f(a * .3, a) }, { transform: f(-a * .3, -a * .6) },
+                           { transform: f(a * .2, a * .3) }, { transform: f(0, 0) }], { duration: 320 });
+    }
+
+    function shakeGate() {
+        if (!L.gate) return;
+        L.gate.classList.remove('shake'); void L.gate.offsetWidth; L.gate.classList.add('shake');
+    }
+
+    /* A correct lock is almost nothing: a tick, a bracket closing, the page creaking up a hair.
+       Only the third reveals what the first two were holding. */
+    function lockOn(n) {
+        if (!container) container = document.querySelector('.site-container');
+        L.n = n;
+        AU.lockOn(n);
+        setLift(LIFT[n]); jolt(1.5 + n * 1.2);
+        if (n < 3) return;
+        lockBuild();
+        L.gate.classList.add('in'); AU.rail();
+        setTimeout(function () {                       /* all three bolts were already driven home */
+            for (var i = 0; i < 3; i++) (function (i) {
+                setTimeout(function () { L.locks[i].classList.add('on'); AU.bolt(i); }, i * 140);
+            })(i);
+            setTimeout(function () { setLift(120); jolt(10); shakeGate(); finale(); }, 520);
+        }, 520);
+    }
+
+    /* a wrong click: a dull thud; if progress is lost the page settles back and the latches open */
+    function lockMiss(had) {
+        AU.miss(!!had);
+        if (!had) return;
+        L.n = 0;
+        if (!container) container = document.querySelector('.site-container');
+        setLift(0, 'transform .3s cubic-bezier(.6,0,1,.8)');
+        setTimeout(function () { jolt(4); }, 300);
+    }
+
+    /* the third lock: strain, bolts release, the page drops, the flood gate lifts */
+    function finale() {
+        AU.groan();
+        L.gate.classList.add('strain');
+        setTimeout(function () {
+            L.gate.classList.remove('strain');
+            for (var i = 0; i < 3; i++) (function (i) {
+                setTimeout(function () { L.locks[i].classList.remove('on'); AU.unlock(i); shakeGate(); }, i * 380);
+            })(i);
+        }, 1900);
+        setTimeout(function () {
+            setLift(0, 'transform .28s cubic-bezier(.7,0,1,.7)');
+            setTimeout(function () { AU.thud(); jolt(14); }, 280);
+        }, 3100);
+        setTimeout(function () {
+            AU.gateOpen();
+            L.panel.classList.add('open');
+            emerge();
+        }, 3800);
     }
 
     /* ---------------- tissue texture ---------------- */
@@ -657,6 +966,10 @@ html.syn-chain #synChain{display:block}
             canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
             canvas.style.width = vw + 'px'; canvas.style.height = vh + 'px';
         }
+        if (grip) {
+            var gs = Math.max(90, Math.round(pr * 2.5));
+            grip.style.width = gs + 'px'; grip.style.height = gs + 'px'; grip.style.margin = (-gs / 2) + 'px 0 0 ' + (-gs / 2) + 'px';
+        }
         var ny = Math.ceil((vh + 160) / 16) + 1;
         fxs = new Float32Array(ny + 2); fys = new Float32Array(ny + 2);
         fullRect = new Path2D(); fullRect.rect(-80, -80, vw + 160, vh + 160);
@@ -670,6 +983,7 @@ html.syn-chain #synChain{display:block}
 
     function buildDom() {
         container = document.querySelector('.site-container');
+        if (container) container.style.setProperty('transition', 'none', 'important');
 
         canvas = document.createElement('canvas');
         canvas.id = 'synBioCanvas'; canvas.setAttribute('aria-hidden', 'true');
@@ -749,8 +1063,8 @@ html.syn-chain #synChain{display:block}
         function open() {
             if (leaving || !scene.classList.contains('ready')) return;
             leaving = true;
-            knob.classList.add('knob-turning');
-            setTimeout(function () { doorEl.classList.add('opening'); glow.classList.add('on'); }, 700);
+            knob.classList.add('knob-turning'); AU.knob();
+            setTimeout(function () { doorEl.classList.add('opening'); glow.classList.add('on'); AU.doorOpen(); }, 700);
             setTimeout(function () { window.location.assign(CFG.exitUrl); }, 3700);
         }
         scene.addEventListener('click', function (e) {
@@ -762,6 +1076,7 @@ html.syn-chain #synChain{display:block}
 
         requestAnimationFrame(function () { requestAnimationFrame(function () { scene.classList.add('on'); }); });
         setTimeout(function () { scene.classList.add('ready'); }, instant ? 400 : 3200);
+        setTimeout(AU.doorAppear, 900);
     }
 
     /* ---------------- fluids ---------------- */
@@ -782,45 +1097,70 @@ html.syn-chain #synChain{display:block}
     function paintPlug() {
         var i;
         ctx.save();
+        ctx.lineJoin = 'round';
+        fillEll(5, 9, 70, 70, [0, 'rgba(0,0,0,.62)', .7, 'rgba(10,0,4,.3)', 1, 'rgba(10,0,4,0)']);
 
-        fillEll(5, 9, 68, 68, [0, 'rgba(0,0,0,.6)', .7, 'rgba(10,0,4,.3)', 1, 'rgba(10,0,4,0)']);
+        /* flesh grown tight around the cork */
+        ctx.strokeStyle = 'rgba(120,28,44,.75)'; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(3, 6, 54, 0, TAU); ctx.stroke();
+        ctx.strokeStyle = 'rgba(244,170,176,.3)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(3, 6, 57, 3.4, 4.8); ctx.stroke();
 
-        /* fleshy collar the cork is wedged into */
-        ctx.strokeStyle = 'rgba(120,28,44,.7)'; ctx.lineWidth = 9; ctx.beginPath(); ctx.arc(3, 6, 53, 0, TAU); ctx.stroke();
-        ctx.strokeStyle = 'rgba(244,170,176,.3)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(3, 6, 55, 3.4, 4.8); ctx.stroke();
+        /* a hand-cut, slightly irregular outline */
+        function cut(x0, y0, rad, seed) {
+            ctx.beginPath();
+            for (var j = 0; j < 40; j++) {
+                var a = j / 40 * TAU, r = rad * (1 + .04 * Math.sin(a * 3 + seed) + .025 * Math.sin(a * 7 + seed * 2) + (speck[j].k - .5) * .05);
+                var qx = x0 + Math.cos(a) * r, qy = y0 + Math.sin(a) * r;
+                if (j === 0) ctx.moveTo(qx, qy); else ctx.lineTo(qx, qy);
+            }
+            ctx.closePath();
+        }
 
-        /* cork side wall (a cylinder seen slightly from above) */
-        var w = ctx.createRadialGradient(3, 6, 10, 0, 0, 52);
-        w.addColorStop(0, '#9a7442'); w.addColorStop(.8, '#6c4b26'); w.addColorStop(1, '#2f1d0e');
-        ctx.fillStyle = w; ctx.beginPath(); ctx.arc(3, 6, 50, 0, TAU); ctx.fill();
+        /* side wall */
+        var w = ctx.createRadialGradient(3, 6, 10, 3, 7, 52);
+        w.addColorStop(0, '#9a7442'); w.addColorStop(.8, '#6a4824'); w.addColorStop(1, '#2c1b0c');
+        ctx.fillStyle = w; cut(3, 7, 50, 1.3); ctx.fill();
 
-        /* cork top, with its pitted grain */
-        var c = ctx.createRadialGradient(-12, -14, 4, -2, -3, 48);
-        c.addColorStop(0, '#dcbb82'); c.addColorStop(.6, '#bd9558'); c.addColorStop(1, '#8a6532');
-        ctx.fillStyle = c; ctx.beginPath(); ctx.arc(-2, -3, 46, 0, TAU); ctx.fill();
+        /* top face */
+        var c = ctx.createRadialGradient(-12, -14, 4, -2, -3, 50);
+        c.addColorStop(0, '#e2c48c'); c.addColorStop(.55, '#c29a5e'); c.addColorStop(1, '#8c6634');
+        ctx.fillStyle = c; cut(-2, -3, 46, .4); ctx.fill();
+
+        ctx.save(); cut(-2, -3, 46, .4); ctx.clip();
         for (i = 0; i < speck.length; i++) {
             var sp = speck[i], sx = -2 + Math.cos(sp.a) * sp.d, sy = -3 + Math.sin(sp.a) * sp.d;
             ctx.fillStyle = sp.k < .6 ? 'rgba(70,42,20,.55)' : 'rgba(238,208,152,.5)';
             ctx.beginPath(); ctx.ellipse(sx, sy, sp.r * 1.3, sp.r, sp.a, 0, TAU); ctx.fill();
         }
-        ctx.strokeStyle = 'rgba(40,22,8,.6)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(-2, -3, 46, 0, TAU); ctx.stroke();
+        for (i = 0; i < 18; i++) {
+            var pp = speck[i], qx2 = -2 + Math.cos(pp.a * 1.7) * pp.d * .95, qy2 = -3 + Math.sin(pp.a * 1.7) * pp.d * .95;
+            ctx.fillStyle = 'rgba(52,30,14,.7)'; ctx.beginPath(); ctx.ellipse(qx2, qy2, 2 + pp.r * 1.2, 1.5 + pp.r, pp.a, 0, TAU); ctx.fill();
+            ctx.fillStyle = 'rgba(236,206,150,.35)'; ctx.beginPath(); ctx.arc(qx2 + 1, qy2 + 1.2, 1, 0, TAU); ctx.fill();
+        }
+        ctx.strokeStyle = 'rgba(48,26,10,.55)'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(-30, 6); ctx.quadraticCurveTo(-18, 2, -12, 12); ctx.quadraticCurveTo(-8, 18, -2, 16); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(20, -30); ctx.quadraticCurveTo(14, -18, 22, -10); ctx.stroke();
+        /* an ink stamp, like a vintner's mark */
+        ctx.save(); ctx.translate(-3, -2); ctx.rotate(-.22);
+        ctx.strokeStyle = 'rgba(78,20,18,.55)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, 21, 0, TAU); ctx.stroke();
+        ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(0, 0, 17, 0, TAU); ctx.stroke();
+        ctx.fillStyle = 'rgba(78,20,18,.62)'; ctx.font = 'bold 13px "Courier New", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('SYN', 0, 0);
+        ctx.restore();
+        ctx.restore();
 
-        /* wax seal poured over one side, dripping across the rim */
-        var wx = ctx.createLinearGradient(-6, -34, 42, 46);
-        wx.addColorStop(0, '#a82a36'); wx.addColorStop(.6, '#6e0f1c'); wx.addColorStop(1, '#3c0610');
-        ctx.fillStyle = wx; ctx.beginPath();
-        ctx.moveTo(8, -34); ctx.bezierCurveTo(36, -30, 50, -6, 42, 20); ctx.bezierCurveTo(38, 38, 16, 50, -6, 44);
-        ctx.bezierCurveTo(-18, 40, -8, 26, -4, 14); ctx.bezierCurveTo(0, 2, -6, -14, 8, -34); ctx.closePath(); ctx.fill();
-        ctx.strokeStyle = 'rgba(255,200,200,.45)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(10, -32); ctx.bezierCurveTo(32, -28, 46, -8, 41, 12); ctx.stroke();
-        ctx.fillStyle = '#6e0f1c';
-        [[30, 49, 5, 11], [14, 53, 4, 9], [46, 34, 4, 10]].forEach(function (d) {
-            ctx.beginPath(); ctx.ellipse(d[0], d[1], d[2], d[3], 0, 0, TAU); ctx.fill();
-            ctx.fillStyle = 'rgba(255,214,214,.55)'; ctx.beginPath(); ctx.arc(d[0] - 1.5, d[1] - 2, 1.4, 0, TAU); ctx.fill(); ctx.fillStyle = '#6e0f1c';
+        /* rim bevel */
+        ctx.strokeStyle = 'rgba(40,22,8,.6)'; ctx.lineWidth = 1.6; cut(-2, -3, 46, .4); ctx.stroke();
+        ctx.strokeStyle = 'rgba(244,222,170,.4)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(-2, -3, 43, 3.4, 4.6); ctx.stroke();
+
+        /* slime running over the edge */
+        [[24, 42, 5, 12], [8, 47, 4, 9], [40, 28, 4, 10]].forEach(function (d) {
+            ctx.fillStyle = 'rgba(214,112,122,.5)'; ctx.beginPath(); ctx.ellipse(d[0], d[1], d[2], d[3], 0, 0, TAU); ctx.fill();
+            ctx.fillStyle = 'rgba(255,230,230,.55)'; ctx.beginPath(); ctx.arc(d[0] - 1.5, d[1] - 2, 1.4, 0, TAU); ctx.fill();
         });
 
-        /* slime film */
-        ctx.fillStyle = 'rgba(196,84,96,.14)'; ctx.beginPath(); ctx.arc(-2, -3, 46, 0, TAU); ctx.fill();
-        ctx.strokeStyle = 'rgba(255,232,232,.5)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(-2, -3, 41, 3.5, 4.5); ctx.stroke();
+        /* wet film */
+        ctx.fillStyle = 'rgba(196,84,96,.14)'; cut(-2, -3, 46, .4); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,232,232,.5)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(-2, -3, 40, 3.5, 4.5); ctx.stroke();
         ctx.restore();
     }
 
@@ -832,11 +1172,15 @@ html.syn-chain #synChain{display:block}
         ctx = sv;
     }
 
-    function drawPlug(x, y, scale, alpha) {
+    function drawPlug(x, y, scale, alpha, rot) {
         if (alpha <= .01) return;
         var k = pr * scale / 50;
         ctx.globalAlpha = clamp(alpha, 0, 1);
-        ctx.drawImage(plugSprite, x - 100 * k, y - 100 * k, 200 * k, 200 * k);
+        if (rot) {
+            ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+            ctx.drawImage(plugSprite, -100 * k, -100 * k, 200 * k, 200 * k);
+            ctx.restore();
+        } else ctx.drawImage(plugSprite, x - 100 * k, y - 100 * k, 200 * k, 200 * k);
         ctx.globalAlpha = 1;
     }
 
@@ -868,12 +1212,14 @@ html.syn-chain #synChain{display:block}
         S.snapQ = Math.max(S.snapQ, s.thr);
         var ax = hx + Math.cos(s.a) * pr * s.ra, ay = hy + Math.sin(s.a) * pr * s.ra;
         spawnDrops(6, (s.sx + ax) / 2, (s.sy + ay) / 2, 3.5, 1, 0);
+        AU.snap(S.q);
     }
 
     function pop() {
         var P = plugPos();
         S.popped = true; S.popT = S.rt; S.Hx = P.x; S.Hy = P.y;
-        S.fx = P.x; S.fy = P.y; S.fvx = S.dirx * 1; S.fvy = -2.5; S.fs = 1 + .3 * S.q;
+        S.fx = P.x; S.fy = P.y; S.fvx = S.dirx * 1.4; S.fvy = 0; S.fs = 1 + .3 * S.q; S.fs0 = S.fs;
+        S.fr = 0; S.fw = (Math.random() - .5) * .05;
         drag = null; S.dragging = false; grip.classList.remove('gripping', 'live');
         spawnDrops(110, P.x, P.y, 12, 2, 0);
         if (container) {
@@ -881,6 +1227,7 @@ html.syn-chain #synChain{display:block}
             container.style.transformOrigin = (P.x - rc.left) + 'px ' + (P.y - rc.top) + 'px';
         }
         document.documentElement.style.overflow = 'hidden';
+        AU.fleshStop(); AU.pop(); AU.drain();
         document.dispatchEvent(new CustomEvent('synoptics:extracted'));
     }
 
@@ -990,6 +1337,7 @@ html.syn-chain #synChain{display:block}
 
         S.gt += dt; S.rt += dt; S.t += dt * (reduce ? .12 : 1);
         var t = S.t, p = growth(S.gt), i, j, k;
+        if (L.gate && p > .99) { L.gate.remove(); if (L.gap) L.gap.remove(); L.gate = null; L.gap = null; }
 
         /* ---- plug physics (heavy: the pointer travels far, the plug barely moves) ---- */
         if (!S.popped) {
@@ -1010,6 +1358,7 @@ html.syn-chain #synChain{display:block}
         }
 
         var q = S.q, psc = 1 + .3 * q;
+        AU.strain(S.dragging && !S.popped ? S.q : 0);
         var tp = S.popped ? S.rt - S.popT : 0;
 
         /* ---- hole ---- */
@@ -1039,10 +1388,10 @@ html.syn-chain #synChain{display:block}
             if (sk.r < 4) sucks.splice(i, 1);
         }
 
-        /* ---- the freed plug: swells a little, then drops out the bottom ---- */
+        /* ---- the freed cork: swells a little, then drops ---- */
         if (S.popped) {
-            S.fx += S.fvx * f; S.fy += S.fvy * f; S.fvy += .35 * f;
-            S.fs = lerp(S.fs, (1 + .3 * S.q) * 1.4, 1 - Math.exp(-4 * dt));
+            S.fs = lerp(S.fs, S.fs0 * 1.14, 1 - Math.exp(-14 * dt));
+            if (S.rt - S.popT > .18) { S.fvy += .62 * f; S.fx += S.fvx * f; S.fy += S.fvy * f; S.fr += S.fw * f; }
         }
 
         /* ---- page: pushed, then drained (set directly, no document-wide style recalc) ---- */
@@ -1273,13 +1622,12 @@ html.syn-chain #synChain{display:block}
                 ctx.restore();
             }
 
-            /* the cork, lifted out of the membrane (after the pop it never fades,
-               it just falls out of the bottom of the screen) */
+            /* the cork, lifted out of the membrane */
             if (!S.popped) {
                 var P2 = plugPos();
                 drawPlug(P2.x, P2.y, psc, pv * lift);
-            } else if (S.fy < vh + pr * 4) {
-                drawPlug(S.fx, S.fy, S.fs, 1);
+            } else if (S.fy < vh + 140) {
+                drawPlug(S.fx, S.fy, S.fs, 1, S.fr);
             }
         }
 
@@ -1290,7 +1638,7 @@ html.syn-chain #synChain{display:block}
             ctx.beginPath(); ctx.ellipse(q2.x, q2.y, q2.s * .8, q2.s * (1 + Math.min(2, Math.abs(q2.vy) * .15)), 0, 0, TAU); ctx.fill();
         }
 
-        /* the grab area is centred on the cork itself */
+        /* the handle's hit area follows the ring */
         if (!S.popped) {
             var P3 = plugPos();
             grip.classList.toggle('live', p >= .985);
@@ -1321,7 +1669,7 @@ html.syn-chain #synChain{display:block}
         }
         S = { t: 0, rt: 0, gt: (opts.instant || reduce) ? CFG.growSeconds + 12 : 0,
               Dx: 0, Dy: 0, Mx: 0, My: 0, tx: 0, ty: 0, Dl: 0, q: 0, dirx: 0, diry: -1, snapQ: 0, dragging: false,
-              popped: false, popT: 0, Hx: 0, Hy: 0, fx: 0, fy: 0, fvx: 0, fvy: 0, fs: 1,
+              popped: false, popT: 0, Hx: 0, Hy: 0, fx: 0, fy: 0, fvx: 0, fvy: 0, fs: 1, fs0: 1, fr: 0, fw: 0,
               done: false, doorShown: false, push: 0, tilt: 0, lastTr: '' };
 
         if (opts.extracted) {
@@ -1341,11 +1689,12 @@ html.syn-chain #synChain{display:block}
         texPat = ctx.createPattern(tex, 'repeat');
         geom();
         bakePlug();
+        AU.fleshStart();
         last = performance.now();
         requestAnimationFrame(frame);
     }
 
-    window.SynopticsBiology = { emerge: emerge };
+    window.SynopticsBiology = { emerge: emerge, lockOn: lockOn, lockMiss: lockMiss };
 })();
 
 </script>
@@ -1494,12 +1843,22 @@ html.syn-chain #synChain{display:block}
         }
     }
 
+    var BASE_TITLE = document.title;
+
+    function flash(el) {
+        el.classList.add("flash");
+        setTimeout(function () { el.classList.remove("flash"); }, 140);
+    }
+
     function paintMarks() {
         var marks = document.querySelectorAll("#synMarks .syn-mark");
         for (var i = 0; i < marks.length; i++) {
-            marks[i].textContent = i < state.step ? "[x]" : "[ ]";
-            marks[i].className = i < state.step ? "syn-mark on" : "syn-mark";
+            var on = i < state.step, was = marks[i].classList.contains("on");
+            marks[i].classList.toggle("on", on);
+            if (on && !was) flash(marks[i]);
         }
+        // the tab quietly keeps count too
+        document.title = BASE_TITLE + (state.step ? " " + new Array(state.step + 1).join("\u00b7") : "");
     }
 
     // every visit starts fresh: clear anything saved by earlier versions
@@ -1507,269 +1866,15 @@ html.syn-chain #synChain{display:block}
     delete memory[SEQ_KEY];
     paintMarks();
 
-
-    /* ---------- audio (created on first click, so no autoplay block) ---------- */
-
-    var AC = null;
-    function ac() {
-        if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
-        if (AC && AC.state === 'suspended') AC.resume();
-        return AC;
+    function bio(name, arg) {
+        var b = window.SynopticsBiology;
+        if (b && typeof b[name] === "function") b[name](arg);
     }
-    function tone(f0, f1, d, v, type) {
-        var a = ac(); if (!a) return;
-        var o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
-        o.type = type || 'sine';
-        o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d);
-        g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
-        o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d);
-    }
-    function noise(d, v, fq, fq2, q, type) {
-        var a = ac(); if (!a) return;
-        var n = Math.floor(a.sampleRate * d), b = a.createBuffer(1, n, a.sampleRate), x = b.getChannelData(0);
-        for (var i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / n);
-        var s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(), t = a.currentTime;
-        f.type = type || 'bandpass'; f.Q.value = q || 1;
-        f.frequency.setValueAtTime(fq, t);
-        if (fq2) f.frequency.exponentialRampToValueAtTime(Math.max(20, fq2), t + d);
-        g.gain.value = v;
-        s.buffer = b; s.connect(f); f.connect(g); g.connect(a.destination); s.start();
-    }
-    var SND = {
-        clunk:   function () { tone(95, 30, .55, .8, 'square'); tone(55, 24, .8, .6); noise(.12, .6, 1100); noise(.05, .4, 3200); },
-        thud:    function () { tone(70, 28, .6, .9); noise(.25, .6, 300); },
-        clink:   function () { noise(.03, .45, 3600, 2600, 6); tone(1100 + Math.random() * 400, 800, .05, .09, 'triangle'); },
-        slide:   function (d) {
-                     tone(46, 64, d, .2, 'sawtooth'); tone(92, 118, d, .05, 'square');
-                     var n = Math.round(d * 9);
-                     for (var i = 0; i < n; i++) setTimeout(function () { noise(.02, .22, 2600); }, i * (d * 1000 / n));
-                 },
-        winch:   function (d) {
-                     tone(55, 85, d, .16, 'sawtooth');
-                     var n = Math.round(d * 14);
-                     for (var i = 0; i < n; i++) setTimeout(SND.clink, Math.random() * d * 1000);
-                 },
-        chainDrop: function () {
-                     tone(120, 48, .7, .8, 'square'); noise(.4, .8, 1800, 300, 1);
-                     for (var i = 0; i < 6; i++) setTimeout(SND.clink, 60 + i * 70);
-                 },
-        alarm:   function () { [0, 300, 600].forEach(function (ms) { setTimeout(function () { tone(880, 870, .2, .14, 'square'); }, ms); }); },
-        release: function () { tone(130, 38, .55, .5, 'square'); noise(.2, .45, 800); noise(.5, .15, 2400); },
-        strain:  function () { tone(40, 88, 2.8, .24, 'sawtooth'); tone(80, 150, 2.8, .05, 'square'); },
-        rumble:  function (d) {
-                     tone(34, 52, d, .4, 'sawtooth');
-                     var n = Math.round(d * 8);
-                     for (var i = 0; i < n; i++) setTimeout(function () { noise(.12, .55, 160 + Math.random() * 260); }, i * (d * 1000 / n));
-                 },
-        snap:    function () { noise(.4, .9, 3600); tone(320, 50, .35, .55, 'square'); noise(.2, .7, 1200); },
-        fling:   function () { noise(.75, .4, 600); tone(220, 60, .75, .25, 'sawtooth'); },
-        lift:    function () { tone(55, 32, 2.4, .5, 'sawtooth'); noise(2.2, .3, 380); }
-    };
-
-    function at(ms, fn) { setTimeout(fn, ms); }
-
-
-    /* ---------- the bar, the three locks, the chain ---------- */
-
-    var gate = document.getElementById('synGate'),
-        chain = document.getElementById('synChain'),
-        wrap = document.querySelector('.site-container'),
-        busy = false,
-        eng = [false, false, false],
-        lks = [],
-        chainShown = false, locksShown = false;
-
-    for (var u = 0; u < 3; u++) {
-        var lk = document.createElement('div');
-        lk.className = 'lk';
-        lk.innerHTML = '<div class="slot"><div class="bolt"></div></div><div class="led"></div>';
-        gate.appendChild(lk);
-        lks.push(lk);
-    }
-
-    /* chain links: one face-on link and one edge-on link, repeated */
-    var tile = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="46" viewBox="0 0 24 46">' +
-        '<rect x="4" y="1" width="16" height="28" rx="8" fill="none" stroke="#0d0b09" stroke-width="6.4"/>' +
-        '<rect x="4" y="1" width="16" height="28" rx="8" fill="none" stroke="#8a8177" stroke-width="4.2"/>' +
-        '<rect x="9" y="22" width="6" height="26" rx="3" fill="#6a6258" stroke="#0d0b09" stroke-width="1.2"/>' +
-        '<rect x="10.4" y="24" width="1.4" height="22" fill="rgba(255,255,255,.3)"/></svg>';
-    chain.style.backgroundImage = 'url("data:image/svg+xml;utf8,' + encodeURIComponent(tile) + '")';
-
-    function eachLk(op, cls) { for (var i = 0; i < 3; i++) lks[i].classList[op](cls); }
-
-    /* first correct input: the chain drops in from the top of the screen */
-    function showChain(done) {
-        if (chainShown) { done(); return; }
-        chainShown = true;
-        document.documentElement.classList.add('syn-chain');
-        chain.classList.add('drop');
-        setTimeout(function () {
-            chain.classList.remove('drop');
-            SND.chainDrop(); bump(10, 600);
-        }, 300);
-        setTimeout(done, 1100);
-    }
-    /* then the bar slides out of the top of the page */
-    function reveal(done) {
-        if (locksShown) { done(); return; }
-        locksShown = true;
-        document.documentElement.classList.add('syn-locks');
-        SND.slide(1.2);
-        setTimeout(function () { gate.classList.add('in'); }, 60);
-        setTimeout(done, 1800);
-    }
-
-
-    /* ---------- motion helpers ---------- */
-
-    function tween(ms, fn, done) {
-        var t0 = null;
-        function step(now) {
-            if (t0 === null) t0 = now;
-            var t = Math.min(1, (now - t0) / ms);
-            fn(t);
-            if (t < 1) requestAnimationFrame(step); else if (done) done();
-        }
-        requestAnimationFrame(step);
-    }
-    function eio(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-
-    /* an impact: the page is displaced, then rings back to rest */
-    function bump(A, ms, done) {
-        tween(ms, function (t) {
-            wrap.style.translate = '0 ' + (A * Math.exp(-5 * t) * Math.cos(t * Math.PI * 3)).toFixed(2) + 'px';
-        }, function () { wrap.style.translate = ''; if (done) done(); });
-    }
-
-    /* scroll control: the chain follows the scroll, and the user is held while a sequence runs */
-    var locked = false, holdY = 0, lastProg = 0;
-    function curY() { return window.pageYOffset || document.documentElement.scrollTop || 0; }
-    function maxY() { return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); }
-    function setY(y) { holdY = y; lastProg = performance.now(); window.scrollTo(0, y); }
-    function lockScroll(y) { locked = true; holdY = y; document.documentElement.style.scrollBehavior = 'auto'; }
-    function unlockScroll() { locked = false; document.documentElement.style.scrollBehavior = ''; }
-    function chainPos() { chain.style.backgroundPositionY = curY().toFixed(1) + 'px'; }
-
-    function noScroll(e) { if (locked) e.preventDefault(); }
-    window.addEventListener('wheel', noScroll, { passive: false });
-    window.addEventListener('touchmove', noScroll, { passive: false });
-    window.addEventListener('keydown', function (e) {
-        if (!locked) return;
-        var tg = e.target && e.target.tagName;
-        if (tg === 'INPUT' || tg === 'TEXTAREA') return;
-        if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Spacebar'].indexOf(e.key) > -1) e.preventDefault();
-    });
-    window.addEventListener('scroll', function () {
-        chainPos();
-        if (locked && performance.now() - lastProg > 90 && Math.abs(curY() - holdY) > 2) window.scrollTo(0, holdY);
-    }, { passive: true });
-    chainPos();
-
-
-    /* ---------- the sequences ---------- */
-
-    /* the chain goes taut and reels the user back up to the top of the page, where the locks are */
-    function reel(done) {
-        var y0 = curY();
-        if (y0 < 8) { done(); return; }
-        var dur = Math.min(2800, Math.max(1200, 900 + y0 * .5));
-        lockScroll(y0);
-        chain.classList.add('taut');
-        SND.winch(dur / 1000);
-        tween(dur, function (t) { setY(y0 * (1 - eio(t))); }, function () {
-            setY(0);
-            chain.classList.remove('taut');
-            SND.thud();
-            bump(8, 700, done);
-        });
-    }
-
-    /* the bolt slides across slowly, slams home, the lamp lights */
-    function engage(i, onSlam, onDone) {
-        var lk = lks[i];
-        eng[i] = true;
-        lockScroll(curY());
-        lk.classList.remove('jam', 'lit');
-        lk.classList.add('go');
-        SND.slide(1.4);
-        at(400 + 1312, function () {                    // the bolt arrives
-            lk.classList.add('lit', 'slam'); SND.clunk();
-            if (onSlam) onSlam();
-        });
-        at(400 + 1312 + 600, function () { lk.classList.remove('slam'); if (onDone) onDone(); });
-    }
-
-    function release(i) {
-        var lk = lks[i];
-        eng[i] = false;
-        lk.classList.remove('go', 'lit');
-        lk.classList.add('jam');
-        setTimeout(function () { lk.classList.remove('jam'); }, 500);
-    }
-
-    function fail() {
-        busy = true;
-        SND.alarm(); SND.release();
-        gate.classList.add('alarm');
-        for (var i = 0; i < 3; i++) if (eng[i]) release(i);
-        setTimeout(function () { SND.thud(); bump(10, 800); }, 350);
-        setTimeout(function () { gate.classList.remove('alarm'); busy = false; }, 1900);
-    }
-
-    /* the last lock: the page is shaken violently, then the user is thrown down the page */
-    function finale() {
-        busy = true;
-        lockScroll(0);
-        SND.strain(); SND.rumble(2.8);
-        chain.classList.add('taut', 'violent');
-        eachLk('add', 'strain');
-        gate.classList.add('alarm', 'long');
-        tween(2800, function (t) {
-            var a = 2 + 24 * t * t;
-            var rx = (Math.random() * 2 - 1) * a, ry = (Math.random() * 2 - 1) * a * .7, rr = (Math.random() * 2 - 1) * a * .07;
-            wrap.style.translate = rx.toFixed(1) + 'px ' + ry.toFixed(1) + 'px';
-            wrap.style.rotate = rr.toFixed(2) + 'deg';
-            gate.style.translate = (rx * .35).toFixed(1) + 'px ' + (ry * .3).toFixed(1) + 'px';
-        }, function () {
-            wrap.style.translate = ''; wrap.style.rotate = ''; gate.style.translate = '';
-            throwDown();
-        });
-    }
-
-    function throwDown() {
-        chain.classList.remove('taut', 'violent');
-        chain.classList.add('snap');
-        SND.snap(); SND.fling();
-        var my = maxY();
-        tween(750, function (t) {
-            var e = t * t * t;
-            setY(my * e);
-            wrap.style.translate = '0 ' + (46 * e).toFixed(1) + 'px';
-            wrap.style.rotate = (-1.2 * e).toFixed(2) + 'deg';
-        }, function () {
-            setY(my);
-            SND.thud(); setTimeout(SND.thud, 140);
-            tween(900, function (t) {
-                var d = Math.exp(-5 * t) * Math.cos(t * Math.PI * 3.5);
-                wrap.style.translate = '0 ' + (46 * d).toFixed(1) + 'px';
-                wrap.style.rotate = (-1.2 * d).toFixed(2) + 'deg';
-            }, function () {
-                wrap.style.translate = ''; wrap.style.rotate = '';
-                eachLk('remove', 'strain');
-                gate.classList.remove('alarm', 'long');
-                gate.classList.add('lifted'); SND.lift();
-                setTimeout(function () { unlockScroll(); manifest(false); }, 900);
-            });
-        });
-    }
-
-
-    /* ---------- click handling ---------- */
 
     var lastId = null, lastTime = 0;
 
     document.addEventListener("click", function (e) {
-        if (state.step >= 3 || busy) return;
+        if (state.step >= 3) return;
 
         var t = e.target;
         if (!(t instanceof Element)) return;
@@ -1781,29 +1886,26 @@ html.syn-chain #synChain{display:block}
         var now = Date.now();
 
         // a double-click on the same spot counts once
-        if (id === lastId && now - lastTime < 700) { lastTime = now; return; }
-        lastId = id; lastTime = now;
+        if (id === lastId && now - lastTime < 700) {
+            lastTime = now;
+            return;
+        }
+        lastId = id;
+        lastTime = now;
 
         if (id === state.step + 1) {
-            var i = state.step;
             state.step++;
-            busy = true;
-            showChain(function () {                      // first password: the chain drops in
-                reel(function () {                       // the chain reels the user up to the top
-                    reveal(function () {                 // the bar slides out (first time only)
-                        engage(i, function () {          // the bolt for that lock slides home
-                            paintMarks();
-                            if (state.step === 3) finale(); else bump(-6, 800);
-                        }, function () {
-                            if (state.step < 3) { unlockScroll(); busy = false; }
-                        });
-                    });
-                });
-            });
-        } else if (state.step !== 0) {
-            state.step = 0;
+            saveState();
             paintMarks();
-            fail();
+            bio("lockOn", state.step);
+        } else {
+            var had = state.step !== 0;
+            if (had) {
+                state.step = 0;
+                saveState();
+                paintMarks();
+            }
+            bio("lockMiss", had);
         }
     });
 
