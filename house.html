@@ -2622,6 +2622,376 @@ const Terminal = (() => {
   });
   if (params.get("skipintro") === "1") $("enter").click();
 })();
+   /* ==========================================================================
+   15. THE INTRO: plays on load and replaces the ENTER screen.
+
+   power light -> a boot screen that goes wrong -> the veins come in ->
+   the dark -> the title -> the screen is cut down the middle and pulled
+   apart, with the veins stretching and snapping across the gap -> the house.
+
+   Browsers will not make sound before the first click or key, so the intro
+   starts silent and the sound comes in on the first touch (the boot screen
+   says so, as a line of its own). Press Escape or SKIP to go straight in.
+   ========================================================================== */
+
+const Intro = (() => {
+  const root = $("intro"), L0 = $("iL"), R0 = $("iR"), cv = $("iStrands"), glow = $("iGlow"), skipBtn = $("iSkip"), stage0 = L0.querySelector(".stage"), RM = reducedMotion;
+  const rnd = Vessels.rng(5150), clamp01 = v => Math.max(0, Math.min(1, v)), ss = (a, b, v) => { const t = clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const SKIP = {};
+  const stages = [stage0];
+  const $$ = s => stage0.querySelector(s);
+  let W = innerWidth, H = innerHeight, first = "front_yard", dead = false, over = false, phase = "", worldP = null, pend = new Set(), syncT = 0, audioSt = null, audioV = null, audioHint = null;
+
+  // ---- waiting that can be cut short by SKIP
+  const w = ms => new Promise(res => { const o = { res }; o.t = setTimeout(() => { pend.delete(o); res(); }, ms); pend.add(o); });
+  const T = async ms => { await w(ms); if (dead) throw SKIP; };
+  const world = () => worldP || (worldP = go(first));
+
+  /* ---------------- the veins: grown once, drawn only forward ---------------- */
+  const vein = { list: [], dmax: 1, shown: 0, target: 0, S: 1, kick: 0, cA: null, cB: null, Bs: [], last: -1 };
+  function veinSize() {
+    W = innerWidth; H = innerHeight;
+    vein.S = Math.min(devicePixelRatio || 1, 1.25, 1700 / Math.max(W, H));
+    stage0.querySelectorAll(".vA,.vB").forEach(c => { c.width = Math.round(W * vein.S); c.height = Math.round(H * vein.S); });
+    vein.cA = $$(".vA").getContext("2d"); vein.cB = $$(".vB").getContext("2d"); vein.Bs = [$$(".vB")];
+  }
+  function veinBuild() {
+    const S = vein.S, w = W * S, h = H * S, m = Math.min(w, h), u = Math.min(W, H) / 900 * S, R = Vessels.rng(90210), list = vein.list = [];
+    const base = { step: 8 * u, wander: 0.08, tail: 0.26, depth: 3, swell: 1.35 };
+    const toC = (x, y) => Math.atan2(h / 2 - y, w / 2 - x);
+    const trunk = (x, y, thick) => Vessels.grow(list, R, Object.assign({}, base, { x, y, ang: toC(x, y) + R(-0.6, 0.6), len: m * R(0.26, 0.5), r0: (thick ? R(20, 32) : R(8, 16)) * u }));
+    const along = (len, gap) => { const n = Math.max(2, Math.round(len / gap)), a = []; for (let i = 0; i < n; i++) a.push((i + R(0.15, 0.85)) / n * len); return a; };
+    along(w, 170 * u).forEach(x => { trunk(x, -8 * u, R() < 0.25); trunk(x, h + 8 * u, R() < 0.25); });
+    along(h, 170 * u).forEach(y => { trunk(-8 * u, y, R() < 0.25); trunk(w + 8 * u, y, R() < 0.25); });
+    [[0, 0], [w, 0], [0, h], [w, h]].forEach(([x, y]) => Vessels.grow(list, R, Object.assign({}, base, { x: x + (x ? 10 : -10) * u, y: y + (y ? 10 : -10) * u, ang: toC(x, y) + R(-0.2, 0.2), len: m * 0.7, r0: 34 * u, depth: 4, pal: "artery" })));
+    Vessels.anastomose(list, R, Math.round(list.length / 7), 140 * u, u);
+    vein.dmax = Vessels.maxD(list);
+  }
+  function veinFrame(dt, L) {
+    if (vein.list.length && vein.shown < vein.target - 1e-4) {
+      vein.shown += (vein.target - vein.shown) * Math.min(1, dt * 0.5); if (vein.target - vein.shown < 0.002) vein.shown = vein.target;
+      const to = vein.shown * vein.dmax;
+      Vessels.paint(vein.cA, vein.list, "A", to, 1.0, 1.0);
+      Vessels.paint(vein.cB, vein.list, "B", to, 1.2, 1.45);
+    }
+    vein.kick *= Math.exp(-dt * 4.5);
+    const sq = clamp01((L.hold ? 0 : L.squeeze) + vein.kick);
+    if (Math.abs(sq - vein.last) > 0.012) {
+      vein.last = sq;
+      const o = (sq * (0.3 + 0.65 * vein.shown)).toFixed(3), sc = "scale(" + (1 + sq * 0.0075).toFixed(4) + ")";
+      vein.Bs.forEach(b => { b.style.opacity = o; });
+      stages.forEach(s => { const c = s.querySelector(".card"); if (c) c.style.transform = sc; });
+    }
+  }
+
+  /* ---------------- the boot screen ---------------- */
+  const post = $$(".post"), led = $$(".led"), note = $$(".note"), cold = $$(".cold p"), title = $$(".title");
+  let typed = 0;
+  async function typeInto(el, text, ms) {
+    for (const ch of text) { el.textContent += ch; if ((++typed & 1) && ms >= 8) Sound.sfx("key"); await T(ms); }
+  }
+  const trim = () => { while (post.scrollHeight > post.clientHeight + 2 && post.children.length > 3) post.removeChild(post.firstChild); };
+  function row(cls) { const d = document.createElement("div"); d.className = "pl" + (cls ? " " + cls : ""); post.appendChild(d); return d; }
+  async function say(text, cls, ms) {
+    const d = row(cls), s = document.createElement("span"); s.className = "v"; d.appendChild(s); trim();
+    await typeInto(s, text, ms == null ? 10 : ms); return d;
+  }
+  function check(k, v, st, cls) {
+    const d = row(cls); d.innerHTML = '<span class="k"></span><i class="ld"></i><span class="v"></span><b class="st"></b>';
+    d.querySelector(".k").textContent = k; d.querySelector(".v").textContent = v == null ? "" : v; d.querySelector(".st").textContent = st || ""; trim(); return d;
+  }
+  async function probe(k, v, st, cls, wait) {
+    const d = check(k, v, "", cls); await T(wait == null ? 160 + rnd(0, 260) : wait);
+    d.querySelector(".st").textContent = st; Sound.sfx("tick", 0.5); return d;
+  }
+  async function slow(k, v, st, cls, ms) {                       // a line that is typed, one letter at a time, as if it is thinking
+    const d = check(k, "", "", cls), vv = d.querySelector(".v");
+    await T(260); await typeInto(vv, v, ms || 46); await T(300);
+    if (st) { d.querySelector(".st").textContent = st; Sound.sfx("tick", 0.4); }
+    return d;
+  }
+  function glitchPost(strong) {
+    if (RM) return; Sound.sfx("static");
+    post.animate([{ transform: "translate(0,0)" }, { transform: "translate(" + (strong ? -14 : -6) + "px,0) skewX(-3deg)" }, { transform: "translate(" + (strong ? 9 : 4) + "px,0)" }, { transform: "none" }], { duration: 150, easing: "steps(4)" });
+  }
+  function scramble(d) {
+    const v = d.querySelector(".v"); if (!v) return; const orig = v.textContent, G = "#%&$@/\\|<>=+*?!", t0 = performance.now();
+    (function f() { if (dead) return; const p = (performance.now() - t0) / 220; if (p >= 1) { v.textContent = orig; return; }
+      v.textContent = [...orig].map(c => c === " " ? c : (Math.random() < 0.6 ? G[(Math.random() * G.length) | 0] : c)).join(""); setTimeout(f, 40); })();
+  }
+  function audioLine() {
+    const on = Sound.running;
+    if (audioSt) { audioSt.textContent = on ? "ONLINE" : "AWAITING INPUT"; audioSt.classList.toggle("wait", !on); }
+    if (audioV) audioV.textContent = on ? "speaker" : "speaker  (click or press any key)";
+  }
+
+  async function runPost() {
+    post.style.opacity = 1;
+    await say("SYNOPTICS FIRMWARE  v0.9", "hd", 12);
+    await say("(c) B.A.S.I.L.I.C", "", 12);
+    await say("Bureau of Artificial Systems Inspection, Liaison and Internal Containment", "dim", 5);
+    await T(380);
+    await say("this unit is held under containment order 005A.", "dim", 9);
+    await say("this unit is not to be powered.", "dim", 9);
+    await T(520);
+    await say("power detected.", "", 36); Sound.sfx("post");
+    await T(700);
+    await probe("processor", "1 core (unmarked)", "OK");
+    const mem = check("memory", "0K", ""); const mv = mem.querySelector(".v"), t0 = performance.now(), dur = 1500, target = 14540;
+    for (;;) { const p = Math.min(1, (performance.now() - t0) / dur); mv.textContent = Math.round(target * p * p).toLocaleString("en-US") + "K"; if (p >= 1) break; if (Math.random() < 0.4) Sound.sfx("key"); await T(34); }
+    mem.querySelector(".st").textContent = "OK"; await T(200);
+    await probe("storage", "14.2 MB reported", "WARM");
+    await probe("attached device", "organic interface", "NO DRIVER", "", 380);
+    await probe("host", "cured meat", "OK");
+    await probe("pulse", "48 bpm", "PRESENT", "", 420);
+    const au = check("audio device", "", "", ""); audioV = au.querySelector(".v"); audioSt = au.querySelector(".st"); audioLine();
+    await T(700);
+    vein.target = 0.2; Life.boostK = 0.22;
+    await T(500);
+    // from here the machine stops reporting and starts saying
+    glitchPost(false);
+    const k = await slow("loading kernel", "swallowed", "OK", "bad", 52);
+    vein.target = 0.34; await T(260);
+    await slow("mounting /dev/rib0", "mounted", "OK", "bad", 44);
+    glitchPost(false); await T(160);
+    const sec = await slow("sector check", "3 sectors are breathing", "", "bad", 44);
+    vein.target = 0.5; Life.boostK = 0.4; scramble(sec);
+    await T(520);
+    await slow("operator", "michael  (absent)", "", "bad", 40);
+    const ob = await slow("operator", "current observer  (present)", "", "bad", 52);
+    glitchPost(true); scramble(ob); Life.boostK = 0.55; vein.target = 0.62;
+    await T(1000);
+    const bd = await say("boot device found.", "bad", 60); await T(700);
+    await say("it has been waiting.", "bad", 82);
+    await T(1100);
+    const st = row("bad"), sv = document.createElement("span"); sv.className = "v"; st.appendChild(sv); trim();
+    await typeInto(sv, "starting synoptics ", 60);
+    vein.target = 0.8;
+    for (let i = 0; i < 26; i++) { sv.textContent += "."; Sound.sfx("tick", 0.3 + i / 40); if (i === 10) glitchPost(true); await T(120 - i * 2); }
+  }
+
+  /* ---------------- the cut: two halves, a ragged edge, strands ---------------- */
+  const sp = { g: 0, gT: 0, jolts: 0, g0: 0, tb: 0, Gmax: 0, edge: [], strands: [], ctx: null, S2: 1, last: 0, snaps: 0 };
+  const edgeX = y => { const e = sp.edge, f = clamp01(y / H) * (e.length - 1), i = Math.min(e.length - 2, Math.floor(f)), t = f - i; return e[i][0] * (1 - t) + e[i + 1][0] * t; };
+  function buildEdge() {
+    const n = 46, ox = rnd(0, 400), pts = []; sp.edge = pts;
+    for (let i = 0; i <= n; i++) {
+      const y = H * i / n, lens = Math.pow(Math.sin(Math.PI * i / n), 0.4);
+      const j = (Vessels.fbm(i * 0.33 + ox, 3.7) - 0.5) * W * 0.07 + ((i & 1) ? 1 : -1) * W * 0.005 * (0.5 + rnd(0, 1));
+      pts.push([W / 2 + j * (0.3 + 0.7 * lens), y]);
+    }
+  }
+  function lip(side) {
+    const d = sp.edge.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
+    return '<svg class="lip" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" aria-hidden="true">'
+      + '<path d="' + d + '" fill="none" stroke="rgba(96,6,20,.5)" stroke-width="30" stroke-linejoin="round" transform="translate(' + side * -12 + ' 0)"/>'
+      + '<path d="' + d + '" fill="none" stroke="#24000a" stroke-width="12" stroke-linejoin="round"/>'
+      + '<path d="' + d + '" fill="none" stroke="#b3203a" stroke-width="3.4" stroke-linejoin="round"/>'
+      + '<path d="' + d + '" fill="none" stroke="rgba(255,160,150,.6)" stroke-width="1" stroke-linejoin="round" transform="translate(' + side * -1.6 + ' 0)"/></svg>';
+  }
+  function split() {
+    veinSize2();
+    buildEdge();
+    const clone = stage0.cloneNode(true);
+    clone.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+    const src = stage0.querySelectorAll("canvas"), dst = clone.querySelectorAll("canvas");
+    src.forEach((c, i) => { dst[i].getContext("2d").drawImage(c, 0, 0); });
+    R0.appendChild(clone); R0.hidden = false; stages.push(clone);
+    vein.Bs.push(clone.querySelector(".vB"));
+    const pts = sp.edge, last = pts.length - 1;
+    L0.style.clipPath = "polygon(0px 0px," + pts.map(p => (p[0] + 0.7).toFixed(1) + "px " + p[1].toFixed(1) + "px").join(",") + ",0px " + H + "px)";
+    R0.style.clipPath = "polygon(" + W + "px 0px," + W + "px " + H + "px," + pts.slice().reverse().map(p => (p[0] - 0.7).toFixed(1) + "px " + p[1].toFixed(1) + "px").join(",") + ")";
+    stage0.insertAdjacentHTML("beforeend", lip(1)); clone.insertAdjacentHTML("beforeend", lip(-1));
+    root.classList.add("open");
+    sp.Gmax = W / 2 + W * 0.07 + 24;
+    // the strands that will stretch across it
+    const n = W < 700 ? 15 : 28; sp.strands = [];
+    for (let i = 0; i < n; i++) {
+      const thick = rnd() < 0.2;
+      sp.strands.push({ y: H * (0.03 + 0.94 * (i + rnd(0, 0.8)) / n), w: thick ? rnd(5, 10) : rnd(0.9, 3.2), snapAt: (thick ? rnd(0.36, 0.6) : rnd(0.03, 0.32) * Math.pow(rnd(), 0.6) + 0.03) * W, sag: rnd(0.3, 1), ph: rnd(0, 6.3), t: -1, dy: rnd(-14, 14), thick });
+    }
+    sp.S2 = Math.min(devicePixelRatio || 1, 1.5); cv.width = Math.round(W * sp.S2); cv.height = Math.round(H * sp.S2); sp.ctx = cv.getContext("2d");
+  }
+  function veinSize2() { W = innerWidth; H = innerHeight; }
+
+  function drawStrands(dt, t) {
+    const c = sp.ctx; c.setTransform(sp.S2, 0, 0, sp.S2, 0, 0); c.clearRect(0, 0, W, H); c.lineCap = "round";
+    const G2 = sp.g * 2;
+    for (const s of sp.strands) {
+      const ex = edgeX(s.y), xl = ex - sp.g, xr = ex + sp.g, stretch = G2 / s.snapAt;
+      if (s.t < 0 && stretch >= 1) { s.t = 0; Sound.sfx("snap", s.thick ? 0 : rnd(0, 1)); sp.snaps++; sp.g += s.thick ? 5 : 0; }
+      if (s.t < 0) {
+        const mid = (xl + xr) / 2, tight = ss(0, 1, stretch);
+        const cy = s.y + s.dy * (1 - tight) + (s.sag * (1 - tight) * 0.16 * G2 + Math.sin(t * 5 + s.ph) * 3 * (1 - tight));
+        const lw = Math.max(0.5, s.w * (1 - 0.7 * Math.pow(tight, 1.4)));
+        const draw = (lwid, col, dy) => { c.lineWidth = lwid; c.strokeStyle = col; c.beginPath(); c.moveTo(xl, s.y + dy); c.quadraticCurveTo(mid, cy * 2 - s.y + dy, xr, s.y + dy); c.stroke(); };
+        draw(lw + 3, "rgba(26,0,8,.95)", 0); draw(lw, "#7d1226", 0); draw(Math.max(0.5, lw * 0.34), "rgba(255,160,150,.55)", -lw * 0.18);
+      } else {
+        s.t += dt; const k = clamp01(s.t / 0.8); if (k >= 1) continue;
+        const e = 1 - Math.pow(1 - k, 2), len = (s.snapAt * 0.5) * 0.9 * (1 - e), drop = 70 * k * k, a = 1 - k;
+        for (const [ax, dir] of [[xl, 1], [xr, -1]]) {
+          const fx = ax + dir * len, fy = s.y + drop; c.globalAlpha = a;
+          const draw = (lwid, col) => { c.lineWidth = lwid; c.strokeStyle = col; c.beginPath(); c.moveTo(ax, s.y); c.quadraticCurveTo(ax + dir * len * 0.5, s.y + drop * 0.1, fx, fy); c.stroke(); };
+          draw(s.w * (1 - 0.5 * k) + 3, "rgba(26,0,8,.95)"); draw(s.w * (1 - 0.5 * k), "#7d1226");
+        }
+        c.globalAlpha = 1;
+      }
+    }
+  }
+
+  /* ---------------- the frame loop ---------------- */
+  const doll = { a: null };
+  function frame(dt, L) {
+    veinFrame(dt, L);
+    if ((syncT += dt) > 0.25) { syncT = 0; Sound.intro.sync(); audioLine(); }
+    if (phase === "jolt" || phase === "pull") {
+      if (phase === "jolt") sp.g += (sp.gT - sp.g) * Math.min(1, dt * 13);
+      else {
+        sp.tb += dt; const f = clamp01(sp.tb / 5.6);
+        sp.g = sp.g0 + (sp.Gmax - sp.g0) * (f * f * (1.6 - 0.6 * f)) + sp.kickG; sp.kickG *= Math.exp(-dt * 6);
+        Sound.intro.tear(0.5 * ss(0.02, 0.2, f) * (1 - ss(0.75, 1, f)), 0.3);
+      }
+      const g = sp.g, tr = (Math.sin(performance.now() * 0.05) * 1.4) * (phase === "pull" ? 1 : 0);
+      L0.style.transform = "translate3d(" + (-g + tr).toFixed(1) + "px,0,0)"; R0.style.transform = "translate3d(" + (g + tr).toFixed(1) + "px,0,0)";
+      const gap = g * 2 / W;
+      glow.style.opacity = (Math.min(1, g / 5) * (1 - ss(0.1, 0.42, gap)) * (0.82 + 0.18 * clamp01(L.squeeze + vein.kick))).toFixed(3);
+      drawStrands(dt, performance.now() / 1000);
+      if (phase === "pull") {
+        if (gap > 0.3) root.classList.add("through");
+        if (sp.tb > 1.4) document.body.classList.remove("introHide");
+        if (g >= sp.Gmax) { phase = "done"; end(false); }
+      }
+    }
+  }
+  function onBeat() {
+    if (phase === "jolt" && !L_hold()) {
+      const steps = [0.004, 0.006, 0.014, 0], k = Math.min(sp.jolts, 3);
+      if (k < 3) { sp.gT += steps[k] * W; Sound.sfx("squish"); vein.kick = 1; sp.jolts++; if (k === 2) Sound.intro.tear(0.25, 0.3); }
+      else { sp.g0 = sp.g; sp.tb = 0; sp.kickG = 0; phase = "pull"; startPull(); }
+    }
+  }
+  const L_hold = () => Life.hold;
+  function startPull() {
+    Sound.sfx("tear"); Sound.sfx("hit");
+    try { doll.a = $("stage").animate([{ transform: "scale(1.14)" }, { transform: "scale(1)" }], { duration: 8200, easing: "cubic-bezier(.16,.6,.2,1)", fill: "both" }); } catch (e) {}
+  }
+
+  /* ---------------- the end ---------------- */
+  async function end(fast) {
+    if (over) return; over = true; kill();
+    Life.boostK = 0; Life.hold = false;
+    const i1 = Life.frame.indexOf(frame); if (i1 >= 0) Life.frame.splice(i1, 1);
+    const i2 = Life.beat.indexOf(onBeat); if (i2 >= 0) Life.beat.splice(i2, 1);
+    const i3 = Life.beat.indexOf(ledBeat); if (i3 >= 0) Life.beat.splice(i3, 1);
+    ["pointerdown", "keydown", "touchend"].forEach(t => removeEventListener(t, unlock));
+    removeEventListener("keydown", onKey);
+    skipBtn.classList.remove("show");
+    if (fast) {                                                   // skipped: make sure the house is there, and dissolve into it
+      await world(); document.body.classList.remove("introHide");
+      Sound.intro.stop(1.2); root.classList.add("through");
+      root.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, fill: "forwards" });
+      await new Promise(r => setTimeout(r, 950));
+    } else Sound.intro.stop(2.5);
+    if (doll.a) { try { doll.a.cancel(); } catch (e) {} }
+    root.remove(); document.body.classList.remove("introOn", "introHide");
+  }
+  function kill() { dead = true; pend.forEach(o => { clearTimeout(o.t); o.res(); }); pend.clear(); }
+
+  /* ---------------- the sequence ---------------- */
+  const ledBeat = () => {
+    if (RM || Life.hold || phase === "done" || !led.classList.contains("on")) return;
+    stages.forEach(s => { const l = s.querySelector(".led"); if (l) l.animate([{ opacity: 0.35, transform: "scale(1)" }, { opacity: 1, transform: "scale(1.55)", offset: 0.14 }, { opacity: 0.4, transform: "scale(1.05)", offset: 0.3 }, { opacity: 0.85, transform: "scale(1.3)", offset: 0.42 }, { opacity: 0.35, transform: "scale(1)" }], { duration: 760, easing: "ease-out" }); });
+  };
+
+  async function runReduced() {                                  // reduced motion: no glitching, no tearing. The same story, shorter, and it fades.
+    led.classList.add("on"); post.style.opacity = 1; await T(700);
+    const lines = [["SYNOPTICS FIRMWARE  v0.9", "hd"], ["(c) B.A.S.I.L.I.C", ""], ["this unit is not to be powered.", "dim"], ["power detected.", ""], ["it has been waiting.", "bad"]];
+    for (const [t, c] of lines) { await say(t, c, 0); await T(380); }
+    await T(1200); post.style.transition = "opacity 1s"; post.style.opacity = 0; await T(1100);
+    title.innerHTML = ""; const ch = [..."SYNOPTICS"].map(c => { const s = document.createElement("span"); s.className = "ch"; s.textContent = c; title.appendChild(s); return s; });
+    ch.forEach(s => s.classList.add("on")); $$(".rule").classList.add("on"); $$(".s1").textContent = "sin"; $$(".s2").textContent = " operating system"; $$(".house").classList.add("on"); $$(".hint").classList.add("on");
+    await T(5200); world(); await T(600); await end(true);
+  }
+
+  async function run() {
+    try {
+      if (RM) return await runReduced();
+      Life.start(); Life.boostK = 0; Life.hold = false;
+      title.innerHTML = ""; const chs = [..."SYNOPTICS"].map(c => { const s = document.createElement("span"); s.className = "ch"; s.textContent = c; title.appendChild(s); return s; });
+      // 1. black. a red light, breathing, and a warning.
+      phase = "led"; await T(500); note.classList.add("on"); await T(700); led.classList.add("on");
+      setTimeout(() => { if (!dead && !over) skipBtn.classList.add("show"); }, 1600);
+      await T(3000); note.classList.remove("on");
+      await T(900);
+
+      // 2. the screen wakes
+      phase = "post"; Sound.sfx("relay"); Sound.intro.whine(1, 0.8); led.classList.add("dock");
+      $$(".beam").animate([{ opacity: 1, transform: "scaleX(0) scaleY(1)" }, { opacity: 1, transform: "scaleX(1) scaleY(1)", offset: 0.4 }, { opacity: 0, transform: "scaleX(1) scaleY(" + (H / 2) + ")" }], { duration: 900, easing: "ease-out" });
+      Life.boostK = 0.1; await T(650);
+      await runPost();
+
+      // 3. everything stops. the heart too.
+      phase = "cold"; Life.hold = true; Life.boostK = 0; Sound.sfx("relay");
+      Sound.intro.whine(0, 0.1); Sound.intro.drone(0, 0.2);
+      post.style.transition = "none"; post.style.opacity = 0; led.classList.remove("on", "dock");
+      $$(".vB").style.opacity = 0; stage0.querySelector(".vA").style.opacity = 0.6;
+      await T(2000);
+      Sound.intro.drone(0.25, 5);
+      cold.textContent = "michael found it in the basement."; cold.classList.add("on"); await T(3200); cold.classList.remove("on"); await T(1900);
+      cold.textContent = "he thought it was an amazing server."; cold.classList.add("on"); await T(3600); cold.classList.remove("on"); await T(2200);
+
+      // 4. the title: it is struck into the dark, one letter at a time
+      phase = "title"; vein.target = 1; Sound.intro.drone(0.5, 3);
+      for (let i = 0; i < chs.length; i++) {
+        chs[i].classList.add("on"); Sound.sfx("slam", 0.85 + i * 0.05); vein.kick = 0.75;
+        stages[0].animate([{ transform: "translate(0,0)" }, { transform: "translate(" + (i & 1 ? -4 : 4) + "px," + (i % 3 - 1) * 3 + "px)" }, { transform: "none" }], { duration: 170, easing: "steps(3)" });
+        if (i === chs.length - 1) break;
+        await T(300 + (i === 3 ? 160 : 0));
+      }
+      // the heart comes back on the last letter
+      Life.hold = false; Life.beats = Math.ceil(Life.beats); Life.boostK = 0.5; Sound.sfx("hit"); Sound.intro.drone(0.8, 2);
+      await T(900);
+      $$(".rule").classList.add("on"); await T(900);
+      Sound.sfx("riser", 7.5);
+      const s1 = $$(".s1"), s2 = $$(".s2"); await typeInto(s1, "sin", 130); await T(240); await typeInto(s2, " operating system", 62);
+      Life.boostK = 0.65; await T(900);
+      $$(".house").classList.add("on"); await T(1500);
+      $$(".hint").classList.add("on"); Life.boostK = 0.78; await T(5600);
+
+      // 5. the cut. a line of red in the middle, and the heart pulls it open, beat by beat.
+      phase = "jolt"; skipBtn.classList.remove("show"); Sound.intro.drone(1, 2);
+      split(); Life.hold = false; Life.boostK = 0.85; sp.g = 0; sp.gT = 0; sp.jolts = 0; sp.kickG = 0;
+      world();                                                    // the house is drawn behind it, now
+      Life.beats = Math.ceil(Life.beats);
+      await new Promise(res => { const t = setInterval(() => { if (dead || phase === "pull" || phase === "done") { clearInterval(t); res(); } }, 250); setTimeout(() => { clearInterval(t); res(); }, 15000); });
+      if (dead) throw SKIP;
+      if (phase === "jolt") { sp.g0 = sp.g; sp.tb = 0; phase = "pull"; startPull(); }
+      await new Promise(res => { const t = setInterval(() => { if (dead || over) { clearInterval(t); res(); } }, 250); });
+    } catch (e) {
+      if (e !== SKIP) { console.error(e); }
+      if (!over) end(true);
+    }
+  }
+
+  /* ---------------- hands ---------------- */
+  const unlock = () => Sound.unlockContext();
+  const onKey = e => { if (e.key === "Escape") skip(); };
+  function skip() { if (over) return; phase = "done"; kill(); }
+
+  return {
+    play(loc) {
+      first = loc || first;
+      veinSize(); veinBuild();
+      Life.frame.push(frame); Life.beat.push(onBeat); Life.beat.push(ledBeat);
+      try { Sound.unlockContext(); } catch (e) {}                   // works if the browser allows it; otherwise the first touch does
+      ["pointerdown", "keydown", "touchend"].forEach(t => addEventListener(t, unlock, { passive: true }));
+      addEventListener("keydown", onKey);
+      skipBtn.addEventListener("click", skip);
+      run();
+    },
+    skip
+  };
+})();
 </script>
 </body>
 </html>
