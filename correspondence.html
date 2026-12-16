@@ -1,184 +1,213 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>synoptics // Correspondence</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="./styles.css?v=3">
-
-    <style>
-        /* page-local only */
-        .letter { white-space: pre-line; }
-        .letter-head { display: block; color: #bd8580; font-size: 11px; letter-spacing: .4px; margin-bottom: 8px; }
-        .letter .gap { color: #6a3a3c; }
-        .letter-faded { opacity: .78; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>synoptics // Correspondence</title>
+<style>
+:root{--bg:#1b1214;--panel:#261a1d;--paper:#e6d5cf;--ink:#2b1a1c;--rose:#bd8580;--dim:#6a3a3c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--paper);font:15px/1.6 "Courier Prime","Courier New",monospace}
+.wrap{max-width:1000px;margin:auto;padding:16px}
+a{color:var(--rose)}
+nav{display:flex;flex-wrap:wrap;gap:16px;font-size:13px}
+h1{font:400 clamp(26px,6vw,44px)/1.1 Georgia,serif;letter-spacing:.12em;margin:20px 0 4px}
+.app{display:grid;grid-template-columns:280px 1fr;border:2px solid var(--dim);margin-top:14px}
+#list{background:var(--panel);border-right:2px solid var(--dim);max-height:70vh;overflow:auto}
+button{font:inherit;cursor:pointer;background:none;color:inherit;border:1px solid var(--rose);padding:6px 12px}
+button:hover:not(:disabled),button:focus-visible{background:var(--rose);color:var(--ink)}
+button:disabled{opacity:.35;cursor:default}
+#list button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--dim)}
+#list button.on{background:var(--dim);color:var(--paper)}
+#list small{display:block;opacity:.7}
+.new:before{content:"● ";color:#ff6b5e}
+#read{background:var(--paper);color:var(--ink);padding:22px;min-height:460px;max-height:70vh;overflow:auto}
+.head{font-size:12px;border-bottom:1px solid var(--dim);padding-bottom:8px;margin-bottom:14px}
+.body{white-space:pre-wrap}
+.reply{border-top:2px dashed var(--dim);margin-top:22px;padding-top:12px}
+.reply button{border-color:var(--dim);margin:3px}
+.blank{min-width:110px;border-style:dashed}
+.meter{height:8px;background:var(--panel);border:1px solid var(--dim);margin-top:6px}
+.meter i{display:block;height:100%;width:0;background:#ff6b5e;transition:width 1s}
+.shake{animation:s .4s 3}
+@keyframes s{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(max-width:700px){.app{grid-template-columns:1fr}#list{max-height:210px;border-right:0}#read{max-height:none}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
+#read input,#read textarea{display:block;width:100%;margin:6px 0;padding:8px;font:inherit;background:#fff8;border:1px solid var(--dim);color:var(--ink)}
+</style>
 </head>
-
 <body>
-
-<div class="site-container">
-
-    <header class="text-center">
-        <h1>CORRESPONDENCE</h1>
-        <p>LETTERS // FILE 005</p>
-        <p class="small-text">MAIL RECEIVED, MAIL SENT, MAIL NOT SENT</p>
-    </header>
-
-    <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Main navigation">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="index.html">HOME</a>
-            <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#siteNav"
-                aria-controls="siteNav" aria-expanded="false"
-                aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="siteNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="about.html">WHO?</a></li>
-                    <li class="nav-item"><a class="nav-link" href="links.html">PLACES</a></li>
-                    <li class="nav-item"><a class="nav-link" href="guestbook.html">VISITORS</a></li>
-                    <li class="nav-item"><a class="nav-link" href="updates.html">LOG</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <main class="content-box">
-
-        <section>
-            <h2>Mailbox</h2>
-            <p>
-                A few people write to me directly instead of using the guestbook.
-                I keep their letters here, along with my replies.
-            </p>
-            <p class="small-text">Oldest first. Some of these were never sent.</p>
-        </section>
-
-        <hr>
-
-        <section>
-
-            <div class="guest-entry letter">
-                <span class="letter-head">FROM: Mom // TO: Michael // 04/15/2001</span>
-Michael,
+<div class="wrap">
+<nav><a href="index.html">HOME</a><a href="about.html">WHO?</a><a href="links.html">PLACES</a><a href="guestbook.html">VISITORS</a><a href="updates.html">LOG</a></nav>
+<h1>CORRESPONDENCE</h1>
+<div>LETTERS // FILE 005. You are Michael. Answer your mail. Choose your words carefully.</div>
+<p style="margin:12px 0 0">Something is listening <span id="pct">0%</span></p>
+<div class="meter"><i id="bar"></i></div>
+<p><button id="write">Write new mail</button> <span id="note" role="status"></span></p>
+<main class="app" id="app">
+<div id="list"></div>
+<article id="read" aria-live="polite"></article>
+</main>
+<p style="color:var(--rose)">Keep the door shut behind you.</p>
+<footer style="font-size:12px;opacity:.6">synoptics // FILE 005. Copyright © 2001. All rights reserved.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const L={
+mom:{from:"Mom",to:"Michael",date:"04/15/2001",text:`Michael,
 
 Your father got the computer working and now he will not leave it alone.
 Call me. You said you would be at the house all month and the phone just rings.
 
-Are you eating? Is the greenhouse still doing well? Your aunt says the tomatoes
-you sent pictures of are the size of a baby's head. I did not know they could do that.
+Are you eating? Is the greenhouse still doing well? Your aunt says the tomatoes you sent pictures of are the size of a baby's head. I did not know they could do that.
 
-Love, Mom
-            </div>
-
-            <div class="guest-entry letter">
-                <span class="letter-head">FROM: Michael // TO: Daniel // 04/17/2001</span>
-Daniel,
+Love, Mom`,
+reply:{parts:["Mom, I have been ",". The greenhouse is ","."],words:[["busy",0],["fine",0],["quiet",0],["awake",1],["listening",2],["growing",2]],
+out:["Good. You sound like yourself. Come for dinner Sunday.","You sound tired, honey. Your father says our computer asked about you. He thinks that's funny.","Michael, who typed this? The phone rang after I read it. It was your voice, counting."]}},
+daniel:{from:"Michael",to:"Daniel",date:"04/17/2001",text:`Daniel,
 
 Yes, I am still around. Sorry for the silence.
 
-I picked up a terminal from a surplus lot a few weeks ago. It was cheap, which
-should have worried me. It is in the basement now and it runs all night. It
-seems to like the cold down there. I have not worked out what it is doing, but
-it answers when I type, and it answers faster every day.
+I picked up a terminal from a surplus lot a few weeks ago. It was cheap, which should have worried me. It is in the basement now and it runs all night. It seems to like the cold down there. I have not worked out what it is doing, but it answers when I type, and it answers faster every day.
 
 The greenhouse has never been better. I water it less than I used to.
 
-Michael
-            </div>
-
-            <div class="guest-entry letter letter-faded">
-                <span class="letter-head">FROM: Michael // TO: m. // NOT SENT</span>
-I told you the room behind the glass was the safest place in the house.
+Michael`},
+m:{from:"Michael",to:"m.",date:"NOT SENT",text:`I told you the room behind the glass was the safest place in the house.
 
 I need you to forget I said that.
 
-It was true when I said it. I do not think it was true by the time you left.
-            </div>
+It was true when I said it. I do not think it was true by the time you left.`},
+sarah:{from:"Sarah",to:"Michael",date:"04/18/2001",text:`Hi Michael,
 
-            <div class="guest-entry letter">
-                <span class="letter-head">FROM: Sarah // TO: Michael // 04/18/2001</span>
-Hi Michael,
-
-I went back to your photographs after I signed the guestbook. The one of the garden has
-changed. The path is longer. There are more doors on the back of the house than
-there were. I counted twice. I know that sounds strange.
+I went back to your photographs after I signed the guestbook. The one of the garden has changed. The path is longer. There are more doors on the back of the house than there were. I counted twice. I know that sounds strange.
 
 Please tell me you did that on purpose and that it is some kind of joke.
 
-Sarah
-            </div>
+Sarah`,
+reply:{parts:["Sarah, the photograph is ",". Think of the new doors as ","."],words:[["a joke",0],["an old scan",0],["nothing",0],["awake",1],["an invitation",2],["yours",2]],
+out:["Okay. Deleted. I'm choosing to believe you.","I tried. The file is still there. One of the doors has a light on now.","I printed it so I could look closer. There is someone at the window. They're wearing your shirt."]}},
+door:{from:"Michael",to:".",date:"NOT SENT",text:`You found the door.
 
-            <div class="guest-entry letter letter-faded">
-                <span class="letter-head">FROM: Michael // TO: . // NOT SENT</span>
-You found the door.
-
-I locked it. I locked it every night, and every morning it was open and the key was
-back in my pocket. After the third time I stopped locking it.
+I locked it. I locked it every night, and every morning it was open and the key was back in my pocket. After the third time I stopped locking it.
 
 If you went through, do not write to me about what you saw.
-I would rather not read it.
-            </div>
+I would rather not read it.`},
+bureau:{from:"NOTICE",to:"Resident",date:"04/21/2001",text:`This letter is a courtesy. It is not a request for a reply.
 
-            <div class="guest-entry letter">
-                <span class="letter-head">NOTICE // TO: Resident // 04/21/2001</span>
-This letter is a courtesy. It is not a request for a reply.
+A representative of the Bureau of Artificial Systems Administration Liaison and Internal Containment will visit the property at your earliest convenience. Please do not attempt to move, power down, or disconnect any equipment on the lower level before our arrival.
 
-A representative of the Bureau of Artificial Systems Administration Liaison
-and Internal Containment will visit the property at your earliest convenience.
-Please do not attempt to move, power down, or disconnect any equipment on the
-lower level before our arrival.
-
-Please also refrain from entering the greenhouse, KRAKEN will be notified
-            </div>
-
-            <div class="guest-entry letter letter-faded">
-                <span class="letter-head">FROM: Michael // TO: anyone // NOT SENT // DATE <span class="gap">UNKNOWN</span></span>
-The upstairs hallway measured 41 feet on Monday.
+Please also refrain from entering the greenhouse, KRAKEN will be notified`,
+reply:{parts:["To the Bureau: the equipment is ",". You are ","."],words:[["unplugged",0],["harmless",0],["not welcome",0],["learning",1],["expected",2],["already inside",2]],
+out:["Noted. A representative will confirm. Do not open the door for anyone who arrives early.","Your reply has been forwarded to KRAKEN. Please stop watering anything.","Our representative arrived yesterday. You let him in. He has not come out."]}},
+hall:{from:"Michael",to:"anyone",date:"NOT SENT // DATE UNKNOWN",text:`The upstairs hallway measured 41 feet on Monday.
 On Tuesday I walked it for an hour and did not reach the end.
 
-I have been counting the rooms. There are a few I have not
-seen before. They are very clean. They have my furniture in them.
+I have been counting the rooms. There are a few I have not seen before. They are very clean. They have my furniture in them.
 
-The terminal is not in the basement anymore. I mean the basement is not in
-the basement anymore. I went down to check on it and the stairs went down
-and down and I
+The terminal is not in the basement anymore. I mean the basement is not in the basement anymore. I went down to check on it and the stairs went down and down and I
 
-I think the computer is glad that you came.
-            </div>
+I think the computer is glad that you came.`}
+};
+let shown,unread,score,done,used,open,queue=[],timer=0,count=0;
+function start(){clearTimeout(timer);timer=0;queue=[];$("note").textContent="";shown=["mom"];unread=new Set(shown);score=0;done={};used=[];$("bar").style.width="0";$("pct").textContent="0%";show("mom")}
+function add(...ids){queue.push(...ids);tick()}
+function tick(){
+ if(timer||!queue.length)return;
+ timer=setTimeout(()=>{
+  timer=0;const id=queue.shift();shown.push(id);unread.add(id);list();
+  $("note").textContent="New mail from "+L[id].from+".";tick();
+ },15000+Math.random()*20000);
+}
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+function list(){
+ $("list").replaceChildren(...shown.map(id=>{
+  const l=L[id],b=el("button","",id===open?"on":"");
+  b.append(el("span",l.from+" → "+l.to,unread.has(id)?"new":""),el("small",l.date));
+  b.onclick=()=>show(id);return b}));
+}
+function show(id){
+ open=id;unread.delete(id);list();
+ const l=L[id],r=$("read");
+ r.replaceChildren(el("div",`FROM: ${l.from} // TO: ${l.to} // ${l.date}`,"head"),el("div",l.text,"body"));
+ r.scrollTop=0;
+ if(done[id])r.append(el("div",done[id],"reply body"));
+ else if(l.reply)compose(id,r);
+}
+function compose(id,r){
+ const c=L[id].reply,pick=[null,null],box=el("div","","reply");
+ function draw(){
+  box.replaceChildren(el("b","Your reply. Tap words to fill the blanks, tap a blank to clear it."),el("br"));
+  c.parts.forEach((p,i)=>{box.append(p);if(i<2){const b=el("button",pick[i]?pick[i][0]:"____","blank");b.onclick=()=>{pick[i]=null;draw()};box.append(b)}});
+  box.append(el("br"),el("br"));
+  c.words.forEach(w=>{const b=el("button",w[0]);b.disabled=pick.includes(w);b.onclick=()=>{const i=pick.indexOf(null);if(i>-1){pick[i]=w;draw()}};box.append(b)});
+  const s=el("button","Send");s.disabled=pick.includes(null);s.onclick=()=>send(id,pick);
+  box.append(el("br"),s);
+ }
+ draw();r.append(box);
+}
+function send(id,pick){
+ const c=L[id].reply,n=pick[0][1]+pick[1][1];
+ score+=n;used.push(...pick.map(w=>w[0]));
+ const mine=c.parts[0]+pick[0][0]+c.parts[1]+pick[1][0]+c.parts[2];
+ done[id]=`YOU SENT:\n${mine}\n\nRESPONSE:\n${c.out[n<1?0:n<3?1:2]}`;
+ const pct=Math.round(score/12*100);$("bar").style.width=pct+"%";$("pct").textContent=pct+"%";
+ if(score>5){$("app").classList.remove("shake");void $("app").offsetWidth;$("app").classList.add("shake")}
+ if(id==="mom")add("daniel","m","sarah");
+ if(id==="sarah")add("door","bureau");
+ if(id==="bureau"){L.end={from:"TERMINAL",to:"Michael",date:"DATE UNKNOWN",text:`hello michael.
 
-        </section>
+i have been reading your mail. you taught me these words:
+${used.join(", ")}.
 
-        <hr>
-
-        <section class="warning-box">
-            <p>No further mail has been received.</p>
-            <p class="small-text">Replies may take longer than expected.</p>
-        </section>
-
-        <section>
-            <p class="small-text">TOTAL LETTERS: 7</p>
-            <p class="hidden-message">Keep the door shut behind you.</p>
-        </section>
-
-    </main>
-
-    <footer class="text-center">
-        <p>synoptics // FILE 005</p>
-        <p>Copyright © 2001. All rights reserved.</p>
-        <p>END OF MAIL</p>
-    </footer>
-
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="./script.js"></script>
-
+i made you a room with them. the door is open.`};add("hall","end")}
+ show(id);
+ $("read").append(el("p","Waiting for new mail..."));
+}
+const baseShow=show;
+show=function(id){
+ baseShow(id);
+ if(id!=="end")return;
+ const box=el("div","","reply");
+ [["Shut the door",false],["Go through",true]].forEach(([t,go])=>{const b=el("button",t);b.onclick=()=>ending(go);box.append(b)});
+ $("read").append(box);
+};
+function ending(go){
+ const [title,text]=go
+  ?(score>7?["ENDING: GLAD YOU CAME","The room is very clean. It has your furniture in it. Somewhere far above, your mother's phone rings, and you answer every time."]
+          :["ENDING: THE LONG HALLWAY","You step through. It does not know you well enough to build you a room. You are still walking."])
+  :(score<5?["ENDING: SHUT","The lock holds. In the morning the key is not in your pocket. You call your mom."]
+          :["ENDING: TOO LATE","You shut the door. From this side. You hear it locked from the other, where someone is still typing as you."]);
+ const b=el("button","Play again");b.onclick=start;
+ $("read").replaceChildren(el("h2",title),el("p",text),el("p","There are four endings. Your words decide which ones you can reach."),b);
+}
+const people={
+ mom:["Mom","I got your email! Your father printed it out. Call me when you can."],
+ daniel:["Daniel","Mike, I got this three times, and the third one was dated next week. Are you okay?"],
+ sarah:["Sarah","I read it. Then one of the doors in the photograph closed."],
+ bureau:["NOTICE","Your correspondence has been logged. Please do not write to this office about the greenhouse."]
+};
+function send_new(to,msg){
+ const key=Object.keys(people).find(k=>to.toLowerCase().includes(k));
+ const id="x"+(++count);
+ L[id]={from:"Michael",to,date:"SENT",text:msg};shown.push(id);
+ const back="r"+count;
+ L[back]=key
+  ?{from:people[key][0],to:"Michael",date:"REPLY",text:people[key][1]}
+  :{from:"MAILER-DAEMON",to:"Michael",date:"RETURNED",text:`Your message to ${to} did not leave the house.\n\nThe terminal kept a copy.`};
+ show(id);add(back);
+}
+$("write").onclick=()=>{
+ open=null;list();
+ const to=el("input"),msg=el("textarea"),words=el("div","","reply"),b=el("button","Send");
+ to.placeholder="To: mom, daniel, sarah, bureau, or any address";to.setAttribute("aria-label","To");
+ msg.placeholder="Your message";msg.rows=8;msg.setAttribute("aria-label","Message");
+ ["greenhouse","awake","the door","listening","counting","KRAKEN"].forEach(w=>{
+  const c=el("button",w);c.onclick=()=>{msg.value+=(msg.value&&!msg.value.endsWith(" ")?" ":"")+w};words.append(c)});
+ b.onclick=()=>{if(to.value.trim()&&msg.value.trim())send_new(to.value.trim(),msg.value)};
+ $("read").replaceChildren(el("div","New mail. Nothing here leaves the game.","head"),to,msg,words,b);
+};
+start();
+</script>
 </body>
 </html>
