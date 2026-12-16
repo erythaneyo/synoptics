@@ -5,52 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Correspondence</title>
 <style>
-:root{--bg:#1b1214;--panel:#261a1d;--paper:#e6d5cf;--ink:#2b1a1c;--rose:#bd8580;--dim:#6a3a3c}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--paper);font:15px/1.6 "Courier Prime","Courier New",monospace}
-.wrap{max-width:1000px;margin:auto;padding:16px}
-a{color:var(--rose)}
-nav{display:flex;flex-wrap:wrap;gap:16px;font-size:13px}
-h1{font:400 clamp(26px,6vw,44px)/1.1 Georgia,serif;letter-spacing:.12em;margin:20px 0 4px}
-.app{display:grid;grid-template-columns:280px 1fr;border:2px solid var(--dim);margin-top:14px}
-#list{background:var(--panel);border-right:2px solid var(--dim);max-height:70vh;overflow:auto}
-button{font:inherit;cursor:pointer;background:none;color:inherit;border:1px solid var(--rose);padding:6px 12px}
-button:hover:not(:disabled),button:focus-visible{background:var(--rose);color:var(--ink)}
-button:disabled{opacity:.35;cursor:default}
-#list button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--dim)}
-#list button.on{background:var(--dim);color:var(--paper)}
+html,body{height:100%;margin:0}
+body{background:#2f6f73;padding:14px;font:13px/1.55 Tahoma,Verdana,sans-serif;color:#1d2529}
+.win{height:100%;display:flex;flex-direction:column;background:#d6d9d4;border:2px solid;border-color:#fff #4b5358 #4b5358 #fff;box-shadow:6px 6px 0 #0004}
+.title{background:linear-gradient(90deg,#17324d,#5b8fb0);color:#fff;font-weight:bold;padding:5px 9px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:5px}
+.bar a{margin-left:8px;color:#17324d;text-decoration:none}
+.bar a:hover{text-decoration:underline}
+.bar .gap{flex:1}
+button{font:inherit;cursor:pointer;color:#1d2529;background:#d6d9d4;border:2px solid;border-color:#fff #4b5358 #4b5358 #fff;padding:3px 11px}
+button:active:not(:disabled){border-color:#4b5358 #fff #fff #4b5358}
+button:focus-visible{outline:2px dotted #17324d;outline-offset:1px}
+button:disabled{color:#8a9094;cursor:default}
+.app{flex:1;min-height:0;display:grid;grid-template-columns:240px minmax(0,1fr);gap:5px;padding:0 5px}
+#list,#read{overflow:auto;background:#fff;border:2px solid;border-color:#4b5358 #fff #fff #4b5358}
+#list button{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #dde1e3}
+#list button.on{background:#17324d;color:#fff}
 #list small{display:block;opacity:.7}
-.new:before{content:"● ";color:#ff6b5e}
-#read{background:var(--paper);color:var(--ink);padding:22px;min-height:460px;max-height:70vh;overflow:auto}
-.head{font-size:12px;border-bottom:1px solid var(--dim);padding-bottom:8px;margin-bottom:14px}
-.body{white-space:pre-wrap}
-.reply{border-top:2px dashed var(--dim);margin-top:22px;padding-top:12px}
-.reply button{border-color:var(--dim);margin:3px}
-.blank{min-width:110px;border-style:dashed}
-.meter{height:8px;background:var(--panel);border:1px solid var(--dim);margin-top:6px}
-.meter i{display:block;height:100%;width:0;background:#ff6b5e;transition:width 1s}
+.new{font-weight:bold}
+.new:before{content:"✉ "}
+#read{padding:18px}
+.head{background:#eef1ea;border-bottom:1px solid #aab0a8;margin:-18px -18px 16px;padding:9px 18px;font-size:12px}
+.body{white-space:pre-wrap;max-width:65ch;font-size:14px}
+.reply{border-top:1px solid #aab0a8;margin-top:22px;padding-top:12px}
+.reply button{margin:3px}
+.blank{min-width:110px;background:#fffbd1}
+#read input,#read textarea{display:block;width:100%;margin:8px 0;padding:6px;font:inherit;border:2px solid;border-color:#4b5358 #d6d9d4 #d6d9d4 #4b5358}
+.status{display:flex;align-items:center;gap:8px;padding:5px 9px;font-size:12px}
+.meter{width:150px;height:12px;background:#fff;border:1px solid #4b5358}
+.meter i{display:block;height:100%;width:0;background:#c4622d;transition:width 1s}
+#note{position:fixed;right:24px;bottom:52px;max-width:280px;background:#fffbd1;border:1px solid #1d2529;box-shadow:3px 3px 0 #0004;padding:11px 14px;cursor:pointer}
+#note:empty{display:none}
 .shake{animation:s .4s 3}
 @keyframes s{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-@media(max-width:700px){.app{grid-template-columns:1fr}#list{max-height:210px;border-right:0}#read{max-height:none}}
-@media(prefers-reduced-motion:reduce){.shake{animation:none}}
-#read input,#read textarea{display:block;width:100%;margin:6px 0;padding:8px;font:inherit;background:#fff8;border:1px solid var(--dim);color:var(--ink)}
+@media(max-width:700px){body{padding:0}.app{grid-template-columns:minmax(0,1fr);grid-template-rows:150px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}.meter i{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<nav><a href="index.html">HOME</a><a href="about.html">WHO?</a><a href="links.html">PLACES</a><a href="guestbook.html">VISITORS</a><a href="updates.html">LOG</a></nav>
-<h1>CORRESPONDENCE</h1>
-<div>LETTERS // FILE 005. You are Michael. Answer your mail. Choose your words carefully.</div>
-<p style="margin:12px 0 0">Something is listening <span id="pct">0%</span></p>
-<div class="meter"><i id="bar"></i></div>
-<p><button id="write">Write new mail</button> <span id="note" role="status"></span></p>
-<main class="app" id="app">
-<div id="list"></div>
-<article id="read" aria-live="polite"></article>
-</main>
-<p style="color:var(--rose)">Keep the door shut behind you.</p>
-<footer style="font-size:12px;opacity:.6">synoptics // FILE 005. Copyright © 2001. All rights reserved.</footer>
+<div class="win">
+<div class="title">Correspondence - File 004-A</div>
+<div class="bar"><button id="write">Write new mail</button><span class="gap"></span><a href="index.html">Home</a><a href="about.html">Who?</a><a href="links.html">Places</a><a href="guestbook.html">Visitors</a><a href="updates.html">Log</a></div>
+<main class="app" id="app"><div id="list"></div><article id="read" aria-live="polite"></article></main>
+<div class="status"><span>Something is listening</span><div class="meter"><i id="bar"></i></div><span id="pct">0%</span></div>
 </div>
+<div id="note" role="status"></div>
 <script>
 const $=id=>document.getElementById(id);
 const L={
@@ -110,7 +110,7 @@ The terminal is not in the basement anymore. I mean the basement is not in the b
 I think the computer is glad that you came.`}
 };
 let shown,unread,score,done,used,open,queue=[],timer=0,count=0;
-function start(){clearTimeout(timer);timer=0;queue=[];$("note").textContent="";shown=["mom"];unread=new Set(shown);score=0;done={};used=[];$("bar").style.width="0";$("pct").textContent="0%";show("mom")}
+function start(){clearTimeout(timer);timer=0;queue=[];$("note").textContent="You are Michael. Answer your mail. Choose your words carefully.";shown=["mom"];unread=new Set(shown);score=0;done={};used=[];$("bar").style.width="0";$("pct").textContent="0%";show("mom")}
 function add(...ids){queue.push(...ids);tick()}
 function tick(){
  if(timer||!queue.length)return;
@@ -207,6 +207,9 @@ $("write").onclick=()=>{
  b.onclick=()=>{if(to.value.trim()&&msg.value.trim())send_new(to.value.trim(),msg.value)};
  $("read").replaceChildren(el("div","New mail. Nothing here leaves the game.","head"),to,msg,words,b);
 };
+let hide;
+new MutationObserver(()=>{clearTimeout(hide);if($("note").textContent)hide=setTimeout(()=>$("note").textContent="",8000)}).observe($("note"),{childList:true});
+$("note").onclick=()=>$("note").textContent="";
 start();
 </script>
 </body>
