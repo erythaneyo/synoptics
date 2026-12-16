@@ -60,6 +60,21 @@ button:disabled{color:#8a9094;cursor:default}
 @keyframes wag{to{transform:rotate(14deg)}}
 .eyes{transform-origin:60px 49px;animation:blink 4.5s infinite}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+/* archive, chat, finale */
+.title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.title button{font-weight:normal}
+.empty{padding:10px}
+.log{max-height:45vh;overflow:auto;margin-bottom:12px}
+.log p{width:fit-content;max-width:80%;margin:6px 0;padding:7px 11px;border:1px solid #7d857c;border-radius:12px}
+.log .me{margin-left:auto;background:#fffbd1}
+#read form{display:flex;gap:6px;align-items:center;margin-top:8px}
+#read form input{margin:0}
+#finale{position:fixed;inset:0;z-index:8;overflow:auto;display:flex;padding:20px;color:#fff;font-size:17px;line-height:1.7}
+#finale[hidden]{display:none}
+.card{margin:auto;max-width:52ch;text-align:center}
+.card .pup{width:170px}
+.card h2{font-size:34px;letter-spacing:4px;margin:8px 0}
+.card small{display:block;text-transform:uppercase;letter-spacing:2px;opacity:.7}
 /* polish */
 body{background:#2f6f73 radial-gradient(#ffffff14 1px,transparent 1px) 0 0/6px 6px}
 .win{max-width:1000px;margin:0 auto}
@@ -78,12 +93,13 @@ body{background:#2f6f73 radial-gradient(#ffffff14 1px,transparent 1px) 0 0/6px 6
 <body>
 <div id="boot"><button id="power">Power on</button> (sound on)<div id="bios"></div></div>
 <div class="win">
-<div class="title">Correspondence - File 004-A</div>
-<div class="bar"><button id="write">Write new mail</button><button id="mute">Sound: on</button><span class="gap"></span><a href="index.html">Home</a><a href="about.html">Who?</a><a href="links.html">Places</a><a href="guestbook.html">Visitors</a><a href="updates.html">Log</a></div>
+<div class="title">Correspondence - File 004-A<button id="arch" aria-pressed="false">Archived (0)</button></div>
+<div class="bar"><button id="write">Write new mail</button><button id="talk">Talk to Mom</button><button id="mute">Sound: on</button><span class="gap"></span><a href="index.html">Home</a><a href="about.html">Who?</a><a href="links.html">Places</a><a href="guestbook.html">Visitors</a><a href="updates.html">Log</a></div>
 <main class="app" id="app"><div id="list"></div><article id="read" aria-live="polite"></article></main>
 <div class="status"><span id="mood">Something is listening</span><div class="meter"><i id="bar"></i></div><span id="pct">0%</span></div>
 </div>
 <div id="note" role="status"></div>
+<div id="finale" hidden></div>
 <svg id="disky" viewBox="-6 -14 132 136" aria-hidden="true">
 <g stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="#fff">
 <path class="fur tail" d="M82 100q16 0 17-20q-4 5-8 3q0 8-11 9"/>
@@ -108,7 +124,19 @@ daniel:{from:"Daniel",date:"04/17/2001",text:"Mike,\n\nYou alive? You still mess
 sarah:{from:"Sarah",date:"04/18/2001",text:"Hey Michael,\n\nThis is going to sound dumb. I was looking at that picture of your garden again. Were there always that many doors? I counted twice.",
  op:{g:"Daniel says you're okay. I hope he's right.",b:"Daniel says you brushed him off.",w:"Daniel says you've been acting weird about the greenhouse.",e:"Daniel drove by. He asked me if you added a floor.",x:"Daniel forwarded your email with just a question mark."}},
 bureau:{from:"BASALIC",date:"04/21/2001",text:"Resident,\n\nOur records show a malformed unit at this address. This is not considered urgent. It has been placed in the maintenance queue.\n\nPlease reply with its current condition.",
- op:{g:"No further action is needed on your part.",b:"Please answer accurately. It saves paperwork.",w:"Some attachment to equipment is common.",e:"Please do not feed the equipment.",x:"Plain language is preferred."}}};
+ op:{g:"No further action is needed on your part.",b:"Please answer accurately. It saves paperwork.",w:"Some attachment to equipment is common.",e:"Please do not feed the equipment.",x:"Plain language is preferred."}},
+mom2:{from:"Mom",date:"04/20/2001",text:"Michael,\n\nI drove past on Sunday. Every light was on, even in windows I don't remember you having. I rang the bell for ten minutes.\n\nYour father says I counted wrong. I did not count wrong.",
+ op:{g:"You sounded like yourself last time. Please stay that way.",b:"I am done being polite about this.",w:"I dreamed you had leaves in your hair.",e:"The computer here typed your name by itself.",x:"And please use real sentences this time."}},
+daniel2:{from:"Daniel",date:"04/27/2001",text:"Mike,\n\nI came over. Your key was under the mat, so I went in. I walked down your hallway for twenty minutes and then I got scared and turned around.\n\nThe walk back took four seconds.",
+ op:{g:"I want to believe you've got this.",b:"And don't tell me it's nothing.",w:"There was moss on the light switches.",e:"Something down there said thanks for visiting.",x:"I can't even tell if you read these."}},
+chimera:{from:"CHIMERA",date:"DATE UNKNOWN",text:"Quick one. The growth on the back: is it warm? Has it moved?\n\nPlease don't trim it.",
+ op:{g:"Cold is better, if you have a choice.",b:"We can tell when residents round down.",w:"We are very interested in your leaves.",e:"We advise against naming it.",x:"Short answers are fine. Real ones are better."}},
+sarah2:{from:"Sarah",date:"05/02/2001",text:"Michael,\n\nI printed the garden photo before all this. The print is changing too. There's a person in the greenhouse window now. He's wearing your sweater.\n\nWhat do I do with it?",
+ op:{g:"You've been straight with me so far.",b:"And don't brush me off again.",w:"The person has started waving.",e:"He is holding my spare key.",x:"Please just answer normally."}},
+mom3:{from:"Mom",date:"05/06/2001",text:"Sweetheart,\n\nIt's almost Mother's Day and I don't want a card. I want to know you're coming out of that house.\n\nYour old bed is made up. Are you coming?",
+ op:{g:"I'm so proud of how you've been talking to me.",b:"Even after everything you said.",w:"Bring the plants if you have to.",e:"Your father left the porch light on. It won't turn off.",x:"Yes or no, honey."}},
+bureau2:{from:"BASALIC",date:"05/09/2001",text:"Resident,\n\nYour file has reached the front of the queue. This is the final form before the maintenance visit.\n\nState your intention regarding the unit.",
+ op:{g:"Your cooperation has been noted favorably.",b:"Previous inaccuracies have been noted.",w:"The room count at your address is now 212.",e:"Your address is no longer on our maps. We will find it.",x:"Please use the words provided."}}};
 const R={
 mom:{p:["Mom, I am ",". The greenhouse is ","."],a:[["good","g"],["busy","b"],["growing","w"],["hungry","e"],["a tomato","x"]],c:[["doing great","g"],["none of your business","b"],["listening","w"],["feeding","e"],["Tuesday","x"]],
  o:{g:"Oh good. Come for dinner Sunday and bring tomatoes.",b:"Excuse me? I am your MOTHER. Fine. Starve.",w:"What the hell are you talking about Michael?? Are you smoking again???",e:"Your father read that and unplugged our computer. It stayed on. What did you send us?",x:"Honey that is not a sentence. Drink some water and call me."}},
@@ -117,12 +145,23 @@ daniel:{p:["Daniel, I ",". The computer is ","."],a:[["moved it downstairs","g"]
 sarah:{p:["Sarah, please ",". The new doors are ","."],a:[["delete the photo","g"],["stop looking","b"],["look closer","w"],["come inside","e"],["eat the photo","x"]],c:[["not safe","g"],["not real","b"],["growing","w"],["for you","e"],["made of soup","x"]],
  o:{g:"Deleted. Thank you for being honest.",b:"I know what I saw. Don't treat me like I'm stupid.",w:"I looked closer. The hallway behind the window goes further than the house does.",e:"I'm on your porch. The door was already open.",x:"That isn't funny. I'm scared."}},
 bureau:{p:["To BASALIC: SYNOPTICS is ",". Your maintenance visit is ","."],a:[["growing a mass","g"],["just old junk","b"],["dreaming","w"],["waiting for you","e"],["a fax machine","x"]],c:[["welcome","g"],["not needed","b"],["already a room","w"],["dinner","e"],["a big squid","x"]],
- o:{g:"Thank you. A technician will be assigned in the usual order.",b:"Noted. Maintenance will take place either way.",w:"Noted. Please keep a log of any new rooms.",e:"Noted. Your file has been moved up slightly.",x:"We could not process this. A form is enclosed."}}};
-const next={mom:["daniel"],daniel:["cat","sarah"],sarah:["hall","bureau"],bureau:["mantic","chimera","deep","phantom","kraken","end"]};
+ o:{g:"Thank you. A technician will be assigned in the usual order.",b:"Noted. Maintenance will take place either way.",w:"Noted. Please keep a log of any new rooms.",e:"Noted. Your file has been moved up slightly.",x:"We could not process this. A form is enclosed."}},
+ mom2:{p:["Mom, the lights are "," and I am ","."],a:[["a timer","g"],["my business","b"],["photosynthesis","w"],["for guests","e"],["soup","x"]],c:[["staying out","g"],["fine, go home","b"],["taking root","w"],["setting the table","e"],["a lamp","x"]],
+ o:{g:"A timer. All right. I'm bringing a casserole Saturday, and you're eating it on the porch.",b:"Fine. I'll go. I left the casserole on your step. It's gone and so is the step.",w:"Roots? Michael, you come out of that dirt right now.",e:"Who are the guests, Michael? Why is there a place card with my name?",x:"A LAMP. I'm calling a doctor."}},
+ daniel2:{p:["Dude, stay "," because the hallway is ","."],a:[["outside","g"],["out of my house","b"],["very still","w"],["for dinner","e"],["purple","x"]],c:[["broken","g"],["none of your concern","b"],["still growing","w"],["hungry","e"],["a sandwich","x"]],
+ o:{g:"Deal. I'll sit in the truck. If your porch light blinks twice I'm coming in with a crowbar.",b:"Wow. Okay. Your key's in your mailbox. Good luck, man.",w:"I stayed very still. The floor didn't. It's moving toward you, I think.",e:"That's not funny. I hear plates.",x:"Mike, what?"}},
+ chimera:{p:["It is "," and it has ","."],a:[["cold","g"],["not your problem","b"],["blooming","w"],["purring","e"],["a trumpet","x"]],c:[["not moved","g"],["nothing to say","b"],["made a second one","w"],["asked for you","e"],["a mortgage","x"]],
+ o:{g:"Excellent news. Keep the basement door closed.",b:"We'll write down 'warm'. It usually is.",w:"Two. Lovely. Please don't introduce them.",e:"It asked for us too. We declined.",x:"We've marked the form 'confused'."}},
+ sarah2:{p:["Sarah, "," the print. That man is ","."],a:[["burn","g"],["forget","b"],["water","w"],["frame","e"],["lick","x"]],c:[["not me","g"],["nobody","b"],["sprouting","w"],["coming over","e"],["a coupon","x"]],
+ o:{g:"Burned it. It smelled like a garden. I'm glad you're still you.",b:"Nobody doesn't wear your sweater, Michael.",w:"I put it in a saucer of water. It grew a tiny door.",e:"I framed it. There's a knock at my door and he's gone from the photo.",x:"Are you listening to yourself?"}},
+ mom3:{p:["Mom, I am "," and you should ","."],a:[["coming home","g"],["staying here","b"],["in bloom","w"],["making room","e"],["a teapot","x"]],c:[["keep the light on","g"],["stop asking","b"],["bring soil","w"],["come downstairs","e"],["marry a fish","x"]],
+ o:{g:"The light's on. Drive carefully. I love you so much.",b:"All right, Michael. I'll stop. The light stays on anyway.",w:"I bought the soil. I don't know why I bought so much.",e:"I'm putting my shoes on. Which stairs, honey?",x:"I'm going to sit down."}},
+ bureau2:{p:["My intention is "," the unit. My house is ","."],a:[["to surrender","g"],["to ignore","b"],["to join","w"],["to feed","e"],["to juggle","x"]],c:[["closed","g"],["perfectly normal","b"],["a garden","w"],["open","e"],["a kazoo","x"]],
+ o:{g:"Accepted. A crew is on the way. Do not go downstairs without them.",b:"Recorded as inaccurate. No crew will be sent.",w:"Recorded. You will be listed as part of the fixture.",e:"Recorded. Your address has been moved to the other list.",x:"Recorded as illegible. We will guess."}}};
+const next={mom:["daniel"],daniel:["cat","sarah"],sarah:["mom2"],mom2:["hall","bureau"],bureau:["daniel2"],daniel2:["mantic","chimera"],chimera:["sarah2"],sarah2:["deep","mom3"],mom3:["phantom","bureau2"],bureau2:["kraken","end"]};
 const extra={
 cat:{from:"Michael",to:"NOT SENT",date:"02/2001",text:"The mass on the back of it is warm. I pulled the plug an hour ago. The screen is still on.\n\nI'm taking it back to the basement. It was fine down there. It was fine."},
 mantic:{from:"MANTIC",to:"",date:"DATE UNKNOWN",text:"Michael,\n\nWe've picked up your file. Nothing to worry about yet. Two colleagues will be in touch. Please answer them when you can."},
-chimera:{from:"CHIMERA",to:"",date:"DATE UNKNOWN",text:"Quick one. The growth on the back: is it warm? Has it moved?\n\nPlease don't trim it."},
 phantom:{from:"PHANTOM",to:"",date:"DATE UNKNOWN",text:"We pinged your machine to check on it.\n\nIt pinged us first."},
 kraken:{from:"KRAKEN",to:"",date:"DATE UNKNOWN",text:"KRAKEN, BASALIC escort. We're outside. Take your time.\n\nNice greenhouse."},
 hall:{from:"Michael",to:"NOT SENT",date:"DATE UNKNOWN",text:"The upstairs hallway measured 41 feet on Monday. On Tuesday I walked for an hour and did not reach the end.\n\nNew doors. Very clean rooms. My furniture in them."},
@@ -140,11 +179,11 @@ let waiting={},run=0;
 function wait(key,then){
  waiting[key]=true;const r=run;
  setTimeout(()=>{if(r!==run)return;delete waiting[key];then()},delay())}
-function start(){run++;waiting={};if(window.reset)reset();
+function start(){run++;waiting={};chat=[];typing=false;used={};huh=0;archive=false;$("finale").hidden=true;if(window.reset)reset();
  clearTimeout(timer);timer=0;queue=[];L={mom:{...BASE.mom}};shown=["mom"];unread=new Set(shown);done={};tally={g:0,b:0,w:0,e:0};heat=0;last="g";
  meter();$("note").textContent="You are Michael. Answer your mail. Choose your words carefully.";show("mom")}
 function meter(){
- const pct=Math.min(100,heat*12.5);$("bar").style.width=pct+"%";
+ const pct=Math.min(100,heat*5);$("bar").style.width=pct+"%";
  $("pct").textContent=pct+"% | upstairs hallway: "+(41+heat*heat*3)+" ft";
  $("mood").textContent=["Something is listening","Something is learning","The house is growing","It knows your name"][Math.min(3,Math.floor(pct/30))]}
 function add(...ids){queue.push(...ids);tick()}
@@ -156,9 +195,15 @@ function build(id){
  else if(extra[id])L[id]=extra[id];
  else if(id==="end"){const k=["e","w","b","g"].reduce((x,y)=>tally[y]>tally[x]?y:x);L.end={from:"SYNOPTICS",date:"DATE UNKNOWN",text:"hello michael.\n\n"+OPEN[k]+"\n\ncome downstairs.",end:k}}}
 function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+const mine=id=>L[id].from==="Michael";
+let archive=false;
 function list(){
- $("list").replaceChildren(...shown.map(id=>{const l=L[id],b=el("button","",id===open?"on":"");
+ const old=shown.filter(mine),n=old.filter(id=>unread.has(id)).length;
+ $("arch").textContent=archive?"Back to inbox":"Archived ("+old.length+")"+(n?" •":"");$("arch").setAttribute("aria-pressed",archive);
+ const ids=shown.filter(id=>mine(id)===archive);
+ $("list").replaceChildren(...(archive&&!ids.length?[el("small","Nothing archived yet.","empty")]:[]),...ids.map(id=>{const l=L[id],b=el("button","",id===open?"on":"");
   b.append(el("span",l.from+(l.to?" → "+l.to:""),unread.has(id)?"new":""),el("small",l.date));b.onclick=()=>show(id);return b}))}
+$("arch").onclick=()=>{archive=!archive;list()};
 function show(id){
  open=id;unread.delete(id);list();
  const l=L[id],r=$("read");
@@ -181,12 +226,32 @@ function send(id,pick){
  done[id]=`YOU SENT:\n${c.p[0]+pick[0][0]+c.p[1]+pick[1][0]+c.p[2]}\n\n${L[id].from.toUpperCase()} REPLIED:\n${c.o[k]}`;
  const full=done[id];done[id]=full.split("\n\n")[0];
  wait(id,()=>{done[id]=full;if(open===id)show(id);else $("note").textContent=L[id].from+" replied.";add(...next[id]);const r=run;setTimeout(()=>{if(r===run)react(k)},2500)});
- if(heat>4){$("app").classList.remove("shake");void $("app").offsetWidth;$("app").classList.add("shake")}
+ if(heat>8){$("app").classList.remove("shake");void $("app").offsetWidth;$("app").classList.add("shake")}
  show(id)}
-function ending(k){setTimeout(()=>face(3));run++;waiting={};
- clearTimeout(timer);timer=0;queue=[];
- const b=el("button","Play again");b.onclick=start;
- $("read").replaceChildren(el("h2","Ending: "+END[k][0]),el("p",END[k][1]),b)}
+const FINALE={
+g:["#1d4f63",2,["Three knocks. Polite ones. BASALIC is a tired woman with a clipboard and four men with a very long extension cord. There is nowhere to plug it in. They seem used to that.","\"Stay at the top of the stairs,\" she says. You do. You hear them counting rooms backwards. 212. 140. 9. Each number makes the floor settle.","They carry SYNOPTICS out wrapped in a moving blanket. As it passes it asks, very quietly, if you will write. You look at your shoes until the truck door shuts.","Mom's porch light is on. The old bed is made. Daniel is eating your plate of pot roast, and Sarah is showing everyone a photo of a garden with exactly one door.","You sleep eleven hours. The hallway to the bathroom is nine feet long. You measure it twice, and then you stop measuring."],"HOME"],
+b:["#2b2b30",5,["Nobody comes. Why would they? You said it was fine. You said it to your mother.","You find the socket behind SYNOPTICS. There is no plug in it. There is no socket either, only a neat square of skin-warm plaster.","You start up the stairs. Fourteen steps, the way it has always been. At step ninety you sit down. At step four hundred you stop counting.","Somewhere above, the phone rings. It rings the way it rings at your mother's house when she is calling you. You know exactly what you would say now.","The screen below lights the stairwell. NEW MAIL, it says, over and over, so you can find your way back down."],"STILL FINE"],
+w:["#1f5c3a",4,["You take a chair into the greenhouse. You only mean to sit for a minute. The glass is warm and the afternoon does not seem to be going anywhere.","Your toes find the soil through your socks. It is the best thing you have ever felt. You are not alarmed, and you notice that you are not alarmed.","Mom arrives with a bag of the good soil. She looks at you for a long time. Then she pulls up another chair and takes off her shoes.","Daniel waters you both on Fridays. Sarah photographs you in spring. In every print there are more flowers and no doors at all.","BASALIC sends a form asking for your condition. You answer by turning slightly toward the light."],"IN BLOOM"],
+e:["#4a0b12",0,["You open the front door before they can knock. \"Right this way,\" you say, in a voice you have been practicing without knowing it.","The crew follows you down. Sublevel, sublevel, catacomb. One by one you stop hearing their boots. Their clipboards stack up neatly by themselves.","SYNOPTICS waits at the bottom, large as a chapel. It has grown you a chair out of the same stuff as the mass. It is exactly your size.","Upstairs, every computer on the street turns on. Daniel's. Sarah's. The one your father finally got working.","You sit down. You compose a new message. Dear Mom, you write, with all seven voices. Come for dinner Sunday."],"THE HOST"],
+s:["#0b0b0b",6,["The door is shut. You keep it shut. It was in the small words all along.","The house on this side is quiet and ordinary. One story. No greenhouse additions. No mail.","In the basement there is an old computer, intact, working, nothing wrong with it at all.","You blow the dust off the top. It feels slightly warm, probably from the pipes.","You think it would look cool in the greenhouse."],"AGAIN"]};
+function found(k){let f=[];try{f=JSON.parse(localStorage.getItem("endings")||"[]")}catch(e){}
+ if(!f.includes(k))f.push(k);try{localStorage.setItem("endings",JSON.stringify(f))}catch(e){}return f.length}
+function chime(k){if(!vol)return;({g:[392,494,587,784],b:[220,208,196,147],w:[294,370,440,554],e:[110,117,156,78],s:[523,523,523,131]})[k].forEach((f,i)=>tone(f,ac.currentTime+i*.3,2.5,.09,"triangle"))}
+function ending(k){
+ run++;waiting={};typing=false;clearTimeout(timer);timer=0;queue=[];$("note").textContent="";
+ const [bg,fc,scenes,title]=FINALE[k],box=$("finale");let i=0;
+ route=k==="s"?"g":k;dark=k==="e"?4:0;dress();
+ box.hidden=false;box.style.background=bg;
+ function draw(){
+  const last=i===scenes.length,pup=$("disky").cloneNode(true);
+  face(last?{g:2,b:5,w:4,e:0,s:6}[k]:fc);
+  const c=$("disky").cloneNode(true);c.removeAttribute("id");c.setAttribute("class","pup");c.querySelector("#paw").removeAttribute("id");
+  const card=el("div","","card");card.append(c,el("small","Ending: "+END[k][0]));
+  if(!last){card.append(el("p",scenes[i]))}
+  else{card.append(el("h2",title),el("p",END[k][1]),el("p","You sent "+(tally.g+tally.b+tally.w+tally.e)+" replies. Good "+tally.g+", bad "+tally.b+", weird "+tally.w+", evil "+tally.e+"."),el("p","Endings found: "+found(k)+" of 5"));chime(k)}
+  const b=el("button",last?"Play again":"Continue ("+(i+1)+"/"+scenes.length+")");
+  b.onclick=()=>{if(last)start();else{i++;draw()}};card.append(b);box.replaceChildren(card);b.focus()}
+ draw()}
 const people={mom:["Mom","Michael I got your email. Your father printed it. CALL ME."],daniel:["Daniel","I got this three times. The third one is dated next week."],sarah:["Sarah","I read it. One of the doors in the photo just closed."],basalic:["BASALIC","Your message has been logged."],bureau:["BASALIC","Your message has been logged."],kraken:["KRAKEN","Position held. We can hear the walls."],mantic:["MANTIC","Noted. Added to your file."],chimera:["CHIMERA","Interesting. Is it still warm?"],phantom:["PHANTOM","Received. It read this before we did."]};
 function sendNew(to,msg){
  const low=to.toLowerCase(),n=++count;
@@ -196,6 +261,7 @@ function sendNew(to,msg){
  extra["r"+n]=secret?{from:"SYNOPTICS",date:"NOW",text:"you read the small words.\n\nvery well. shut it.",end:"s"}
   :key?{from:people[key][0],date:"REPLY",text:people[key][1]}
   :{from:"MAILER-DAEMON",date:"RETURNED",text:`Your message to ${to} did not leave the house.\n\nSYNOPTICS kept a copy.`};
+ archive=true;
  wait("x"+n,()=>{
   L["r"+n]=extra["r"+n];shown.push("r"+n);unread.add("r"+n);list();
   if(open==="x"+n)show("x"+n);$("note").textContent="You've got mail! From "+L["r"+n].from+"."});
@@ -208,6 +274,36 @@ $("write").onclick=()=>{
  ["greenhouse","awake","the door","listening","catacombs"].forEach(w=>{const c=el("button",w);c.onclick=()=>{msg.value+=(msg.value?" ":"")+w};words.append(c)});
  b.onclick=()=>{if(to.value.trim()&&msg.value.trim())sendNew(to.value.trim(),msg.value)};
  $("read").replaceChildren(el("div","New mail. Nothing here leaves the game.","head"),to,msg,words,el("p"),b)};
+const MOM=[
+ ["How's Dad?",/dad|father/,["He's on that computer till two in the morning. He says it's playing solitaire with him.","He asked if you still have his ladder. Then he asked how tall your house is now.","He's asleep in the chair. Finally. The screen is still going."]],
+ ["I'm eating",/eat|food|dinner|hungry|cook|tomato/,["What did you eat? And don't say crackers.","I'll make the pot roast Sunday. You always had two plates.","Good. Something with a vegetable in it, please."]],
+ ["My plants",/plant|greenhouse|garden|leaf|leaves/,["You were such a gentle kid with plants. You apologized to a fern once.","Are they getting enough light? Are YOU?","If one of them is bigger than you, we are going to talk."]],
+ ["The computer",/computer|synoptics|machine|screen/,["Where did you even get that old thing? The basement, you said. We never saw it go in.","Unplug it, honey. ...What do you mean it isn't plugged in?","I don't like how you say its name."]],
+ ["I'm scared",/scared|afraid|help|wrong|can't sleep/,["Oh, baby. Stay on with me. Tell me one thing you can see that's normal.","You don't have to fix it tonight. Come sleep here.","I'm right here. I have been the whole time."]],
+ ["I love you",/love|miss/,["I love you too, you strange boy.","There he is. There's my Michael.","I love you. Call me so I can hear you say it."]],
+ ["Sorry",/sorry|apolog/,["You're forgiven. You were forgiven before you said it.","It's all right. Just don't disappear on me.","Apology accepted. Now drink some water."]],
+ ["Tell me a story",/story|remember|little/,["When you were six you built a whole city out of shoeboxes and cried because it had no doors.","You used to leave the porch light on for stray cats. None of them were ever cats you knew.","Your first plant was a bean in a wet paper towel. You checked it every hour all night."]]];
+const HUH=["Mm-hm. Keep talking, I'm doing dishes.","Say that again? The line's crackly. Is someone else on it?","Honey, I don't follow, but I like hearing from you.","Your father says hi. At least something said hi."];
+let chat=[],typing=false,used={},huh=0;
+function momReply(msg){
+ const low=msg.toLowerCase().replace(/’/g,"'"),t=MOM.find(t=>t[1].test(low));
+ if(!t)return HUH[huh++%HUH.length];
+ const n=used[t[0]]||0;used[t[0]]=n+1;return t[2][n%t[2].length]}
+function say(msg){
+ if(typing||!msg.trim())return;typing=true;chat.push(["You",msg.trim()]);const r=run,a=momReply(msg);talk();
+ setTimeout(()=>{if(r!==run)return;typing=false;chat.push(["Mom",a]);if(open==="chat")talk();else $("note").textContent="Mom replied."},2000+Math.random()*1500)}
+function talk(){
+ open="chat";list();
+ const log=el("div","","log"),topics=el("div"),form=el("form"),inp=el("input"),send=el("button","Send");
+ chat.forEach(([w,m])=>log.append(el("p",w+": "+m,w==="Mom"?"them":"me")));
+ if(typing)log.append(el("p","Mom is typing...","dots"));
+ MOM.forEach(t=>{const b=el("button",t[0]);b.disabled=typing;b.onclick=()=>say(t[0]);topics.append(b)});
+ inp.placeholder="Or type anything to Mom";inp.setAttribute("aria-label","Message to Mom");
+ form.append(inp,send);form.onsubmit=e=>{e.preventDefault();say(inp.value)};
+ const draft=$("read").querySelector("form input");if(draft&&!typing)inp.value=draft.value;
+ $("read").replaceChildren(el("div","Chat with Mom. Talk as long as you like. It does not change your ending.","head"),log,topics,form);
+ log.scrollTop=log.scrollHeight}
+$("talk").onclick=()=>{if(!chat.length)chat.push(["Mom","Michael? Your father set up the chat thing. Talk to me."]);talk()};
 let hide;
 new MutationObserver(()=>{clearTimeout(hide);if($("note").textContent)hide=setTimeout(()=>$("note").textContent="",8000)}).observe($("note"),{childList:true});
 $("note").onclick=()=>$("note").textContent="";
