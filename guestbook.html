@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Visitor</title>
+    <title>synoptics // Visitors</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="./styles.css?v=3">
@@ -88,47 +88,25 @@ html.syn-bio-door .site-container { visibility: hidden; }
     100% { opacity: 0; transform: perspective(900px) rotateY(-78deg); }
 }
 
-/* The lock mechanism (appears with the first correct lock) */
-#synGate {
-    position: fixed; top: 0; right: 0; bottom: 0; width: 44px; z-index: 880; pointer-events: none;
-    transform: translateX(140%); transition: transform .55s cubic-bezier(.2,.9,.25,1);
+/* The chains: always in the margins, almost the colour of the wall */
+.syn-chain {
+    position: fixed; top: 0; bottom: 0; width: 30px; z-index: -1; pointer-events: none; opacity: .5;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='30'%20height='64'%20viewBox='0%200%2030%2064'%3E%3Cg%20fill='none'%3E%3Crect%20x='4'%20y='3'%20width='22'%20height='36'%20rx='11'%20stroke='%23421a1d'%20stroke-width='6'/%3E%3Crect%20x='4'%20y='3'%20width='22'%20height='36'%20rx='11'%20stroke='%23743c40'%20stroke-width='1.3'%20transform='translate%28-1.4%20-1.4%29'%20opacity='.55'/%3E%3C/g%3E%3Crect%20x='11'%20y='31'%20width='8'%20height='40'%20rx='4'%20fill='%233a1518'/%3E%3Crect%20x='11'%20y='-33'%20width='8'%20height='40'%20rx='4'%20fill='%233a1518'/%3E%3Crect%20x='12'%20y='33'%20width='2'%20height='36'%20rx='1'%20fill='%23743c40'%20opacity='.45'/%3E%3Crect%20x='12'%20y='-31'%20width='2'%20height='36'%20rx='1'%20fill='%23743c40'%20opacity='.45'/%3E%3C/svg%3E") repeat-y 0 0 / 30px 64px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+    transition: opacity 1.2s ease, filter 1.2s ease;
 }
-#synGate.in { transform: translateX(0); }
-#synGate.shake { animation: synRailShake .35s linear; }
-#synGate.strain { animation: synRailStrain .12s linear infinite; }
-
-.syn-gate-rail {
-    position: absolute; inset: 0;
-    background:
-        radial-gradient(circle at 9px 16px, #80776b 0 2px, transparent 3px) 0 0 / 44px 56px,
-        radial-gradient(circle at 35px 16px, #80776b 0 2px, transparent 3px) 0 0 / 44px 56px,
-        linear-gradient(90deg, #0d0a09, #2c2622 20%, #3b332e 52%, #150f0d);
-    box-shadow: -8px 0 16px rgba(0,0,0,.65), inset 2px 0 0 rgba(255,220,190,.1);
+.syn-chain-l { left: max(-12px, calc((50vw - 425px) / 2 - 15px)); }
+.syn-chain-r { right: max(-12px, calc((50vw - 425px) / 2 - 15px)); }
+.syn-chain[data-n="1"] { opacity: .6; }
+.syn-chain[data-n="2"] { opacity: .72; }
+.syn-chain[data-n="3"] { opacity: .9; }
+.syn-chain.pull { filter: brightness(2.8) contrast(1.15); transition: filter .06s; }
+.syn-chain.strain { animation: synChainStrain .12s linear infinite; filter: brightness(1.9); }
+@keyframes synChainStrain {
+    0% { transform: translateX(0); } 25% { transform: translateX(-1px); } 50% { transform: translateX(1px); }
+    75% { transform: translateX(-.5px); } 100% { transform: translateX(0); }
 }
-.syn-gate-panel {
-    position: absolute; inset: 0;
-    background: repeating-linear-gradient(to bottom, #2a2420 0, #342d28 28px, #120e0c 29px, #120e0c 32px);
-    box-shadow: inset 0 -6px 12px rgba(0,0,0,.6);
-    transition: transform 1.4s cubic-bezier(.55,0,1,.45);
-}
-.syn-gate-panel.open { transform: translateY(-104%); }
-
-.syn-lock {
-    position: absolute; left: -14px; width: 58px; height: 30px; margin-top: -15px; overflow: hidden;
-    border-radius: 3px; border: 1px solid #0b0807; background: linear-gradient(#62564a, #2e2822);
-    box-shadow: 0 3px 7px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,232,200,.16);
-}
-.syn-pin {
-    position: absolute; top: 10px; left: 8px; width: 34px; height: 9px; border-radius: 5px;
-    background: linear-gradient(#e6dcc4, #85796a 55%, #3a332b);
-    transform: translateX(52px); transition: transform .24s cubic-bezier(.3,1.6,.5,1);
-}
-.syn-lock.on .syn-pin { transform: translateX(0); }
-.syn-led {
-    position: absolute; right: 7px; top: 12px; width: 6px; height: 6px; border-radius: 50%;
-    background: #2a120e; transition: background .2s, box-shadow .2s;
-}
-.syn-lock.on .syn-led { background: #ff5a3c; box-shadow: 0 0 8px 2px rgba(255,90,60,.8); }
 
 /* something behind the page, seen through the gap as it is hauled up */
 #synGap {
@@ -137,24 +115,22 @@ html.syn-bio-door .site-container { visibility: hidden; }
     transition: height .5s ease-out;
 }
 
-@keyframes synRailShake {
-    0% { transform: translate(0,0); } 20% { transform: translate(-3px,2px); } 40% { transform: translate(2px,-2px); }
-    60% { transform: translate(-2px,1px); } 100% { transform: translate(0,0); }
+/* the seam along the right edge that the flesh comes through */
+#synCrack {
+    position: fixed; top: 0; bottom: 0; right: 0; width: 0; z-index: 880; pointer-events: none;
+    background: linear-gradient(90deg, rgba(20,0,4,0), #1a0206 35%, #8a1426 75%, #2a0408);
+    box-shadow: -10px 0 30px 6px rgba(160,20,40,.55);
+    transition: width .5s cubic-bezier(.2,.8,.3,1);
 }
-@keyframes synRailStrain {
-    0% { transform: translate(0,0); } 25% { transform: translate(-1.5px,1px); } 50% { transform: translate(1px,-1px); }
-    75% { transform: translate(-1px,-1.5px); } 100% { transform: translate(0,0); }
-}
+#synCrack.open { width: 16px; }
 
 /* The global stylesheet switches off all motion for reduced-motion users.
    The lock mechanism and the door are the point of this page, so they keep their motion. */
 @media (prefers-reduced-motion: reduce) {
-    #synGate { transition: transform .55s cubic-bezier(.2,.9,.25,1) !important; }
-    #synGate.shake { animation: synRailShake .35s linear !important; }
-    #synGate.strain { animation: synRailStrain .12s linear infinite !important; }
-    .syn-gate-panel { transition: transform 1.4s cubic-bezier(.55,0,1,.45) !important; }
-    .syn-pin { transition: transform .24s cubic-bezier(.3,1.6,.5,1) !important; }
-    .syn-led { transition: background .2s, box-shadow .2s !important; }
+    .syn-chain { transition: opacity 1.2s ease, filter 1.2s ease !important; }
+    .syn-chain.pull { transition: filter .06s !important; }
+    .syn-chain.strain { animation: synChainStrain .12s linear infinite !important; }
+    #synCrack { transition: width .5s cubic-bezier(.2,.8,.3,1) !important; }
     #synGap { transition: height .5s ease-out !important; }
     .syn-mark { transition: color 1.4s ease !important; }
     .syn-mark.flash { transition: color .05s !important; }
@@ -172,6 +148,9 @@ html.syn-bio-door .site-container { visibility: hidden; }
 </head>
 
 <body>
+
+<div class="syn-chain syn-chain-l" aria-hidden="true"></div>
+<div class="syn-chain syn-chain-r" aria-hidden="true"></div>
 
 <div class="site-container">
 
@@ -575,10 +554,11 @@ html.syn-bio-door .site-container { visibility: hidden; }
     var perf = { ema: .016, n: 0, lvl: 0 }, LV = [1, .75, .55];
     var tx = new Float32Array(220), ty = new Float32Array(220);
 
+    /* The swelling starts behind the page while the chains strain, then floods at the slam. */
     function growth(gt) {
-        var u = gt / CFG.growSeconds;
-        return clamp(.26 * ss(u / .16) + .30 * ss((u - .22) / .20) +
-                     .24 * ss((u - .52) / .18) + .20 * ss((u - .76) / .24), 0, 1);
+        var FT = 2.7, pre = .07 * ss(gt / 2.6), u = (gt - FT) / 3.0;
+        var fl = u <= 0 ? 0 : clamp(.30 * ss(u / .25) + .30 * ss((u - .2) / .3) + .25 * ss((u - .45) / .3) + .15 * ss((u - .65) / .35), 0, 1);
+        return clamp(pre + (1 - .07) * fl, 0, 1);
     }
 
     /* ---------------- audio: everything is synthesized, nothing is loaded ---------------- */
@@ -648,20 +628,25 @@ html.syn-bio-door .site-container { visibility: hidden; }
         return {
             lockOn: function (n) {
                 if (!ensure()) return;
-                if (n === 1) {                 /* a tumbler: small brass ticks, then a soft seat */
-                    tone('triangle', 1400, 1300, .05, .22, 0); tone('triangle', 1750, 1650, .05, .2, .07); tone('triangle', 1250, 1150, .06, .22, .14);
-                    clunk(.42, 1.35, .17);
-                } else if (n === 2) {          /* a deadbolt: the slide, then the throw */
-                    noise(noiseBuf, .22, 'bandpass', 700, 1800, 3, .14, 0, .02);
-                    clunk(.8, 1, .18); tone('sine', 300, 200, .12, .18, .2);
-                } else {                       /* the heavy latch, and a chain dropping */
-                    clunk(1.1, .8, 0); clunk(.9, .7, .2); rattle(14, .12, .12, .03);
+                var links = [5, 8, 11][n - 1] || 6;
+                tone('sine', 52, 34, .9 + n * .1, .5 + n * .1, 0);                         /* the weight of it */
+                voice('sawtooth', 190, 150, .6, .05, 0, 'bandpass', 520, 380, 8);           /* metal under stress */
+                for (var i = 0; i < links; i++) {                                          /* links running over a wheel */
+                    var d = .05 + i * .06 + Math.random() * .03;
+                    noise(noiseBuf, .045, 'bandpass', 2300 + Math.random() * 1500, null, 7, .1 + n * .02, d);
+                    tone('triangle', 700 + Math.random() * 500, 600, .09, .07, d);
                 }
+                clunk(.8 + n * .15, .62 - n * .04, .12 + links * .06);                    /* and it seats */
             },
-            bolt: function (i) { if (!ensure()) return; clunk(.55, 1 + i * .08, 0); rattle(3, .08, .04, .05); },
-            rail: function () {
+            release: function () {
                 if (!ensure()) return;
-                noise(noiseBuf, .35, 'bandpass', 400, 900, 2, .16, 0, .05); tone('sine', 60, 48, .4, .3, .1);
+                for (var i = 0; i < 34; i++) {
+                    var d = i * .014 + Math.random() * .01;
+                    noise(noiseBuf, .05, 'bandpass', 1800 + Math.random() * 2400 - i * 20, null, 6, .16, d);
+                    tone('triangle', 900 - i * 10 + Math.random() * 400, 500, .1, .06, d);
+                }
+                tone('sine', 70, 22, 1.3, 1, .05); noise(brownBuf, 1.4, 'lowpass', 520, 120, 1, .9, .02, .02);
+                tone('square', 150, 146, .3, .09, .1); tone('square', 157, 150, .3, .08, .1);
             },
             miss: function (had) {
                 if (!ensure()) return;
@@ -674,10 +659,10 @@ html.syn-bio-door .site-container { visibility: hidden; }
             },
             groan: function () {
                 if (!ensure()) return;
-                voice('sawtooth', 58, 44, 2.2, .35, 0, 'lowpass', 160, 80, 1);
-                voice('sawtooth', 61, 47, 2.2, .25, 0, 'lowpass', 150, 80, 1);
+                voice('sawtooth', 58, 44, 2.8, .35, 0, 'lowpass', 160, 80, 1);
+                voice('sawtooth', 61, 47, 2.8, .25, 0, 'lowpass', 150, 80, 1);
                 noise(noiseBuf, 1.6, 'bandpass', 380, 620, 9, .07, .2, .5);
-                rattle(10, .06, .3, .16);
+                rattle(14, .06, .3, .16);
             },
             unlock: function (i) {
                 if (!ensure()) return;
@@ -753,14 +738,14 @@ html.syn-bio-door .site-container { visibility: hidden; }
             },
             drain: function () {
                 if (!ensure()) return;
-                noise(noiseBuf, 9, 'bandpass', 1100, 130, 3, .5, .1, 1.5);
-                noise(brownBuf, 9.5, 'lowpass', 200, 90, 1, .7, 0, 2);
+                noise(noiseBuf, 6.8, 'bandpass', 1100, 130, 3, .5, .1, 1.2);
+                noise(brownBuf, 7, 'lowpass', 200, 90, 1, .7, 0, 1.5);
                 clearInterval(drainTimer);
                 drainTimer = setInterval(function () {
                     tone('sine', 150 + Math.random() * 220, 70, .16, .14, 0);
                     if (Math.random() < .5) squelch(.12, 0);
                 }, 230);
-                setTimeout(function () { clearInterval(drainTimer); }, 8600);
+                setTimeout(function () { clearInterval(drainTimer); }, 6200);
             },
             doorAppear: function () {
                 if (!ensure()) return;
@@ -788,95 +773,102 @@ html.syn-bio-door .site-container { visibility: hidden; }
     })();
 
     /* ---------------- the lock mechanism ---------------- */
+    /* Two heavy chains have always hung in the margins, almost the colour of the wall.
+       Each correct lock hauls them one link. The third hauls the whole page upward;
+       what has been behind it all along starts to swell out of the page's two sides. */
 
-    var L = { n: 0, built: false, gate: null, panel: null, locks: null, gap: null, lift: 0 };
-    var LIFT = [0, 4, 9, 15];
+    var L = { n: 0, built: false, gap: null, lift: 0 };
+    var CH = { y: 0, raf: 0 };
+    var LIFT = [0, 4, 9, 15], PITCH = 64;
+
+    function chainStyle(fn) { var els = document.querySelectorAll('.syn-chain'); for (var i = 0; i < els.length; i++) fn(els[i]); }
+    function setChainY(y) { CH.y = y; chainStyle(function (e) { e.style.backgroundPositionY = y + 'px'; }); }
+    function haul(dy, ms, ease) {
+        var from = CH.y, to = from + dy, t0 = performance.now();
+        cancelAnimationFrame(CH.raf);
+        (function step(now) {
+            var k = clamp((now - t0) / ms, 0, 1);
+            setChainY(from + (to - from) * (ease ? ease(k) : k));
+            if (k < 1) CH.raf = requestAnimationFrame(step);
+        })(t0);
+    }
+    function easeOut(k) { return 1 - Math.pow(1 - k, 4); }
+    function easeIn(k) { return k * k; }
+    function easeInOut(k) { return k * k * (3 - 2 * k); }
+    function chainLevel(n) { chainStyle(function (e) { e.setAttribute('data-n', n); }); }
+    function chainPull() {
+        chainStyle(function (e) { e.classList.add('pull'); setTimeout(function () { e.classList.remove('pull'); }, 120); });
+    }
+    function buzz(p) { try { if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
 
     function lockBuild() {
         if (L.built) return;
         L.built = true;
         container = document.querySelector('.site-container');
-        var g = document.createElement('div');
-        g.id = 'synGate'; g.setAttribute('aria-hidden', 'true');
-        g.innerHTML = '<div class="syn-gate-rail"></div><div class="syn-gate-panel"></div>' +
-            ['22%', '50%', '78%'].map(function (top) {
-                return '<div class="syn-lock" style="top:' + top + '"><i class="syn-pin"></i><i class="syn-led"></i></div>';
-            }).join('');
-        document.body.appendChild(g);
-        L.gate = g; L.panel = g.querySelector('.syn-gate-panel'); L.locks = g.querySelectorAll('.syn-lock');
         L.gap = document.createElement('div'); L.gap.id = 'synGap'; L.gap.setAttribute('aria-hidden', 'true');
         document.body.appendChild(L.gap);
     }
 
+    /* before the swelling starts, the page lifts by CSS transition; afterwards the frame loop drives it */
     function setLift(px, tr) {
         L.lift = px;
         if (container) {
             container.style.setProperty('transition', tr || 'transform .55s cubic-bezier(.2,.9,.25,1.2)', 'important');
             container.style.transform = px ? 'translate3d(0,' + (-px) + 'px,0)' : '';
         }
-        if (L.gap) L.gap.style.height = px ? (px + 70) + 'px' : '0';
+    }
+    function liftTo(px, ms, ease) {
+        L.lift = px;
+        if (S) S.lAnim = { from: S.lift, to: px, t0: S.rt, dur: ms / 1000, ease: ease || easeInOut };
+        else setLift(px);
     }
 
     function jolt(a) {
         if (!container || !container.animate || reduce) return;
-        var y = -L.lift;
+        var y = -(S ? S.lift : L.lift);
         function f(dx, dy) { return 'translate3d(' + dx + 'px,' + (y + dy) + 'px,0)'; }
         container.animate([{ transform: f(0, 0) }, { transform: f(a * .3, a) }, { transform: f(-a * .3, -a * .6) },
                            { transform: f(a * .2, a * .3) }, { transform: f(0, 0) }], { duration: 320 });
     }
 
-    function shakeGate() {
-        if (!L.gate) return;
-        L.gate.classList.remove('shake'); void L.gate.offsetWidth; L.gate.classList.add('shake');
-    }
-
-    /* A correct lock is almost nothing: a tick, a bracket closing, the page creaking up a hair.
-       Only the third reveals what the first two were holding. */
+    /* a correct lock: something enormous takes up one link of slack */
     function lockOn(n) {
         if (!container) container = document.querySelector('.site-container');
         L.n = n;
-        AU.lockOn(n);
+        AU.lockOn(n); buzz(n < 3 ? 30 : [40, 30, 80]);
+        chainLevel(n); chainPull(); haul(-PITCH, 520, easeOut);
         setLift(LIFT[n]); jolt(1.5 + n * 1.2);
-        if (n < 3) return;
-        lockBuild();
-        L.gate.classList.add('in'); AU.rail();
-        setTimeout(function () {                       /* all three bolts were already driven home */
-            for (var i = 0; i < 3; i++) (function (i) {
-                setTimeout(function () { L.locks[i].classList.add('on'); AU.bolt(i); }, i * 140);
-            })(i);
-            setTimeout(function () { setLift(120); jolt(10); shakeGate(); finale(); }, 520);
-        }, 520);
+        if (n === 3) setTimeout(finale, 450);
     }
 
-    /* a wrong click: a dull thud; if progress is lost the page settles back and the latches open */
+    /* a wrong click: the chains run back, the page settles */
     function lockMiss(had) {
         AU.miss(!!had);
         if (!had) return;
-        L.n = 0;
+        var n = L.n; L.n = 0;
         if (!container) container = document.querySelector('.site-container');
+        chainLevel(0); haul(PITCH * n, 340, easeIn);
         setLift(0, 'transform .3s cubic-bezier(.6,0,1,.8)');
         setTimeout(function () { jolt(4); }, 300);
+        buzz([20, 40, 60]);
     }
 
-    /* the third lock: strain, bolts release, the page drops, the flood gate lifts */
+    /* the third lock: the chains go taut and haul the page up, the swelling begins behind it,
+       then they let go: the page slams down and the flood comes out of both sides */
     function finale() {
-        AU.groan();
-        L.gate.classList.add('strain');
+        lockBuild();
+        emerge();
+        AU.groan(); buzz([60, 40, 60, 40, 120]);
+        chainStyle(function (e) { e.classList.add('strain'); });
+        liftTo(120, 2200, easeInOut);
+        haul(-120, 2200, easeInOut);
         setTimeout(function () {
-            L.gate.classList.remove('strain');
-            for (var i = 0; i < 3; i++) (function (i) {
-                setTimeout(function () { L.locks[i].classList.remove('on'); AU.unlock(i); shakeGate(); }, i * 380);
-            })(i);
-        }, 1900);
-        setTimeout(function () {
-            setLift(0, 'transform .28s cubic-bezier(.7,0,1,.7)');
-            setTimeout(function () { AU.thud(); jolt(14); }, 280);
-        }, 3100);
-        setTimeout(function () {
-            AU.gateOpen();
-            L.panel.classList.add('open');
-            emerge();
-        }, 3800);
+            chainStyle(function (e) { e.classList.remove('strain'); });
+            AU.release(); buzz([30, 20, 200]);
+            haul(PITCH * 3, 380, easeIn);
+            liftTo(0, 260, easeIn);
+            setTimeout(function () { AU.thud(); jolt(16); AU.gateOpen(); }, 270);
+        }, 2700);
     }
 
     /* ---------------- tissue texture ---------------- */
@@ -945,10 +937,21 @@ html.syn-bio-door .site-container { visibility: hidden; }
                 }
             }
         }
-        var i;
-        for (i = 0; i < 6; i++) grow(1.05, .06 + (i / 5) * .88 + (r() - .5) * .05, Math.PI + (r() - .5) * 1.0, .9 + r() * .6, 11 * (.8 + r() * .5), 0, .8 + i * .5 + r() * 2.5);
-        for (i = 0; i < 3; i++) grow(.15 + r() * .7, -.04, Math.PI / 2 + (r() - .5) * 1.2, .8 + r() * .5, 9 * (.8 + r() * .5), 0, 2 + i + r() * 2);
-        for (i = 0; i < 3; i++) grow(.15 + r() * .7, 1.04, -Math.PI / 2 + (r() - .5) * 1.2, .8 + r() * .5, 9 * (.8 + r() * .5), 0, 2.5 + i + r() * 2);
+        var i, uL = S.cL / vw, uR = S.cR / vw;
+        for (i = 0; i < 5; i++) {          /* seeping out of both sides of the page, around mid-height */
+            var vy = .5 + (i - 2) * .11 + (r() - .5) * .05;
+            grow(uL, vy, Math.PI + (r() - .5) * 1.1, .45 + r() * .5, 10 * (.8 + r() * .5), 0, .15 + i * .18 + r() * .5);
+            grow(uR, vy + (r() - .5) * .04, (r() - .5) * 1.1, .45 + r() * .5, 10 * (.8 + r() * .5), 0, .15 + i * .18 + r() * .5);
+        }
+        for (i = 0; i < 4; i++) {          /* and inward, across the page itself */
+            var vy2 = .5 + (i - 1.5) * .15;
+            grow(uL, vy2, (r() - .5) * .9, .7 + r() * .6, 9 * (.8 + r() * .5), 0, 2.2 + i * .35 + r() * .8);
+            grow(uR, vy2, Math.PI + (r() - .5) * .9, .7 + r() * .6, 9 * (.8 + r() * .5), 0, 2.2 + i * .35 + r() * .8);
+        }
+        for (i = 0; i < 2; i++) {
+            grow(.1 + r() * .8, -.04, Math.PI / 2 + (r() - .5), .6 + r() * .4, 8, 0, 3 + r() * 1.5);
+            grow(.1 + r() * .8, 1.04, -Math.PI / 2 + (r() - .5), .6 + r() * .4, 8, 0, 3 + r() * 1.5);
+        }
         return out;
     }
 
@@ -958,20 +961,11 @@ html.syn-bio-door .site-container { visibility: hidden; }
         vw = window.innerWidth; vh = window.innerHeight;
         sc = clamp(Math.min(vw, vh) / 800, .6, 1.3);
         pr = clamp(Math.min(vw, vh) * .075, 34, 66);
-        dMax = clamp(Math.min(vw, vh) * .09, 44, 80);
-        pMax = clamp(Math.min(vw, vh) * .55, 230, 420);
-        hx = vw * .5; hy = vh * .5;
         dpr = LV[perf.lvl];
         if (canvas) {
             canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
             canvas.style.width = vw + 'px'; canvas.style.height = vh + 'px';
         }
-        if (grip) {
-            var gs = Math.max(90, Math.round(pr * 2.5));
-            grip.style.width = gs + 'px'; grip.style.height = gs + 'px'; grip.style.margin = (-gs / 2) + 'px 0 0 ' + (-gs / 2) + 'px';
-        }
-        var ny = Math.ceil((vh + 160) / 16) + 1;
-        fxs = new Float32Array(ny + 2); fys = new Float32Array(ny + 2);
         fullRect = new Path2D(); fullRect.rect(-80, -80, vw + 160, vh + 160);
         if (started && S && tex) { bakeBase(); resetVeins(); }
     }
@@ -983,44 +977,21 @@ html.syn-bio-door .site-container { visibility: hidden; }
 
     function buildDom() {
         container = document.querySelector('.site-container');
-        if (container) container.style.setProperty('transition', 'none', 'important');
+        if (container) {
+            container.style.setProperty('transition', 'none', 'important');
+            container.style.transformOrigin = '50% 50%';
+        }
 
         canvas = document.createElement('canvas');
         canvas.id = 'synBioCanvas'; canvas.setAttribute('aria-hidden', 'true');
         ctx = canvas.getContext('2d');
-
-        grip = document.createElement('div');
-        grip.id = 'synBioGrip'; grip.setAttribute('aria-hidden', 'true');
 
         dark = document.createElement('div');
         dark.id = 'synBioDark';
 
         document.body.appendChild(dark);
         document.body.appendChild(canvas);
-        document.body.appendChild(grip);
-
         document.documentElement.classList.add('syn-bio-active');
-
-        grip.addEventListener('pointerdown', function (e) {
-            if (!grip.classList.contains('live')) return;
-            e.preventDefault();
-            try { grip.setPointerCapture(e.pointerId); } catch (x) {}
-            drag = { x: e.clientX, y: e.clientY, dx: S.Mx, dy: S.My };
-            S.dragging = true; S.tx = S.Mx; S.ty = S.My;
-            grip.classList.add('gripping');
-        });
-        grip.addEventListener('pointermove', function (e) {
-            if (!drag) return;
-            var tx2 = drag.dx + (e.clientX - drag.x), ty2 = drag.dy + (e.clientY - drag.y);
-            var m = Math.hypot(tx2, ty2), lim = pMax * 1.05;
-            if (m > lim) { tx2 *= lim / m; ty2 *= lim / m; m = lim; }
-            S.tx = tx2; S.ty = ty2;
-            if (m > 3) { S.dirx = tx2 / m; S.diry = ty2 / m; }
-        });
-        function release() { drag = null; S.dragging = false; grip.classList.remove('gripping'); }
-        grip.addEventListener('pointerup', release);
-        grip.addEventListener('pointercancel', release);
-        grip.addEventListener('lostpointercapture', release);
 
         window.addEventListener('resize', function () { if (started && !S.done) geom(); });
     }
@@ -1090,100 +1061,6 @@ html.syn-bio-door .site-container { visibility: hidden; }
         }
     }
 
-    /* ---------------- plug ---------------- */
-
-    function plugPos() { return { x: hx + S.Dx, y: hy + S.Dy }; }
-
-    function paintPlug() {
-        var i;
-        ctx.save();
-        ctx.lineJoin = 'round';
-        fillEll(5, 9, 70, 70, [0, 'rgba(0,0,0,.62)', .7, 'rgba(10,0,4,.3)', 1, 'rgba(10,0,4,0)']);
-
-        /* flesh grown tight around the cork */
-        ctx.strokeStyle = 'rgba(120,28,44,.75)'; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(3, 6, 54, 0, TAU); ctx.stroke();
-        ctx.strokeStyle = 'rgba(244,170,176,.3)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(3, 6, 57, 3.4, 4.8); ctx.stroke();
-
-        /* a hand-cut, slightly irregular outline */
-        function cut(x0, y0, rad, seed) {
-            ctx.beginPath();
-            for (var j = 0; j < 40; j++) {
-                var a = j / 40 * TAU, r = rad * (1 + .04 * Math.sin(a * 3 + seed) + .025 * Math.sin(a * 7 + seed * 2) + (speck[j].k - .5) * .05);
-                var qx = x0 + Math.cos(a) * r, qy = y0 + Math.sin(a) * r;
-                if (j === 0) ctx.moveTo(qx, qy); else ctx.lineTo(qx, qy);
-            }
-            ctx.closePath();
-        }
-
-        /* side wall */
-        var w = ctx.createRadialGradient(3, 6, 10, 3, 7, 52);
-        w.addColorStop(0, '#9a7442'); w.addColorStop(.8, '#6a4824'); w.addColorStop(1, '#2c1b0c');
-        ctx.fillStyle = w; cut(3, 7, 50, 1.3); ctx.fill();
-
-        /* top face */
-        var c = ctx.createRadialGradient(-12, -14, 4, -2, -3, 50);
-        c.addColorStop(0, '#e2c48c'); c.addColorStop(.55, '#c29a5e'); c.addColorStop(1, '#8c6634');
-        ctx.fillStyle = c; cut(-2, -3, 46, .4); ctx.fill();
-
-        ctx.save(); cut(-2, -3, 46, .4); ctx.clip();
-        for (i = 0; i < speck.length; i++) {
-            var sp = speck[i], sx = -2 + Math.cos(sp.a) * sp.d, sy = -3 + Math.sin(sp.a) * sp.d;
-            ctx.fillStyle = sp.k < .6 ? 'rgba(70,42,20,.55)' : 'rgba(238,208,152,.5)';
-            ctx.beginPath(); ctx.ellipse(sx, sy, sp.r * 1.3, sp.r, sp.a, 0, TAU); ctx.fill();
-        }
-        for (i = 0; i < 18; i++) {
-            var pp = speck[i], qx2 = -2 + Math.cos(pp.a * 1.7) * pp.d * .95, qy2 = -3 + Math.sin(pp.a * 1.7) * pp.d * .95;
-            ctx.fillStyle = 'rgba(52,30,14,.7)'; ctx.beginPath(); ctx.ellipse(qx2, qy2, 2 + pp.r * 1.2, 1.5 + pp.r, pp.a, 0, TAU); ctx.fill();
-            ctx.fillStyle = 'rgba(236,206,150,.35)'; ctx.beginPath(); ctx.arc(qx2 + 1, qy2 + 1.2, 1, 0, TAU); ctx.fill();
-        }
-        ctx.strokeStyle = 'rgba(48,26,10,.55)'; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.moveTo(-30, 6); ctx.quadraticCurveTo(-18, 2, -12, 12); ctx.quadraticCurveTo(-8, 18, -2, 16); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(20, -30); ctx.quadraticCurveTo(14, -18, 22, -10); ctx.stroke();
-        /* an ink stamp, like a vintner's mark */
-        ctx.save(); ctx.translate(-3, -2); ctx.rotate(-.22);
-        ctx.strokeStyle = 'rgba(78,20,18,.55)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, 21, 0, TAU); ctx.stroke();
-        ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(0, 0, 17, 0, TAU); ctx.stroke();
-        ctx.fillStyle = 'rgba(78,20,18,.62)'; ctx.font = 'bold 13px "Courier New", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText('SYN', 0, 0);
-        ctx.restore();
-        ctx.restore();
-
-        /* rim bevel */
-        ctx.strokeStyle = 'rgba(40,22,8,.6)'; ctx.lineWidth = 1.6; cut(-2, -3, 46, .4); ctx.stroke();
-        ctx.strokeStyle = 'rgba(244,222,170,.4)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(-2, -3, 43, 3.4, 4.6); ctx.stroke();
-
-        /* slime running over the edge */
-        [[24, 42, 5, 12], [8, 47, 4, 9], [40, 28, 4, 10]].forEach(function (d) {
-            ctx.fillStyle = 'rgba(214,112,122,.5)'; ctx.beginPath(); ctx.ellipse(d[0], d[1], d[2], d[3], 0, 0, TAU); ctx.fill();
-            ctx.fillStyle = 'rgba(255,230,230,.55)'; ctx.beginPath(); ctx.arc(d[0] - 1.5, d[1] - 2, 1.4, 0, TAU); ctx.fill();
-        });
-
-        /* wet film */
-        ctx.fillStyle = 'rgba(196,84,96,.14)'; cut(-2, -3, 46, .4); ctx.fill();
-        ctx.strokeStyle = 'rgba(255,232,232,.5)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(-2, -3, 40, 3.5, 4.5); ctx.stroke();
-        ctx.restore();
-    }
-
-    function bakePlug() {
-        plugSprite = document.createElement('canvas'); plugSprite.width = plugSprite.height = 400;
-        var g = plugSprite.getContext('2d'), sv = ctx;
-        ctx = g; g.translate(200, 200); g.scale(2, 2);
-        paintPlug();
-        ctx = sv;
-    }
-
-    function drawPlug(x, y, scale, alpha, rot) {
-        if (alpha <= .01) return;
-        var k = pr * scale / 50;
-        ctx.globalAlpha = clamp(alpha, 0, 1);
-        if (rot) {
-            ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
-            ctx.drawImage(plugSprite, -100 * k, -100 * k, 200 * k, 200 * k);
-            ctx.restore();
-        } else ctx.drawImage(plugSprite, x - 100 * k, y - 100 * k, 200 * k, 200 * k);
-        ctx.globalAlpha = 1;
-    }
-
     function fillEll(x, y, rx, ry, stops) {
         ctx.save(); ctx.translate(x, y); ctx.scale(1, ry / rx);
         var g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
@@ -1201,34 +1078,6 @@ html.syn-bio-door .site-container { visibility: hidden; }
         }
         p.closePath();
         return p;
-    }
-
-    /* ---------------- events ---------------- */
-
-    function snap(i) {
-        var s = strands[i], P = plugPos(), psc = 1 + .3 * S.q;
-        s.snapped = true; s.snapT = S.rt;
-        s.sx = P.x + Math.cos(s.a) * pr * psc * .92; s.sy = P.y + Math.sin(s.a) * pr * psc * .92;
-        S.snapQ = Math.max(S.snapQ, s.thr);
-        var ax = hx + Math.cos(s.a) * pr * s.ra, ay = hy + Math.sin(s.a) * pr * s.ra;
-        spawnDrops(6, (s.sx + ax) / 2, (s.sy + ay) / 2, 3.5, 1, 0);
-        AU.snap(S.q);
-    }
-
-    function pop() {
-        var P = plugPos();
-        S.popped = true; S.popT = S.rt; S.Hx = P.x; S.Hy = P.y;
-        S.fx = P.x; S.fy = P.y; S.fvx = S.dirx * 1.4; S.fvy = 0; S.fs = 1 + .3 * S.q; S.fs0 = S.fs;
-        S.fr = 0; S.fw = (Math.random() - .5) * .05;
-        drag = null; S.dragging = false; grip.classList.remove('gripping', 'live');
-        spawnDrops(110, P.x, P.y, 12, 2, 0);
-        if (container) {
-            var rc = container.getBoundingClientRect();
-            container.style.transformOrigin = (P.x - rc.left) + 'px ' + (P.y - rc.top) + 'px';
-        }
-        document.documentElement.style.overflow = 'hidden';
-        AU.fleshStop(); AU.pop(); AU.drain();
-        document.dispatchEvent(new CustomEvent('synoptics:extracted'));
     }
 
     /* ---------------- cached layers ---------------- */
@@ -1306,18 +1155,34 @@ html.syn-bio-door .site-container { visibility: hidden; }
         }
     }
 
-    /* ---------------- the front edge of the flesh ---------------- */
+    /* ---------------- the swelling: two blobs, one on each side of the page ---------------- */
 
-    function frontX(y, t, p) {
-        var amp = ss(p * 10);
-        var n = 70 * Math.sin(y * .006 + PH[0] + t * .3) + 45 * Math.sin(y * .013 + PH[1] - t * .23) + 25 * Math.sin(y * .031 + PH[2] + t * .5);
-        for (var i = 0; i < lumps.length; i++) {
-            var L = lumps[i], d = (y - L.y * vh) / (L.w * sc);
-            n -= L.m * sc * Math.exp(-d * d);
+    var BXa = [new Float32Array(72), new Float32Array(72)], BYa = [new Float32Array(72), new Float32Array(72)];
+
+    function blobPath(sx, sy, p, t, side) {
+        var Rfull = Math.hypot(vw, vh) * 1.18, Rr = Rfull * Math.pow(p, 1.1);
+        var asp = lerp(2.4, 1, ss(p / .5)), rx = Rr / Math.sqrt(asp), ry = Rr * Math.sqrt(asp);
+        var amp = .05 + .10 * ss(p * 2), bx = BXa[side], by = BYa[side];
+        for (var i = 0; i < 72; i++) {
+            var th = i / 72 * TAU;
+            var n = amp * (Math.sin(3 * th + PH[0] + side * 2 + t * .5) * .8 + Math.sin(5 * th + PH[1] - t * .6 + side) * .6 +
+                           Math.sin(9 * th + PH[2] + t * .9) * .4 + Math.sin(17 * th + PH[3] - t * 1.3 + side * 3) * .25);
+            bx[i] = sx + Math.cos(th) * rx * (1 + n); by[i] = sy + Math.sin(th) * ry * (1 + n);
         }
-        var g = (y - vh * .5) / (vh * .28);
-        var bl = vw * .3 * ss(p / .3) * (1 - ss((p - .4) / .45)) * Math.exp(-g * g);
-        return vw - bl - (vw * 1.12 + 300) * ss((p - .15) / .85) + n * amp;
+        return smoothPath(bx, by, 72);
+    }
+
+    /* once the flesh has covered everything, a mouth opens in the middle and the page drains into it */
+    function startDrain() {
+        S.popped = true; S.popT = S.rt; S.Hx = vw / 2; S.Hy = vh / 2;
+        spawnDrops(100, S.Hx, S.Hy, 12, 2, 0);
+        if (container) {
+            var rc = container.getBoundingClientRect();
+            container.style.transformOrigin = (S.Hx - rc.left) + 'px ' + (S.Hy - rc.top) + 'px';
+        }
+        document.documentElement.style.overflow = 'hidden';
+        AU.fleshStop(); AU.pop(); AU.drain();
+        document.dispatchEvent(new CustomEvent('synoptics:extracted'));
     }
 
     /* ---------------- main frame ---------------- */
@@ -1335,39 +1200,34 @@ html.syn-bio-door .site-container { visibility: hidden; }
         if (perf.n > 50 && perf.ema > .027 && perf.lvl < 2) { perf.lvl++; setLevel(perf.lvl); perf.n = 0; perf.ema = .016; }
         var lowFx = perf.lvl >= 1;
 
-        S.gt += dt; S.rt += dt; S.t += dt * (reduce ? .12 : 1);
-        var t = S.t, p = growth(S.gt), i, j, k;
-        if (L.gate && p > .99) { L.gate.remove(); if (L.gap) L.gap.remove(); L.gate = null; L.gap = null; }
+        S.gt += dt; S.rt += dt; S.t += dt;
+        var t = S.t, p = growth(S.gt), i, j, k, FT = S.floodT0;
 
-        /* ---- plug physics (heavy: the pointer travels far, the plug barely moves) ---- */
-        if (!S.popped) {
-            if (S.dragging) {
-                S.Mx += (S.tx - S.Mx) * Math.min(1, .22 * f); S.My += (S.ty - S.My) * Math.min(1, .22 * f);
-            } else {
-                var rm = S.snapQ * pMax * .3, a = 1 - Math.exp(-5 * dt);
-                S.Mx += (S.dirx * rm - S.Mx) * a; S.My += (S.diry * rm - S.My) * a;
-            }
-            var ml = Math.hypot(S.Mx, S.My);
-            S.q = ml / pMax;
-            var mag = dMax * Math.pow(clamp(S.q, 0, 1.05), .6);
-            S.Dx = ml > .5 ? S.Mx / ml * mag : 0; S.Dy = ml > .5 ? S.My / ml * mag : 0;
-            if (S.dragging && S.q > .04) { S.Dx += (Math.random() - .5) * S.q * 5; S.Dy += (Math.random() - .5) * S.q * 5; }
-            S.Dl = Math.hypot(S.Dx, S.Dy);
-            for (i = 0; i < K; i++) if (!strands[i].snapped && S.q >= strands[i].thr) snap(i);
-            if (S.q >= .995 && p > .97) pop();
+        /* the chains haul the page up and let it fall */
+        if (S.lAnim) {
+            var la = S.lAnim, kk = clamp((S.rt - la.t0) / la.dur, 0, 1);
+            S.lift = la.from + (la.to - la.from) * la.ease(kk);
+            if (kk >= 1) S.lAnim = null;
+        }
+        if (L.gap) {
+            var gh = S.lift > .5 ? Math.round(S.lift + 70) : 0;
+            if (gh !== S.gapH) { S.gapH = gh; L.gap.style.height = gh + 'px'; }
+            if (S.gt > FT + 1.5) { L.gap.remove(); L.gap = null; }
         }
 
-        var q = S.q, psc = 1 + .3 * q;
-        AU.strain(S.dragging && !S.popped ? S.q : 0);
+        /* the flood bursts out of both seams at the slam */
+        if (!S.burst && S.gt > FT) { S.burst = true; spawnDrops(80, S.cL, vh * .5, 11, 2, 0); spawnDrops(80, S.cR, vh * .5, 11, 2, 0); }
+        if (!S.popped && S.gt > FT + 3.5) startDrain();
+
         var tp = S.popped ? S.rt - S.popT : 0;
 
-        /* ---- hole ---- */
+        /* ---- the mouth ---- */
         var R = 0, Rend = 0;
         if (S.popped) {
             Rend = Math.max(Math.hypot(S.Hx, S.Hy), Math.hypot(vw - S.Hx, S.Hy), Math.hypot(S.Hx, vh - S.Hy), Math.hypot(vw - S.Hx, vh - S.Hy)) * 1.15;
-            var r0 = pr * 1.5 * ss(tp / .9);
-            R = lerp(r0, Rend, Math.pow(ss((tp - 1.2) / 8), 1.6));
-            if (tp > 9.4) R = Rend;
+            var r0 = pr * 1.5 * ss(tp / .7);
+            R = lerp(r0, Rend, Math.pow(ss((tp - .8) / 5.2), 1.6));
+            if (tp > 6.6) R = Rend;
         }
 
         /* ---- drops / suction particles ---- */
@@ -1388,23 +1248,16 @@ html.syn-bio-door .site-container { visibility: hidden; }
             if (sk.r < 4) sucks.splice(i, 1);
         }
 
-        /* ---- the freed cork: swells a little, then drops ---- */
+        /* ---- the page: squeezed from both sides, hauled up, then drained ---- */
+        var sx = 1 - .03 * p;
         if (S.popped) {
-            S.fs = lerp(S.fs, S.fs0 * 1.14, 1 - Math.exp(-14 * dt));
-            if (S.rt - S.popT > .18) { S.fvy += .62 * f; S.fx += S.fvx * f; S.fy += S.fvy * f; S.fr += S.fw * f; }
-        }
-
-        /* ---- page: pushed, then drained (set directly, no document-wide style recalc) ---- */
-        if (!S.popped) {
-            S.push = vw > 880 ? p * Math.min(40, (vw - 850) / 2) : 0; S.tilt = p * .16;
-        } else {
-            dark.style.opacity = ss((tp - 1.2) / 6.5).toFixed(3);
-            if (tp > 8.6 && !S.doorShown) showDoor(false);
+            dark.style.opacity = ss((tp - .8) / 4.5).toFixed(3);
+            if (tp > 6.2 && !S.doorShown) showDoor(false);
         }
         if (container) {
-            var tr = 'translate3d(' + (-S.push).toFixed(1) + 'px,0,0) rotate(' +
-                (S.tilt + (S.popped ? ss((tp - .5) / 6.5) * 620 : 0)).toFixed(2) + 'deg)' +
-                (S.popped ? ' scale(' + Math.max(.0005, 1 - ss((tp - .6) / 6.2)).toFixed(4) + ')' : '');
+            var tr = 'translate3d(0,' + (-S.lift).toFixed(1) + 'px,0) scale(' + (S.popped ? 1 : sx).toFixed(4) + ',1) rotate(' +
+                (S.popped ? ss((tp - .4) / 4.8) * 620 : 0).toFixed(2) + 'deg)' +
+                (S.popped ? ' scale(' + Math.max(.0005, 1 - ss((tp - .5) / 4.6)).toFixed(4) + ')' : '');
             if (tr !== S.lastTr) { container.style.transform = tr; S.lastTr = tr; }
         }
 
@@ -1412,45 +1265,56 @@ html.syn-bio-door .site-container { visibility: hidden; }
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, vw, vh);
 
-        if (S.popped && R >= Rend * .995 && tp > 9.4) {
-            canvas.style.display = 'none'; grip.style.display = 'none'; S.done = true;
+        if (S.popped && R >= Rend * .995 && tp > 6.6) {
+            canvas.style.display = 'none'; S.done = true;
             return;
         }
 
         var heart = hb(t);
         if (p >= .003) {
-            growVeins(S.gt * (22 / CFG.growSeconds));
+            growVeins(S.gt * 1.8);
 
-            /* flesh region: the advancing front, or the whole screen once covered */
-            var ny = Math.ceil((vh + 160) / 16) + 1, maxF = -1e9, region, front = null, covered = false;
-            if (p < .995) {
+            /* flesh region: two blobs growing out from the page's sides, or the whole screen once covered */
+            var covered = p >= .995, region = null, front = null;
+            if (!covered) {
                 region = new Path2D(); front = new Path2D();
-                for (i = 0; i < ny; i++) {
-                    var yy = -80 + i * 16, xx = Math.min(frontX(yy, t, p), vw + 80);
-                    fxs[i] = xx; fys[i] = yy; if (xx > maxF) maxF = xx;
-                    if (i === 0) { region.moveTo(xx, yy); front.moveTo(xx, yy); } else { region.lineTo(xx, yy); front.lineTo(xx, yy); }
-                }
-                region.lineTo(vw + 80, vh + 80); region.lineTo(vw + 80, -80); region.closePath();
-                covered = maxF < -4;
-            } else covered = true;
-            if (covered) { front = null; region = fullRect; }
+                var srcs = [S.cL, S.cR];
+                for (j = 0; j < 2; j++) { var bp = blobPath(srcs[j], vh * .5, p, t, j); region.addPath(bp); front.addPath(bp); }
+            }
 
-            /* bruised skin on the page side of the front */
+            /* the page, as a hole in the flesh: shrinks inward from both sides as the flood washes over it */
+            var excl = null;
+            if (!S.popped && S.gt < FT + 3.2 && container) {
+                var rc = container.getBoundingClientRect(), halfW = (rc.right - rc.left) / 2;
+                var inset = ss((S.gt - (FT + .35)) / 2.3) * (halfW + 40);
+                if (inset < halfW + 30) {
+                    excl = new Path2D();
+                    var ex0 = rc.left + inset, ex1 = rc.right - inset, rag = 12 * Math.min(1, inset / 40);
+                    var yt = Math.max(rc.top, -40), yb = Math.min(rc.bottom, vh + 40), yy;
+                    excl.moveTo(ex0, yt);
+                    for (yy = yt; yy <= yb; yy += 26) excl.lineTo(ex0 + rag * Math.sin(yy * .05 + S.rt * 2), yy);
+                    excl.lineTo(ex0, yb); excl.lineTo(ex1, yb);
+                    for (yy = yb; yy >= yt; yy -= 26) excl.lineTo(ex1 - rag * Math.sin(yy * .05 + S.rt * 2 + 1), yy);
+                    excl.closePath();
+                }
+            }
+
+            /* bruised skin around the spreading edge, and stretch lines in the page surface */
             if (front && p < .97) {
                 ctx.lineJoin = 'round';
                 ctx.strokeStyle = 'rgba(64,8,38,.08)'; ctx.lineWidth = 70 * sc; ctx.stroke(front);
                 ctx.strokeStyle = 'rgba(70,8,40,.15)'; ctx.lineWidth = 28 * sc; ctx.stroke(front);
                 if (!lowFx) {
                     ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(28,4,12,.32)'; ctx.lineWidth = .9;
-                    for (i = 0; i < 28; i++) {
-                        var cr = creases[i], ci = Math.floor(cr.y * (ny - 1)), clen = cr.l * sc * (.4 + .6 * p) * (.5 + cr.o);
-                        if (fxs[ci] > vw - 4) continue;
-                        ctx.beginPath(); ctx.moveTo(fxs[ci], fys[ci]); ctx.lineTo(fxs[ci] - clen, fys[ci] + (cr.o - .5) * 24); ctx.stroke();
+                    for (j = 0; j < 2; j++) for (i = 0; i < 20; i++) {
+                        var cr = creases[i], ci = Math.floor(cr.y * 72) % 72, cxp = BXa[j][ci], cyp = BYa[j][ci];
+                        var ox = cxp - srcs[j], oy = cyp - vh * .5, od = Math.hypot(ox, oy) || 1, clen = cr.l * sc * (.4 + .6 * p) * (.5 + cr.o);
+                        ctx.beginPath(); ctx.moveTo(cxp, cyp); ctx.lineTo(cxp + ox / od * clen, cyp + oy / od * clen); ctx.stroke();
                     }
                 }
             }
 
-            /* torn hole */
+            /* torn mouth */
             var holePath = null, hxs, hys;
             if (S.popped && R > 1) {
                 var HN = 72; hxs = new Float32Array(HN); hys = new Float32Array(HN);
@@ -1464,15 +1328,12 @@ html.syn-bio-door .site-container { visibility: hidden; }
             }
 
             ctx.save();
-            if (!covered || holePath) {
-                var cp = new Path2D(); cp.addPath(region); if (holePath) cp.addPath(holePath);
-                ctx.clip(cp, holePath ? 'evenodd' : 'nonzero');
-            }
+            if (!covered) ctx.clip(region);
 
             /* membrane: one cached image, drifting slightly */
             ctx.drawImage(base, -8 + Math.sin(t * .3) * 6, -8 + Math.cos(t * .25) * 6, vw + 16, vh + 16);
 
-            /* thin, translucent skin at the advancing edge */
+            /* thin, translucent skin at the spreading edge */
             if (front && p < .97) {
                 ctx.globalCompositeOperation = 'destination-out';
                 ctx.strokeStyle = 'rgba(0,0,0,.3)'; ctx.lineWidth = 40 * sc; ctx.stroke(front);
@@ -1480,18 +1341,14 @@ html.syn-bio-door .site-container { visibility: hidden; }
             }
 
             /* a few live swellings catch the light */
-            var nb = Math.min(4, bumps.length), bpos = [];
+            var nb = Math.min(4, bumps.length);
             for (i = 0; i < nb; i++) {
                 var bu = bumps[i];
-                bpos.push({ x: bu.u * vw + Math.sin(t * bu.sp + bu.ph) * 14, y: bu.v * vh + Math.cos(t * bu.sp * .8 + bu.ph) * 14,
-                            r: bu.r * sc * (1 + .07 * Math.sin(t * bu.sp * 1.6 + bu.ph) + .05 * heart) });
-            }
-            if (!S.popped) bpos.push({ x: hx + S.Dx * .3, y: hy + S.Dy * .3, r: pr * (3.3 + S.q * 1.5) * (1 + .03 * heart) });
-            for (i = 0; i < bpos.length; i++) {
-                var b = bpos[i];
-                fillEll(b.x + b.r * .24, b.y + b.r * .3, b.r * 1.15, b.r * 1.15, [0, 'rgba(14,0,6,.5)', .6, 'rgba(14,0,6,.28)', 1, 'rgba(14,0,6,0)']);
-                fillEll(b.x, b.y, b.r, b.r, [0, 'rgba(186,74,86,.24)', .7, 'rgba(150,40,58,.1)', 1, 'rgba(120,24,44,0)']);
-                fillEll(b.x - b.r * .28, b.y - b.r * .34, b.r * .56, b.r * .42, [0, 'rgba(255,218,218,.36)', .5, 'rgba(255,200,200,.12)', 1, 'rgba(255,200,200,0)']);
+                var bxp = bu.u * vw + Math.sin(t * bu.sp + bu.ph) * 14, byp = bu.v * vh + Math.cos(t * bu.sp * .8 + bu.ph) * 14;
+                var brr = bu.r * sc * (1 + .07 * Math.sin(t * bu.sp * 1.6 + bu.ph) + .05 * heart);
+                fillEll(bxp + brr * .24, byp + brr * .3, brr * 1.15, brr * 1.15, [0, 'rgba(14,0,6,.5)', .6, 'rgba(14,0,6,.28)', 1, 'rgba(14,0,6,0)']);
+                fillEll(bxp, byp, brr, brr, [0, 'rgba(186,74,86,.24)', .7, 'rgba(150,40,58,.1)', 1, 'rgba(120,24,44,0)']);
+                fillEll(bxp - brr * .28, byp - brr * .34, brr * .56, brr * .42, [0, 'rgba(255,218,218,.36)', .5, 'rgba(255,200,200,.12)', 1, 'rgba(255,200,200,0)']);
             }
 
             /* pustules */
@@ -1506,39 +1363,6 @@ html.syn-bio-door .site-container { visibility: hidden; }
                 ctx.fillStyle = 'rgba(236,222,170,.55)'; ctx.beginPath(); ctx.arc(pxx - rad * .15, pyy - rad * .15, rad * .62, 0, TAU); ctx.fill();
                 ctx.strokeStyle = 'rgba(96,22,30,.7)'; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.arc(pxx, pyy, rad, 0, TAU); ctx.stroke();
                 ctx.fillStyle = 'rgba(255,250,240,.7)'; ctx.beginPath(); ctx.arc(pxx - rad * .38, pyy - rad * .4, rad * .2, 0, TAU); ctx.fill();
-            }
-
-            /* the cork, deep in the membrane, and the tendons holding it */
-            var pv = ss((p - .5) / .4), lift = ss(q * 3);
-            if (!S.popped) {
-                var P = plugPos();
-                if (pv * (1 - lift) > .05) {
-                    drawPlug(P.x, P.y, psc, pv * (1 - lift) * .88);
-                    fillEll(P.x, P.y, pr * 1.7 * psc, pr * 1.7 * psc, [0, 'rgba(74,8,28,.3)', .8, 'rgba(74,8,28,.3)', 1, 'rgba(74,8,28,0)']);
-                }
-                if (q > .01) {
-                    fillEll(P.x, P.y, pr * 5.2, pr * 5.2, [0, 'rgba(244,176,176,' + (.42 * q) + ')', .45, 'rgba(226,140,150,' + (.2 * q) + ')', 1, 'rgba(226,140,150,0)']);
-                }
-                ctx.lineCap = 'round';
-                for (i = 0; i < K; i++) {
-                    var s = strands[i], ax = hx + Math.cos(s.a) * pr * s.ra, ay = hy + Math.sin(s.a) * pr * s.ra;
-                    if (!s.snapped) {
-                        var sx = P.x + Math.cos(s.a) * pr * psc * .92, sy = P.y + Math.sin(s.a) * pr * psc * .92;
-                        var mx = (sx + ax) / 2, my = (sy + ay) / 2, ddx = ax - sx, ddy = ay - sy, dl2 = Math.hypot(ddx, ddy) || 1;
-                        var sag = s.sg * pr * .9 * (1 - ss(q * 1.4));
-                        var qx = mx - ddy / dl2 * sag, qy = my + ddx / dl2 * sag;
-                        var tr2 = clamp(q / s.thr, 0, 1), w = s.w * sc * (1 - .55 * tr2) * pv;
-                        if (w < .3) continue;
-                        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(qx, qy, ax, ay);
-                        ctx.strokeStyle = 'rgba(36,3,12,.6)'; ctx.lineWidth = w + 3; ctx.stroke();
-                        ctx.strokeStyle = 'rgba(158,52,66,' + (.9 - .3 * tr2) + ')'; ctx.lineWidth = w; ctx.stroke();
-                        ctx.strokeStyle = 'rgba(255,205,205,' + (.2 + .3 * tr2) + ')'; ctx.lineWidth = w * .35; ctx.stroke();
-                    } else if (S.rt - s.snapT < .35) {
-                        var e = ss((S.rt - s.snapT) / .35);
-                        ctx.beginPath(); ctx.moveTo(lerp(s.sx, ax, e), lerp(s.sy, ay, e)); ctx.lineTo(ax, ay);
-                        ctx.strokeStyle = 'rgba(158,52,66,' + (1 - e) + ')'; ctx.lineWidth = s.w * sc * (1 - e) * .7; ctx.stroke();
-                    }
-                }
             }
 
             /* veins: one cached image, pulsing */
@@ -1560,13 +1384,13 @@ html.syn-bio-door .site-container { visibility: hidden; }
                 ctx.fillStyle = 'rgba(255,240,240,.7)'; ctx.beginPath(); ctx.arc(sxp - br * .25, len + br * .8, br * .22, 0, TAU); ctx.fill();
             }
 
-            /* rim of the front */
+            /* rim of the spreading edge */
             if (front && p < .97) {
                 ctx.lineJoin = 'round';
                 ctx.strokeStyle = 'rgba(232,142,152,.1)'; ctx.lineWidth = 28 * sc; ctx.stroke(front);
                 ctx.strokeStyle = 'rgba(240,160,170,.17)'; ctx.lineWidth = 10 * sc; ctx.stroke(front);
             }
-            /* rim of the hole: swollen, wet, torn */
+            /* rim of the mouth: swollen, wet, torn */
             if (holePath) {
                 ctx.lineJoin = 'round';
                 ctx.strokeStyle = 'rgba(170,56,72,.5)'; ctx.lineWidth = 34 * sc; ctx.stroke(holePath);
@@ -1590,13 +1414,22 @@ html.syn-bio-door .site-container { visibility: hidden; }
 
             ctx.restore();
 
-            /* dark seam at the front edge */
-            if (front && p < .97) {
-                ctx.strokeStyle = 'rgba(30,2,10,.75)'; ctx.lineWidth = 2; ctx.stroke(front);
+            /* dark seam at the spreading edge */
+            if (front && p < .97) { ctx.strokeStyle = 'rgba(30,2,10,.75)'; ctx.lineWidth = 2; ctx.stroke(front); }
+
+            /* the page sits in front of the flesh: it casts a shadow, and hides what is behind it */
+            if (excl) {
+                ctx.save();
+                ctx.globalCompositeOperation = 'source-atop'; ctx.lineJoin = 'round';
+                ctx.strokeStyle = 'rgba(0,0,0,.34)'; ctx.lineWidth = 34; ctx.stroke(excl);
+                ctx.strokeStyle = 'rgba(0,0,0,.42)'; ctx.lineWidth = 10; ctx.stroke(excl);
+                ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = '#000'; ctx.fill(excl);
+                ctx.restore();
             }
 
-            /* inside the hole: the swirl */
+            /* the mouth: cut it out of the flesh, then swirl what is inside */
             if (holePath) {
+                ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = '#000'; ctx.fill(holePath); ctx.restore();
                 ctx.strokeStyle = 'rgba(30,2,10,.9)'; ctx.lineWidth = 3; ctx.stroke(holePath);
                 ctx.save(); ctx.clip(holePath);
                 ctx.lineCap = 'round';
@@ -1621,14 +1454,6 @@ html.syn-bio-door .site-container { visibility: hidden; }
                 ctx.fillStyle = core; ctx.fillRect(S.Hx - R, S.Hy - R, R * 2, R * 2);
                 ctx.restore();
             }
-
-            /* the cork, lifted out of the membrane */
-            if (!S.popped) {
-                var P2 = plugPos();
-                drawPlug(P2.x, P2.y, psc, pv * lift);
-            } else if (S.fy < vh + 140) {
-                drawPlug(S.fx, S.fy, S.fs, 1, S.fr);
-            }
         }
 
         /* fluid */
@@ -1636,13 +1461,6 @@ html.syn-bio-door .site-container { visibility: hidden; }
             var q2 = drops[i], al = 1 - q2.l / q2.life;
             ctx.fillStyle = q2.c ? 'rgba(214,190,120,' + (.75 * al) + ')' : 'rgba(150,26,48,' + (.78 * al) + ')';
             ctx.beginPath(); ctx.ellipse(q2.x, q2.y, q2.s * .8, q2.s * (1 + Math.min(2, Math.abs(q2.vy) * .15)), 0, 0, TAU); ctx.fill();
-        }
-
-        /* the handle's hit area follows the ring */
-        if (!S.popped) {
-            var P3 = plugPos();
-            grip.classList.toggle('live', p >= .985);
-            grip.style.transform = 'translate3d(' + P3.x.toFixed(1) + 'px,' + P3.y.toFixed(1) + 'px,0)';
         }
     }
 
@@ -1653,27 +1471,20 @@ html.syn-bio-door .site-container { visibility: hidden; }
         started = true;
         opts = opts || {};
         var r = mulberry(CFG.seed), i;
+        vw = window.innerWidth; vh = window.innerHeight;
         for (i = 0; i < 4; i++) PH.push(r() * TAU);
-        for (i = 0; i < 6; i++) lumps.push({ y: r(), w: 60 + r() * 90, m: 40 + r() * 80 });
         for (i = 0; i < 15; i++) bumps.push({ u: r(), v: r(), r: 70 + r() * 130, ph: r() * TAU, sp: .15 + r() * .35 });
         for (i = 0; i < 30; i++) pust.push({ u: r(), v: r(), r: 4 + r() * 10, ph: r(), sp: .04 + r() * .06, pc: 0 });
         for (i = 0; i < 70; i++) hairs.push({ u: r(), v: r(), a: r() * TAU, l: 10 + r() * 18, c: (r() - .5) * 8, ph: r() * TAU });
         for (i = 0; i < 9; i++) slimes.push({ u: .05 + r() * .9, len: 90 + r() * 230, ph: r(), sp: .05 + r() * .06, pc: 0 });
         for (i = 0; i < 46; i++) creases.push({ y: r(), l: 20 + r() * 70, o: r() });
-        for (i = 0; i < 14; i++) rust.push({ x: r(), y: r(), r: 1 + r() * 3.5, c: r() < .5 });
-        for (i = 0; i < 130; i++) speck.push({ a: r() * TAU, d: Math.sqrt(r()) * 43, r: .6 + r() * 1.9, k: r() });
         for (i = 0; i < 96; i++) { var jv = r(); jag.push(jv > .85 ? jv * .18 : jv * .03); }
-        for (i = 0; i < K; i++) {
-            strands.push({ a: i / K * TAU + (r() - .5) * .18, ra: 2.1 + r() * 1.3, thr: .42 + r() * .54,
-                           w: 5 + r() * 4, sg: (r() - .5) * 1.1, snapped: false, snapT: 0, sx: 0, sy: 0 });
-        }
-        S = { t: 0, rt: 0, gt: (opts.instant || reduce) ? CFG.growSeconds + 12 : 0,
-              Dx: 0, Dy: 0, Mx: 0, My: 0, tx: 0, ty: 0, Dl: 0, q: 0, dirx: 0, diry: -1, snapQ: 0, dragging: false,
-              popped: false, popT: 0, Hx: 0, Hy: 0, fx: 0, fy: 0, fvx: 0, fvy: 0, fs: 1, fs0: 1, fr: 0, fw: 0,
-              done: false, doorShown: false, push: 0, tilt: 0, lastTr: '' };
+        S = { t: 0, rt: 0, gt: 0, floodT0: 2.7, lift: L.lift || 0, lAnim: null, gapH: -1, lastTr: '',
+              popped: false, popT: 0, Hx: 0, Hy: 0, burst: false, cL: vw * .15, cR: vw * .85,
+              done: false, doorShown: false };
 
         if (opts.extracted) {
-            /* the plug was already pulled: nothing but the door remains */
+            /* the page has already drained: nothing but the door remains */
             S.done = true;
             container = document.querySelector('.site-container');
             dark = document.createElement('div'); dark.id = 'synBioDark'; document.body.appendChild(dark);
@@ -1683,12 +1494,12 @@ html.syn-bio-door .site-container { visibility: hidden; }
             return;
         }
 
+        container = document.querySelector('.site-container');
+        if (container) { var rc0 = container.getBoundingClientRect(); S.cL = rc0.left; S.cR = rc0.right; }
         vessels = buildVeins(r);
         tex = makeTex();
         buildDom();
-        texPat = ctx.createPattern(tex, 'repeat');
         geom();
-        bakePlug();
         AU.fleshStart();
         last = performance.now();
         requestAnimationFrame(frame);
