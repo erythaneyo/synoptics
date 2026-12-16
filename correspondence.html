@@ -64,7 +64,7 @@ button:disabled{color:#8a9094;cursor:default}
 <div class="status"><span id="mood">Something is listening</span><div class="meter"><i id="bar"></i></div><span id="pct">0%</span></div>
 </div>
 <div id="note" role="status"></div>
-<svg id="disky" viewBox="-10 -16 84 88" aria-hidden="true"><path d="M22 56q-8 6-2 12h-7M42 56q8 6 2 12h7" fill="none" stroke="#000" stroke-width="3"/><path id="body" d="M6 2h44l8 8v48H6z" fill="#17324d"/><path d="M18 2h26v14H18z" fill="#c9ced2"/><path d="M12 21h40v36H12z" fill="#fffbd1"/><g id="face" transform="translate(0 -4)" stroke="#000" stroke-width="3" stroke-linecap="round" fill="none"></g><g id="acc"></g></svg>
+<svg id="disky" viewBox="-10 -16 84 88" aria-hidden="true"><path d="M22 56q-8 6-2 12h-7M42 56q8 6 2 12h7" fill="none" stroke="#000" stroke-width="3"/><path id="body" d="M6 2h44l8 8v48H6z" fill="#17324d"/><path d="M18 2h26v14H18z" fill="#c9ced2"/><path id="panel" d="M12 21h40v36H12z" fill="#fffbd1"/><g id="face" transform="translate(0 -4)" stroke="#000" stroke-width="3" stroke-linecap="round" fill="none"></g><g id="acc"></g></svg>
 <script>
 const $=id=>document.getElementById(id);
 const BASE={
@@ -205,23 +205,27 @@ const STUFF=['<path d="M20 2q12-14 24 0z" fill="#f2c230"/><path d="M32-5v-6M20-1
  '<path d="M60 34V6" stroke="#000"/><ellipse cx="60" cy="-2" rx="9" ry="11" fill="#e46ad0"/>',
  '<path d="M-8 52q0 10 12 8t6-10H4q4-10-6-10t-4 12z" fill="#ffd83a" stroke="#000"/>'];
 function dress(){
- $("body").setAttribute("fill",{g:"#17324d",b:"#55585c",w:"#2f7a4a",e:"#4a0008",x:"#7a3fa0"}[route]);
+ const lv=route==="e"?Math.max(1,Math.min(4,dark)):0;
+ $("panel").setAttribute("fill",["#fffbd1","#c98d80","#7d3a3a","#3a0d10","#0b0000"][lv]);
+ $("disky").style.filter=lv?`drop-shadow(0 0 ${lv*4}px #c00)`:"";
+ $("body").setAttribute("fill",{g:"#17324d",b:"#55585c",w:"#2f7a4a",e:["#5a0a14","#3a0509","#1c0205","#050000"][lv-1],x:"#7a3fa0"}[route]);
  $("acc").innerHTML=STUFF.slice(0,silly).join("")+(route==="e"?'<path d="M10 4Q-4-4 4-15q2 11 16 13zM48 4q18-8 10-19-2 11-16 13z" fill="#b00010" stroke="#000"/><path d="M57 55q17 3 9-17l-6 5 7-13 6 14-4-2q6 23-13 19z" fill="#b00010"/>':route==="w"?'<path d="M32 2q-2-14-15-12 2 13 15 12q2-14 15-12-2 13-15 12" fill="#6fbf4a" stroke="#000"/>':route==="b"?'<path d="M40 8l14 10M54 8L40 18" stroke="#e8c39e" stroke-width="5"/>':"")}
-function react(k){route=k;if(k==="x")silly=Math.min(4,silly+1);dress();$("note").textContent=SAY[k][Math.floor(Math.random()*SAY[k].length)]}
-window.reset=()=>{route="g";silly=0;dress()};
+function react(k){route=k;if(k==="x")silly=Math.min(4,silly+1);if(k==="e")dark++;dress();$("note").textContent=SAY[k][Math.floor(Math.random()*SAY[k].length)];setTimeout(()=>face({g:2,b:5,w:4,e:0,x:6}[k]))}
+window.reset=()=>{route="g";silly=0;dark=0;dress();face(0)};
 setInterval(()=>{if(!$("boot").hidden||$("note").textContent)return;const a=route==="g"?TIPS:SAY[route];$("note").textContent=a[Math.floor(Math.random()*a.length)]},45000);
-const FACES=[
- '<path d="M18 31l10 5-10 5M46 31l-10 5 10 5"/><ellipse cx="32" cy="49" rx="4" ry="5"/>',
- '<path d="M18 38l6-7 6 7M34 38l6-7 6 7M24 46q8 12 16 0z"/>',
- '<path d="M18 36h10M36 36h10M24 50q4-5 8 0t8 0"/>',
- '<path d="M19 31l9 9m0-9l-9 9M36 31l9 9m0-9l-9 9M25 49h14"/>',
- '<path d="M18 31l10 5-10 5M38 36h9M25 46q7 8 14 0M31 49q1 8 6 1"/>'];
+const FACES=['<path d="M14 7Q-7 2-7 30q9 9 19-5zM50 7q21-5 21 23-9 9-19-5z" fill="#9a6336"/><circle cx="23" cy="37" r="4" fill="#000"/><circle cx="41" cy="37" r="4" fill="#000"/><path d="M24 36h.1M42 36h.1" stroke="#fff"/><ellipse cx="32" cy="45" rx="4" ry="2.5" fill="#000"/><path d="M29 52q0 9 6 0z" fill="#ff7d90" stroke-width="1.5"/><path d="M22 49q5 6 10 0q5 6 10 0" stroke-width="2"/>',
+'<path d="M23 30l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6-5-2.9-5 2.9 1.2-5.6-4.2-3.8 5.6-.6zM41 30l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6-5-2.9-5 2.9 1.2-5.6-4.2-3.8 5.6-.6z" fill="#ffd21f" stroke-width="1.5"/><path d="M22 48q10 18 20 0z" fill="#8a1f30"/><path d="M-4 8v10M-9 13H1M64 0v10M59 5h10" stroke="#ffd21f"/>',
+'<path d="M17 39q6-9 12 0M35 39q6-9 12 0M27 48q5 6 10 0"/><path d="M15 46h6M43 46h6" stroke="#ff8f9c" stroke-width="4"/>',
+'<path d="M18 31l10 6-10 6M46 31l-10 6 10 6"/><ellipse cx="32" cy="50" rx="4" ry="5" fill="#8a1f30"/>',
+'<path d="M9 14L5-11 26 6zM38 6l21-17-4 25z" fill="#e89a3c"/><path d="M18 37q5-7 10 0M36 37q5-7 10 0M26 48q3 5 6 0q3 5 6 0M16 44L1 41M16 49L2 52M48 44l15-3M48 49l14 3" stroke-width="2"/><path d="M29 43h6l-3 3z" fill="#ff7d90" stroke-width="1.5"/>',
+'<path d="M17 38h12M35 38h12M26 51h12"/><path d="M48 25q-6 9 0 10t0-10z" fill="#8fd0ff" stroke-width="1.5"/>',
+'<circle cx="22" cy="38" r="6" fill="#fff"/><circle cx="43" cy="37" r="3.5" fill="#fff"/><path d="M22 38h.1M43 37h.1M24 50q4-5 8 0t8 0"/><g fill="#ffd21f" stroke="#000" stroke-width="1" font-size="22" font-weight="bold"><text x="-7" y="12">?</text><text x="56" y="6">?</text><text x="28" y="0" font-size="14">?</text></g>'];
+const EVIL='<path d="M15 30l15 8q-8 7-15-8zM49 30l-15 8q8 7 15-8z" fill="#ff1a1a" stroke="#ff1a1a" stroke-width="1.5"/><path d="M16 46l5 3 4-3 4 5 3-4 3 4 4-5 4 3 5-3q-6 15-16 15T16 46z" fill="#fff" stroke="#ff1a1a" stroke-width="1.5"/>';
 function face(i){
- const evil=route==="e"&&i!==3;
- $("face").innerHTML=evil?'<path d="M17 29l14 7M47 29l-14 7"/><path d="M22 36h5M37 36h5" stroke="#e00" stroke-width="5"/><path d="M20 46q12 12 24 0zM25 48l3 5 3-4M34 49l3 4 3-5" fill="#fff" stroke-width="2"/>':FACES[i]}
-let route="g",silly=0;
+ $("face").innerHTML=route==="e"&&i!==3?EVIL:FACES[i]}
+let route="g",silly=0,dark=0;
 face(0);
-new MutationObserver(()=>{const t=$("note").textContent;face(!t?0:t.includes("got mail")?1:t.includes("replied")?4:t.startsWith("You are")?0:2)}).observe($("note"),{childList:true});
+new MutationObserver(()=>{const t=$("note").textContent;face(!t?0:t.includes("got mail")?1:t.includes("replied")?2:t.startsWith("You are")?0:4)}).observe($("note"),{childList:true});
 start();
 </script>
 </body>
