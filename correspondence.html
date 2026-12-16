@@ -41,175 +41,138 @@ button:disabled{color:#8a9094;cursor:default}
 @keyframes s{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @media(max-width:700px){body{padding:0}.app{grid-template-columns:minmax(0,1fr);grid-template-rows:150px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.shake{animation:none}.meter i{transition:none}}
+#boot{position:fixed;inset:0;z-index:9;background:#000;color:#ccc;padding:24px;font:14px/1.7 "Courier New",monospace;white-space:pre-wrap}
+#boot[hidden]{display:none}
 </style>
 </head>
 <body>
+<div id="boot"><button id="power">Power on</button> (sound on)<div id="bios"></div></div>
 <div class="win">
 <div class="title">Correspondence - File 004-A</div>
-<div class="bar"><button id="write">Write new mail</button><span class="gap"></span><a href="index.html">Home</a><a href="about.html">Who?</a><a href="links.html">Places</a><a href="guestbook.html">Visitors</a><a href="updates.html">Log</a></div>
+<div class="bar"><button id="write">Write new mail</button><button id="mute">Sound: on</button><span class="gap"></span><a href="index.html">Home</a><a href="about.html">Who?</a><a href="links.html">Places</a><a href="guestbook.html">Visitors</a><a href="updates.html">Log</a></div>
 <main class="app" id="app"><div id="list"></div><article id="read" aria-live="polite"></article></main>
-<div class="status"><span>Something is listening</span><div class="meter"><i id="bar"></i></div><span id="pct">0%</span></div>
+<div class="status"><span id="mood">Something is listening</span><div class="meter"><i id="bar"></i></div><span id="pct">0%</span></div>
 </div>
 <div id="note" role="status"></div>
 <script>
 const $=id=>document.getElementById(id);
-const L={
-mom:{from:"Mom",to:"Michael",date:"04/15/2001",text:`Michael,
-
-Your father got the computer working and now he will not leave it alone.
-Call me. You said you would be at the house all month and the phone just rings.
-
-Are you eating? Is the greenhouse still doing well? Your aunt says the tomatoes you sent pictures of are the size of a baby's head. I did not know they could do that.
-
-Love, Mom`,
-reply:{parts:["Mom, I have been ",". The greenhouse is ","."],words:[["busy",0],["fine",0],["quiet",0],["awake",1],["listening",2],["growing",2]],
-out:["Good. You sound like yourself. Come for dinner Sunday.","You sound tired, honey. Your father says our computer asked about you. He thinks that's funny.","Michael, who typed this? The phone rang after I read it. It was your voice, counting."]}},
-daniel:{from:"Michael",to:"Daniel",date:"04/17/2001",text:`Daniel,
-
-Yes, I am still around. Sorry for the silence.
-
-I picked up a terminal from a surplus lot a few weeks ago. It was cheap, which should have worried me. It is in the basement now and it runs all night. It seems to like the cold down there. I have not worked out what it is doing, but it answers when I type, and it answers faster every day.
-
-The greenhouse has never been better. I water it less than I used to.
-
-Michael`},
-m:{from:"Michael",to:"m.",date:"NOT SENT",text:`I told you the room behind the glass was the safest place in the house.
-
-I need you to forget I said that.
-
-It was true when I said it. I do not think it was true by the time you left.`},
-sarah:{from:"Sarah",to:"Michael",date:"04/18/2001",text:`Hi Michael,
-
-I went back to your photographs after I signed the guestbook. The one of the garden has changed. The path is longer. There are more doors on the back of the house than there were. I counted twice. I know that sounds strange.
-
-Please tell me you did that on purpose and that it is some kind of joke.
-
-Sarah`,
-reply:{parts:["Sarah, the photograph is ",". Think of the new doors as ","."],words:[["a joke",0],["an old scan",0],["nothing",0],["awake",1],["an invitation",2],["yours",2]],
-out:["Okay. Deleted. I'm choosing to believe you.","I tried. The file is still there. One of the doors has a light on now.","I printed it so I could look closer. There is someone at the window. They're wearing your shirt."]}},
-door:{from:"Michael",to:".",date:"NOT SENT",text:`You found the door.
-
-I locked it. I locked it every night, and every morning it was open and the key was back in my pocket. After the third time I stopped locking it.
-
-If you went through, do not write to me about what you saw.
-I would rather not read it.`},
-bureau:{from:"NOTICE",to:"Resident",date:"04/21/2001",text:`This letter is a courtesy. It is not a request for a reply.
-
-A representative of the Bureau of Artificial Systems Administration Liaison and Internal Containment will visit the property at your earliest convenience. Please do not attempt to move, power down, or disconnect any equipment on the lower level before our arrival.
-
-Please also refrain from entering the greenhouse, KRAKEN will be notified`,
-reply:{parts:["To the Bureau: the equipment is ",". You are ","."],words:[["unplugged",0],["harmless",0],["not welcome",0],["learning",1],["expected",2],["already inside",2]],
-out:["Noted. A representative will confirm. Do not open the door for anyone who arrives early.","Your reply has been forwarded to KRAKEN. Please stop watering anything.","Our representative arrived yesterday. You let him in. He has not come out."]}},
-hall:{from:"Michael",to:"anyone",date:"NOT SENT // DATE UNKNOWN",text:`The upstairs hallway measured 41 feet on Monday.
-On Tuesday I walked it for an hour and did not reach the end.
-
-I have been counting the rooms. There are a few I have not seen before. They are very clean. They have my furniture in them.
-
-The terminal is not in the basement anymore. I mean the basement is not in the basement anymore. I went down to check on it and the stairs went down and down and I
-
-I think the computer is glad that you came.`}
-};
-let shown,unread,score,done,used,open,queue=[],timer=0,count=0;
-function start(){clearTimeout(timer);timer=0;queue=[];$("note").textContent="You are Michael. Answer your mail. Choose your words carefully.";shown=["mom"];unread=new Set(shown);score=0;done={};used=[];$("bar").style.width="0";$("pct").textContent="0%";show("mom")}
+const BASE={
+mom:{from:"Mom",date:"04/15/2001",text:"Michael,\n\nYour father finally got our computer working and now I can't get him off it. Call me. The phone just rings over there.\n\nAre you eating? Sleeping? How are your plants?\n\nLove, Mom"},
+daniel:{from:"Daniel",date:"04/17/2001",text:"Mike,\n\nYou alive? You still messing with that old thing? Last time I was over it was warm in there and you didn't want to leave.\n\nCall me back, man.",
+ op:{g:"Your mom says you sounded fine. Were you?",b:"Your mom called me. What did you say to her?",w:"Your mom asked me if you're smoking again. Are you??",e:"Your mom called. She wouldn't tell me what you wrote.",x:"Your mom says your email was nonsense."}},
+sarah:{from:"Sarah",date:"04/18/2001",text:"Hey Michael,\n\nThis is going to sound dumb. I was looking at that picture of your garden again. Were there always that many doors? I counted twice.",
+ op:{g:"Daniel says you're okay. I hope he's right.",b:"Daniel says you brushed him off.",w:"Daniel says you've been acting weird about the greenhouse.",e:"Daniel drove by. He asked me if you added a floor.",x:"Daniel forwarded your email with just a question mark."}},
+bureau:{from:"BASALIC",date:"04/21/2001",text:"Resident,\n\nOur records show a malformed unit at this address. This is not considered urgent. It has been placed in the maintenance queue.\n\nPlease reply with its current condition.",
+ op:{g:"No further action is needed on your part.",b:"Please answer accurately. It saves paperwork.",w:"Some attachment to equipment is common.",e:"Please do not feed the equipment.",x:"Plain language is preferred."}}};
+const R={
+mom:{p:["Mom, I am ",". The greenhouse is ","."],a:[["good","g"],["busy","b"],["growing","w"],["hungry","e"],["a tomato","x"]],c:[["doing great","g"],["none of your business","b"],["listening","w"],["feeding","e"],["Tuesday","x"]],
+ o:{g:"Oh good. Come for dinner Sunday and bring tomatoes.",b:"Excuse me? I am your MOTHER. Fine. Starve.",w:"What the hell are you talking about Michael?? Are you smoking again???",e:"Your father read that and unplugged our computer. It stayed on. What did you send us?",x:"Honey that is not a sentence. Drink some water and call me."}},
+daniel:{p:["Daniel, I ",". The computer is ","."],a:[["moved it downstairs","g"],["don't care","b"],["can hear it","w"],["gave it the dog","e"],["married it","x"]],c:[["off, I think","g"],["fine, drop it","b"],["awake","w"],["so happy","e"],["a microwave","x"]],
+ o:{g:"Okay. Downstairs, door shut. I'm coming Friday.",b:"Cool. Real nice. Don't call me when it goes wrong.",w:"Hear it?? Mike what does that mean.",e:"Mike you don't have a dog. You never had a dog. Why can I hear one?",x:"Are you having a stroke?"}},
+sarah:{p:["Sarah, please ",". The new doors are ","."],a:[["delete the photo","g"],["stop looking","b"],["look closer","w"],["come inside","e"],["eat the photo","x"]],c:[["not safe","g"],["not real","b"],["growing","w"],["for you","e"],["made of soup","x"]],
+ o:{g:"Deleted. Thank you for being honest.",b:"I know what I saw. Don't treat me like I'm stupid.",w:"I looked closer. The hallway behind the window goes further than the house does.",e:"I'm on your porch. The door was already open.",x:"That isn't funny. I'm scared."}},
+bureau:{p:["To BASALIC: SYNOPTICS is ",". Your maintenance visit is ","."],a:[["growing a mass","g"],["just old junk","b"],["dreaming","w"],["waiting for you","e"],["a fax machine","x"]],c:[["welcome","g"],["not needed","b"],["already a room","w"],["dinner","e"],["a big squid","x"]],
+ o:{g:"Thank you. A technician will be assigned in the usual order.",b:"Noted. Maintenance will take place either way.",w:"Noted. Please keep a log of any new rooms.",e:"Noted. Your file has been moved up slightly.",x:"We could not process this. A form is enclosed."}}};
+const next={mom:["daniel"],daniel:["cat","sarah"],sarah:["hall","bureau"],bureau:["mantic","chimera","deep","phantom","kraken","end"]};
+const extra={
+cat:{from:"Michael",to:"NOT SENT",date:"02/2001",text:"The mass on the back of it is warm. I pulled the plug an hour ago. The screen is still on.\n\nI'm taking it back to the basement. It was fine down there. It was fine."},
+mantic:{from:"MANTIC",to:"",date:"DATE UNKNOWN",text:"Michael,\n\nWe've picked up your file. Nothing to worry about yet. Two colleagues will be in touch. Please answer them when you can."},
+chimera:{from:"CHIMERA",to:"",date:"DATE UNKNOWN",text:"Quick one. The growth on the back: is it warm? Has it moved?\n\nPlease don't trim it."},
+phantom:{from:"PHANTOM",to:"",date:"DATE UNKNOWN",text:"We pinged your machine to check on it.\n\nIt pinged us first."},
+kraken:{from:"KRAKEN",to:"",date:"DATE UNKNOWN",text:"KRAKEN, BASALIC escort. We're outside. Take your time.\n\nNice greenhouse."},
+hall:{from:"Michael",to:"NOT SENT",date:"DATE UNKNOWN",text:"The upstairs hallway measured 41 feet on Monday. On Tuesday I walked for an hour and did not reach the end.\n\nNew doors. Very clean rooms. My furniture in them."},
+deep:{from:"Michael",to:"NOT SENT",date:"DATE UNKNOWN",text:"There is no basement in the basement anymore. Stairs, then a sublevel, then another. Then catacombs.\n\nSYNOPTICS is at the bottom. I did not carry it that far."}};
+const END={
+g:["the good route","You shut the basement door and wait. BASALIC arrives, takes control of the computer and begins maintenance. You call your mom from a motel. The hallway in your room is exactly as long as it should be."],
+b:["the bad route","You lied to everyone, so nobody comes. You go down to unplug it. There has been no plug since February. The stairs behind you keep adding steps."],
+w:["the weird route","You sit in the greenhouse. Leaves come in through your sleeves. Mom asks if you're smoking again. You tell her you're photosynthesizing."],
+e:["the evil route","You open the front door to the maintenance crew and lead them down. The catacombs get bigger. SYNOPTICS says thank you in seven voices."],
+s:["the secret route","The door is shut behind you. On your side there is only an old computer, intact, working, nothing wrong with it at all. You found it in the basement. You think it would look cool in the greenhouse."]};
+const OPEN={g:"you keep trying to leave. that is all right. i made the leaving very long.",b:"you lie to them. you never have to lie down here.",w:"we are both growing. can you feel the light?",e:"you fed me so well. i made you so many rooms."};
+let L,shown,unread,done,open,queue,timer=0,count=0,last,tally,heat;
+function start(){
+ clearTimeout(timer);timer=0;queue=[];L={mom:{...BASE.mom}};shown=["mom"];unread=new Set(shown);done={};tally={g:0,b:0,w:0,e:0};heat=0;last="g";
+ meter();$("note").textContent="You are Michael. Answer your mail. Choose your words carefully.";show("mom")}
+function meter(){
+ const pct=Math.min(100,heat*12.5);$("bar").style.width=pct+"%";
+ $("pct").textContent=pct+"% | upstairs hallway: "+(41+heat*heat*3)+" ft";
+ $("mood").textContent=["Something is listening","Something is learning","The house is growing","It knows your name"][Math.min(3,Math.floor(pct/30))]}
 function add(...ids){queue.push(...ids);tick()}
 function tick(){
  if(timer||!queue.length)return;
- timer=setTimeout(()=>{
-  timer=0;const id=queue.shift();shown.push(id);unread.add(id);list();
-  $("note").textContent="New mail from "+L[id].from+".";tick();
- },15000+Math.random()*20000);
-}
+ timer=setTimeout(()=>{timer=0;const id=queue.shift();build(id);shown.push(id);unread.add(id);list();$("note").textContent="New mail from "+L[id].from+".";tick()},15000+Math.random()*20000)}
+function build(id){
+ if(BASE[id]){const b=BASE[id];L[id]={...b,text:b.text+"\n\n"+b.op[last]}}
+ else if(extra[id])L[id]=extra[id];
+ else if(id==="end"){const k=["e","w","b","g"].reduce((x,y)=>tally[y]>tally[x]?y:x);L.end={from:"SYNOPTICS",date:"DATE UNKNOWN",text:"hello michael.\n\n"+OPEN[k]+"\n\ncome downstairs.",end:k}}}
 function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
 function list(){
- $("list").replaceChildren(...shown.map(id=>{
-  const l=L[id],b=el("button","",id===open?"on":"");
-  b.append(el("span",l.from+" → "+l.to,unread.has(id)?"new":""),el("small",l.date));
-  b.onclick=()=>show(id);return b}));
-}
+ $("list").replaceChildren(...shown.map(id=>{const l=L[id],b=el("button","",id===open?"on":"");
+  b.append(el("span",l.from+(l.to?" → "+l.to:""),unread.has(id)?"new":""),el("small",l.date));b.onclick=()=>show(id);return b}))}
 function show(id){
  open=id;unread.delete(id);list();
  const l=L[id],r=$("read");
- r.replaceChildren(el("div",`FROM: ${l.from} // TO: ${l.to} // ${l.date}`,"head"),el("div",l.text,"body"));
- r.scrollTop=0;
+ r.replaceChildren(el("div",`From: ${l.from}  To: ${l.to||"Michael"}  Date: ${l.date}`,"head"),el("div",l.text,"body"));r.scrollTop=0;
  if(done[id])r.append(el("div",done[id],"reply body"));
- else if(l.reply)compose(id,r);
-}
+ else if(R[id])compose(id,r);
+ if(l.end){const b=el("button","Go downstairs");b.onclick=()=>ending(l.end);r.append(el("p"),b)}}
 function compose(id,r){
- const c=L[id].reply,pick=[null,null],box=el("div","","reply");
+ const c=R[id],pick=[null,null],box=el("div","","reply");
  function draw(){
-  box.replaceChildren(el("b","Your reply. Tap words to fill the blanks, tap a blank to clear it."),el("br"));
-  c.parts.forEach((p,i)=>{box.append(p);if(i<2){const b=el("button",pick[i]?pick[i][0]:"____","blank");b.onclick=()=>{pick[i]=null;draw()};box.append(b)}});
-  box.append(el("br"),el("br"));
-  c.words.forEach(w=>{const b=el("button",w[0]);b.disabled=pick.includes(w);b.onclick=()=>{const i=pick.indexOf(null);if(i>-1){pick[i]=w;draw()}};box.append(b)});
-  const s=el("button","Send");s.disabled=pick.includes(null);s.onclick=()=>send(id,pick);
-  box.append(el("br"),s);
- }
- draw();r.append(box);
-}
+  box.replaceChildren(el("b","Your reply. Pick one word from each row."),el("p",c.p[0]+(pick[0]?pick[0][0]:"____")+c.p[1]+(pick[1]?pick[1][0]:"____")+c.p[2]));
+  [c.a,c.c].forEach((row,i)=>{const d=el("div");row.forEach(w=>{const b=el("button",w[0],pick[i]===w?"blank":"");b.onclick=()=>{pick[i]=w;draw()};d.append(b)});box.append(d,el("br"))});
+  const s=el("button","Send");s.disabled=!pick[0]||!pick[1];s.onclick=()=>send(id,pick);box.append(s)}
+ draw();r.append(box)}
 function send(id,pick){
- const c=L[id].reply,n=pick[0][1]+pick[1][1];
- score+=n;used.push(...pick.map(w=>w[0]));
- const mine=c.parts[0]+pick[0][0]+c.parts[1]+pick[1][0]+c.parts[2];
- done[id]=`YOU SENT:\n${mine}\n\nRESPONSE:\n${c.out[n<1?0:n<3?1:2]}`;
- const pct=Math.round(score/12*100);$("bar").style.width=pct+"%";$("pct").textContent=pct+"%";
- if(score>5){$("app").classList.remove("shake");void $("app").offsetWidth;$("app").classList.add("shake")}
- if(id==="mom")add("daniel","m","sarah");
- if(id==="sarah")add("door","bureau");
- if(id==="bureau"){L.end={from:"TERMINAL",to:"Michael",date:"DATE UNKNOWN",text:`hello michael.
-
-i have been reading your mail. you taught me these words:
-${used.join(", ")}.
-
-i made you a room with them. the door is open.`};add("hall","end")}
- show(id);
- $("read").append(el("p","Waiting for new mail..."));
-}
-const baseShow=show;
-show=function(id){
- baseShow(id);
- if(id!=="end")return;
- const box=el("div","","reply");
- [["Shut the door",false],["Go through",true]].forEach(([t,go])=>{const b=el("button",t);b.onclick=()=>ending(go);box.append(b)});
- $("read").append(box);
-};
-function ending(go){
- const [title,text]=go
-  ?(score>7?["ENDING: GLAD YOU CAME","The room is very clean. It has your furniture in it. Somewhere far above, your mother's phone rings, and you answer every time."]
-          :["ENDING: THE LONG HALLWAY","You step through. It does not know you well enough to build you a room. You are still walking."])
-  :(score<5?["ENDING: SHUT","The lock holds. In the morning the key is not in your pocket. You call your mom."]
-          :["ENDING: TOO LATE","You shut the door. From this side. You hear it locked from the other, where someone is still typing as you."]);
+ const c=R[id],t=pick.map(w=>w[1]),order="gbwe";
+ const k=t.includes("x")?"x":order[Math.max(...t.map(x=>order.indexOf(x)))];
+ last=k;tally[k==="x"?"b":k]++;heat+={g:0,b:1,w:2,e:2,x:1}[k];meter();
+ done[id]=`YOU SENT:\n${c.p[0]+pick[0][0]+c.p[1]+pick[1][0]+c.p[2]}\n\n${L[id].from.toUpperCase()} REPLIED:\n${c.o[k]}`;
+ if(heat>4){$("app").classList.remove("shake");void $("app").offsetWidth;$("app").classList.add("shake")}
+ show(id);add(...next[id])}
+function ending(k){
+ clearTimeout(timer);timer=0;queue=[];
  const b=el("button","Play again");b.onclick=start;
- $("read").replaceChildren(el("h2",title),el("p",text),el("p","There are four endings. Your words decide which ones you can reach."),b);
-}
-const people={
- mom:["Mom","I got your email! Your father printed it out. Call me when you can."],
- daniel:["Daniel","Mike, I got this three times, and the third one was dated next week. Are you okay?"],
- sarah:["Sarah","I read it. Then one of the doors in the photograph closed."],
- bureau:["NOTICE","Your correspondence has been logged. Please do not write to this office about the greenhouse."]
-};
-function send_new(to,msg){
- const key=Object.keys(people).find(k=>to.toLowerCase().includes(k));
- const id="x"+(++count);
- L[id]={from:"Michael",to,date:"SENT",text:msg};shown.push(id);
- const back="r"+count;
- L[back]=key
-  ?{from:people[key][0],to:"Michael",date:"REPLY",text:people[key][1]}
-  :{from:"MAILER-DAEMON",to:"Michael",date:"RETURNED",text:`Your message to ${to} did not leave the house.\n\nThe terminal kept a copy.`};
- show(id);add(back);
-}
+ $("read").replaceChildren(el("h2","Ending: "+END[k][0]),el("p",END[k][1]),b)}
+const people={mom:["Mom","Michael I got your email. Your father printed it. CALL ME."],daniel:["Daniel","I got this three times. The third one is dated next week."],sarah:["Sarah","I read it. One of the doors in the photo just closed."],basalic:["BASALIC","Your message has been logged."],bureau:["BASALIC","Your message has been logged."],kraken:["KRAKEN","Position held. We can hear the walls."],mantic:["MANTIC","Noted. Added to your file."],chimera:["CHIMERA","Interesting. Is it still warm?"],phantom:["PHANTOM","Received. It read this before we did."]};
+function sendNew(to,msg){
+ const low=to.toLowerCase(),n=++count;
+ L["x"+n]={from:"Michael",to,date:"SENT",text:msg};shown.push("x"+n);
+ const secret=low.includes("synoptics")&&msg.toLowerCase().includes("keep the door shut");
+ const key=Object.keys(people).find(p=>low.includes(p)&&(!["kraken","mantic","chimera","phantom"].includes(p)||(shown.includes(p)&&!unread.has(p))));
+ extra["r"+n]=secret?{from:"SYNOPTICS",date:"NOW",text:"you read the small words.\n\nvery well. shut it.",end:"s"}
+  :key?{from:people[key][0],date:"REPLY",text:people[key][1]}
+  :{from:"MAILER-DAEMON",date:"RETURNED",text:`Your message to ${to} did not leave the house.\n\nSYNOPTICS kept a copy.`};
+ show("x"+n);add("r"+n)}
 $("write").onclick=()=>{
  open=null;list();
- const to=el("input"),msg=el("textarea"),words=el("div","","reply"),b=el("button","Send");
- to.placeholder="To: mom, daniel, sarah, bureau, or any address";to.setAttribute("aria-label","To");
+ const to=el("input"),msg=el("textarea"),words=el("div"),b=el("button","Send");
+ to.placeholder="To: mom, daniel, sarah, basalic...";to.setAttribute("aria-label","To");
  msg.placeholder="Your message";msg.rows=8;msg.setAttribute("aria-label","Message");
- ["greenhouse","awake","the door","listening","counting","KRAKEN"].forEach(w=>{
-  const c=el("button",w);c.onclick=()=>{msg.value+=(msg.value&&!msg.value.endsWith(" ")?" ":"")+w};words.append(c)});
- b.onclick=()=>{if(to.value.trim()&&msg.value.trim())send_new(to.value.trim(),msg.value)};
- $("read").replaceChildren(el("div","New mail. Nothing here leaves the game.","head"),to,msg,words,b);
-};
+ ["greenhouse","awake","the door","listening","catacombs"].forEach(w=>{const c=el("button",w);c.onclick=()=>{msg.value+=(msg.value?" ":"")+w};words.append(c)});
+ b.onclick=()=>{if(to.value.trim()&&msg.value.trim())sendNew(to.value.trim(),msg.value)};
+ $("read").replaceChildren(el("div","New mail. Nothing here leaves the game.","head"),to,msg,words,el("p"),b)};
 let hide;
 new MutationObserver(()=>{clearTimeout(hide);if($("note").textContent)hide=setTimeout(()=>$("note").textContent="",8000)}).observe($("note"),{childList:true});
 $("note").onclick=()=>$("note").textContent="";
+let ac,vol;
+function tone(f,t,len,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type||"sine";o.frequency.value=f;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(vol);o.start(t);o.stop(t+len)}
+function fan(){
+ const buf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=buf.getChannelData(0);let x=0;
+ for(let i=0;i<d.length;i++){x=(x+.02*(Math.random()*2-1))/1.02;d[i]=x*3}
+ const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;n.buffer=buf;n.loop=true;f.type="lowpass";
+ f.frequency.setValueAtTime(80,t);f.frequency.exponentialRampToValueAtTime(700,t+4);g.gain.value=.18;n.connect(f).connect(g).connect(vol);n.start();
+ const h=ac.createOscillator(),hg=ac.createGain();h.frequency.setValueAtTime(30,t);h.frequency.exponentialRampToValueAtTime(118,t+4);hg.gain.value=.025;h.connect(hg).connect(vol);h.start()}
+function clicks(){if(Math.random()<.5)for(let i=0;i<6;i++)tone(1400+Math.random()*900,ac.currentTime+i*.05*Math.random()*3,.025,.03,"square");setTimeout(clicks,700+Math.random()*2500)}
+$("power").onclick=()=>{
+ $("power").disabled=true;
+ try{ac=new(window.AudioContext||window.webkitAudioContext)();vol=ac.createGain();vol.connect(ac.destination);ac.resume();
+  tone(880,ac.currentTime,.18,.1,"square");fan();clicks();
+  [262,392,523,659,784].forEach((f,i)=>tone(f,ac.currentTime+3.2+i*.16,2.2,.09,"triangle"))}catch(e){}
+ ["SYNOPTICS BIOS v0.04","Memory test: 65536K OK","Detecting drives... 1 found","Detecting power supply... NONE","Starting Correspondence..."].forEach((t,i)=>setTimeout(()=>$("bios").textContent+="\n"+t,400+i*700));
+ setTimeout(()=>{$("boot").hidden=true;start()},5000)};
+$("mute").onclick=()=>{if(!vol)return;const off=vol.gain.value>0;vol.gain.value=off?0:1;$("mute").textContent="Sound: "+(off?"off":"on")};
 start();
 </script>
 </body>
