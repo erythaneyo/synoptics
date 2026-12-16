@@ -43,6 +43,16 @@ button:disabled{color:#8a9094;cursor:default}
 @media(prefers-reduced-motion:reduce){.shake{animation:none}.meter i{transition:none}}
 #boot{position:fixed;inset:0;z-index:9;background:#000;color:#ccc;padding:24px;font:14px/1.7 "Courier New",monospace;white-space:pre-wrap}
 #boot[hidden]{display:none}
+.dots{margin-top:14px;color:#4b5358}
+.dots i{display:inline-block;width:6px;height:6px;margin-left:4px;border-radius:50%;background:#17324d;animation:d 1s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes d{50%{opacity:.15}}
+#note{right:96px;animation:pop .35s}
+#disky{position:fixed;right:18px;bottom:40px;width:72px;pointer-events:none;animation:bob 1.6s ease-in-out infinite}
+#read{padding-bottom:110px}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){#note,#disky{animation:none}}
 </style>
 </head>
 <body>
@@ -54,6 +64,7 @@ button:disabled{color:#8a9094;cursor:default}
 <div class="status"><span id="mood">Something is listening</span><div class="meter"><i id="bar"></i></div><span id="pct">0%</span></div>
 </div>
 <div id="note" role="status"></div>
+<svg id="disky" viewBox="0 0 64 72" aria-hidden="true"><path d="M22 56q-8 6-2 12h-7M42 56q8 6 2 12h7" fill="none" stroke="#000" stroke-width="3"/><path d="M6 2h44l8 8v48H6z" fill="#17324d"/><path d="M18 2h26v14H18z" fill="#c9ced2"/><path d="M12 21h40v36H12z" fill="#fffbd1"/><g id="face" transform="translate(0 -4)" stroke="#000" stroke-width="3" stroke-linecap="round" fill="none"></g></svg>
 <script>
 const $=id=>document.getElementById(id);
 const BASE={
@@ -90,7 +101,11 @@ e:["the evil route","You open the front door to the maintenance crew and lead th
 s:["the secret route","The door is shut behind you. On your side there is only an old computer, intact, working, nothing wrong with it at all. You found it in the basement. You think it would look cool in the greenhouse."]};
 const OPEN={g:"you keep trying to leave. that is all right. i made the leaving very long.",b:"you lie to them. you never have to lie down here.",w:"we are both growing. can you feel the light?",e:"you fed me so well. i made you so many rooms."};
 let L,shown,unread,done,open,queue,timer=0,count=0,last,tally,heat;
-function start(){
+let waiting={},run=0;
+function wait(key,then){
+ waiting[key]=true;const r=run;
+ setTimeout(()=>{if(r!==run)return;delete waiting[key];then()},1000+Math.random()*4000)}
+function start(){run++;waiting={};
  clearTimeout(timer);timer=0;queue=[];L={mom:{...BASE.mom}};shown=["mom"];unread=new Set(shown);done={};tally={g:0,b:0,w:0,e:0};heat=0;last="g";
  meter();$("note").textContent="You are Michael. Answer your mail. Choose your words carefully.";show("mom")}
 function meter(){
@@ -100,7 +115,7 @@ function meter(){
 function add(...ids){queue.push(...ids);tick()}
 function tick(){
  if(timer||!queue.length)return;
- timer=setTimeout(()=>{timer=0;const id=queue.shift();build(id);shown.push(id);unread.add(id);list();$("note").textContent="New mail from "+L[id].from+".";tick()},15000+Math.random()*20000)}
+ timer=setTimeout(()=>{timer=0;const id=queue.shift();build(id);shown.push(id);unread.add(id);list();$("note").textContent="You've got mail! From "+L[id].from+".";tick()},15000+Math.random()*20000)}
 function build(id){
  if(BASE[id]){const b=BASE[id];L[id]={...b,text:b.text+"\n\n"+b.op[last]}}
  else if(extra[id])L[id]=extra[id];
@@ -115,6 +130,7 @@ function show(id){
  r.replaceChildren(el("div",`From: ${l.from}  To: ${l.to||"Michael"}  Date: ${l.date}`,"head"),el("div",l.text,"body"));r.scrollTop=0;
  if(done[id])r.append(el("div",done[id],"reply body"));
  else if(R[id])compose(id,r);
+ if(waiting[id]){const d=el("div","Replying","dots");d.append(el("i"),el("i"),el("i"));r.append(d)}
  if(l.end){const b=el("button","Go downstairs");b.onclick=()=>ending(l.end);r.append(el("p"),b)}}
 function compose(id,r){
  const c=R[id],pick=[null,null],box=el("div","","reply");
@@ -128,9 +144,11 @@ function send(id,pick){
  const k=t.includes("x")?"x":order[Math.max(...t.map(x=>order.indexOf(x)))];
  last=k;tally[k==="x"?"b":k]++;heat+={g:0,b:1,w:2,e:2,x:1}[k];meter();
  done[id]=`YOU SENT:\n${c.p[0]+pick[0][0]+c.p[1]+pick[1][0]+c.p[2]}\n\n${L[id].from.toUpperCase()} REPLIED:\n${c.o[k]}`;
+ const full=done[id];done[id]=full.split("\n\n")[0];
+ wait(id,()=>{done[id]=full;if(open===id)show(id);else $("note").textContent=L[id].from+" replied.";add(...next[id])});
  if(heat>4){$("app").classList.remove("shake");void $("app").offsetWidth;$("app").classList.add("shake")}
- show(id);add(...next[id])}
-function ending(k){
+ show(id)}
+function ending(k){setTimeout(()=>face(3));run++;waiting={};
  clearTimeout(timer);timer=0;queue=[];
  const b=el("button","Play again");b.onclick=start;
  $("read").replaceChildren(el("h2","Ending: "+END[k][0]),el("p",END[k][1]),b)}
@@ -143,7 +161,10 @@ function sendNew(to,msg){
  extra["r"+n]=secret?{from:"SYNOPTICS",date:"NOW",text:"you read the small words.\n\nvery well. shut it.",end:"s"}
   :key?{from:people[key][0],date:"REPLY",text:people[key][1]}
   :{from:"MAILER-DAEMON",date:"RETURNED",text:`Your message to ${to} did not leave the house.\n\nSYNOPTICS kept a copy.`};
- show("x"+n);add("r"+n)}
+ wait("x"+n,()=>{
+  L["r"+n]=extra["r"+n];shown.push("r"+n);unread.add("r"+n);list();
+  if(open==="x"+n)show("x"+n);$("note").textContent="You've got mail! From "+L["r"+n].from+"."});
+ show("x"+n)}
 $("write").onclick=()=>{
  open=null;list();
  const to=el("input"),msg=el("textarea"),words=el("div"),b=el("button","Send");
@@ -164,16 +185,27 @@ function fan(){
  const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;n.buffer=buf;n.loop=true;f.type="lowpass";
  f.frequency.setValueAtTime(80,t);f.frequency.exponentialRampToValueAtTime(700,t+4);g.gain.value=.18;n.connect(f).connect(g).connect(vol);n.start();
  const h=ac.createOscillator(),hg=ac.createGain();h.frequency.setValueAtTime(30,t);h.frequency.exponentialRampToValueAtTime(118,t+4);hg.gain.value=.025;h.connect(hg).connect(vol);h.start()}
-function clicks(){if(Math.random()<.5)for(let i=0;i<6;i++)tone(1400+Math.random()*900,ac.currentTime+i*.05*Math.random()*3,.025,.03,"square");setTimeout(clicks,700+Math.random()*2500)}
 $("power").onclick=()=>{
  $("power").disabled=true;
  try{ac=new(window.AudioContext||window.webkitAudioContext)();vol=ac.createGain();vol.connect(ac.destination);ac.resume();
-  tone(880,ac.currentTime,.18,.1,"square");fan();clicks();
+  fan();
   [262,392,523,659,784].forEach((f,i)=>tone(f,ac.currentTime+3.2+i*.16,2.2,.09,"triangle"))}catch(e){}
  ["SYNOPTICS BIOS v0.04","Memory test: 65536K OK","Detecting drives... 1 found","Detecting power supply... NONE","Starting Correspondence..."].forEach((t,i)=>setTimeout(()=>$("bios").textContent+="\n"+t,400+i*700));
  setTimeout(()=>{$("boot").hidden=true;start()},5000)};
 $("mute").onclick=()=>{if(!vol)return;const off=vol.gain.value>0;vol.gain.value=off?0:1;$("mute").textContent="Sound: "+(off?"off":"on")};
+const TIPS=["Hi! I'm Disky. Need a hand with that letter?","Tip: moms can tell when you're lying.","I counted the doors for you. Then I counted again.","Remember to save your work. Something else already has."];
+setInterval(()=>{if($("boot").hidden&&!$("note").textContent)$("note").textContent=TIPS[Math.floor(Math.random()*TIPS.length)]},45000);
+const FACES=[
+ '<path d="M18 31l10 5-10 5M46 31l-10 5 10 5"/><ellipse cx="32" cy="49" rx="4" ry="5"/>',
+ '<path d="M18 38l6-7 6 7M34 38l6-7 6 7M24 46q8 12 16 0z"/>',
+ '<path d="M18 36h10M36 36h10M24 50q4-5 8 0t8 0"/>',
+ '<path d="M19 31l9 9m0-9l-9 9M36 31l9 9m0-9l-9 9M25 49h14"/>',
+ '<path d="M18 31l10 5-10 5M38 36h9M25 46q7 8 14 0M31 49q1 8 6 1"/>'];
+function face(i){$("face").innerHTML=FACES[i]}
+face(0);
+new MutationObserver(()=>{const t=$("note").textContent;face(!t?0:t.includes("got mail")?1:t.includes("replied")?4:t.startsWith("You are")?0:2)}).observe($("note"),{childList:true});
 start();
 </script>
 </body>
 </html>
+// his name is disky!
