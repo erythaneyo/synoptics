@@ -72,7 +72,10 @@ button:disabled{color:#8a9094;cursor:default}
 #finale{position:fixed;inset:0;z-index:8;overflow:auto;display:flex;padding:20px;color:#fff;font-size:17px;line-height:1.7}
 #finale[hidden]{display:none}
 .card{margin:auto;max-width:52ch;text-align:center}
-.card .pup{width:170px}
+.card .pup{width:170px;overflow:visible}
+.wag .tail{animation-duration:.16s}
+.smoke{animation:drift 2s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-3px,-5px);opacity:.6}}
 .card h2{font-size:34px;letter-spacing:4px;margin:8px 0}
 .card small{display:block;text-transform:uppercase;letter-spacing:2px;opacity:.7}
 /* polish */
@@ -87,7 +90,7 @@ body{background:#2f6f73 radial-gradient(#ffffff14 1px,transparent 1px) 0 0/6px 6
 #note:after{content:"";position:absolute;right:-8px;bottom:14px;width:12px;height:12px;background:#fff;border:solid #111;border-width:2px 2px 0 0;transform:rotate(45deg)}
 #read{padding-bottom:140px}
 @media(max-width:700px){#disky{width:84px}#note{right:96px;max-width:210px}}
-@media(prefers-reduced-motion:reduce){#note,#disky,#disky.hop,.tail,.eyes{animation:none}}
+@media(prefers-reduced-motion:reduce){#note,#disky,#disky.hop,.tail,.eyes,.smoke{animation:none}}
 </style>
 </head>
 <body>
@@ -233,7 +236,7 @@ g:["#1d4f63",2,["Three knocks. Polite ones. BASALIC is a tired woman with a clip
 b:["#2b2b30",5,["Nobody comes. Why would they? You said it was fine. You said it to your mother.","You find the socket behind SYNOPTICS. There is no plug in it. There is no socket either, only a neat square of skin-warm plaster.","You start up the stairs. Fourteen steps, the way it has always been. At step ninety you sit down. At step four hundred you stop counting.","Somewhere above, the phone rings. It rings the way it rings at your mother's house when she is calling you. You know exactly what you would say now.","The screen below lights the stairwell. NEW MAIL, it says, over and over, so you can find your way back down."],"STILL FINE"],
 w:["#1f5c3a",4,["You take a chair into the greenhouse. You only mean to sit for a minute. The glass is warm and the afternoon does not seem to be going anywhere.","Your toes find the soil through your socks. It is the best thing you have ever felt. You are not alarmed, and you notice that you are not alarmed.","Mom arrives with a bag of the good soil. She looks at you for a long time. Then she pulls up another chair and takes off her shoes.","Daniel waters you both on Fridays. Sarah photographs you in spring. In every print there are more flowers and no doors at all.","BASALIC sends a form asking for your condition. You answer by turning slightly toward the light."],"IN BLOOM"],
 e:["#4a0b12",0,["You open the front door before they can knock. \"Right this way,\" you say, in a voice you have been practicing without knowing it.","The crew follows you down. Sublevel, sublevel, catacomb. One by one you stop hearing their boots. Their clipboards stack up neatly by themselves.","SYNOPTICS waits at the bottom, large as a chapel. It has grown you a chair out of the same stuff as the mass. It is exactly your size.","Upstairs, every computer on the street turns on. Daniel's. Sarah's. The one your father finally got working.","You sit down. You compose a new message. Dear Mom, you write, with all seven voices. Come for dinner Sunday."],"THE HOST"],
-s:["#0b0b0b",6,["The door is shut. You keep it shut. It was in the small words all along.","The house on this side is quiet and ordinary. One story. No greenhouse additions. No mail.","In the basement there is an old computer, intact, working, nothing wrong with it at all.","You blow the dust off the top. It feels slightly warm, probably from the pipes.","You think it would look cool in the greenhouse."],"AGAIN"]};
+s:["#0b0b0b",7,["The door is shut. You keep it shut. It was in the small words all along.","The house on this side is quiet and ordinary. One story. No greenhouse additions. No mail.","In the basement there is an old computer, intact, working, nothing wrong with it at all.","You blow the dust off the top. It feels slightly warm, probably from the pipes.","You think it would look cool in the greenhouse."],"AGAIN"]};
 function found(k){let f=[];try{f=JSON.parse(localStorage.getItem("endings")||"[]")}catch(e){}
  if(!f.includes(k))f.push(k);try{localStorage.setItem("endings",JSON.stringify(f))}catch(e){}return f.length}
 function chime(k){if(!vol)return;({g:[392,494,587,784],b:[220,208,196,147],w:[294,370,440,554],e:[110,117,156,78],s:[523,523,523,131]})[k].forEach((f,i)=>tone(f,ac.currentTime+i*.3,2.5,.09,"triangle"))}
@@ -244,8 +247,8 @@ function ending(k){
  box.hidden=false;box.style.background=bg;
  function draw(){
   const last=i===scenes.length,pup=$("disky").cloneNode(true);
-  face(last?{g:2,b:5,w:4,e:0,s:6}[k]:fc);
-  const c=$("disky").cloneNode(true);c.removeAttribute("id");c.setAttribute("class","pup");c.querySelector("#paw").removeAttribute("id");
+  face(last?{g:1,b:5,w:4,e:0,s:7}[k]:fc);
+  const c=$("disky").cloneNode(true);c.removeAttribute("id");c.setAttribute("class",i===scenes.length&&k==="g"?"pup wag":"pup");c.querySelectorAll("[id]").forEach(e=>{if(e.id==="paw"&&e.style.display==="none")e.remove();else e.removeAttribute("id")});
   const card=el("div","","card");card.append(c,el("small","Ending: "+END[k][0]));
   if(!last){card.append(el("p",scenes[i]))}
   else{card.append(el("h2",title),el("p",END[k][1]),el("p","You sent "+(tally.g+tally.b+tally.w+tally.e)+" replies. Good "+tally.g+", bad "+tally.b+", weird "+tally.w+", evil "+tally.e+"."),el("p","Endings found: "+found(k)+" of 5"));chime(k)}
@@ -353,18 +356,23 @@ const TONGUE='<path d="M54 69v5q6 8 12 0v-5q-6 3-6-3q0 6-6 3z" fill="#ff8fa3" st
 const eyes=(a,b)=>`<g class="eyes" fill="#111" stroke="none"><ellipse cx="43" cy="49" rx="${a}" ry="${a+1}"/><ellipse cx="77" cy="49" rx="${b}" ry="${b+1}"/><circle cx="45" cy="46.5" r="2" fill="#fff"/><circle cx="79" cy="46.5" r="2" fill="#fff"/></g>`;
 const line=d=>`<path d="${d}" fill="none"/>`;
 const BLUSH='<path d="M30 61h8M82 61h8" stroke="#ff8fa3" stroke-width="5"/>';
+const UPPY='<g stroke-width="3"><circle cx="43" cy="48" r="6"/><circle cx="77" cy="46" r="6"/><path d="M34 52q0 8 9 10M70 36q14-3 17 12" fill="none"/></g>'+NOSE+'<path d="M61 66q-1 17 9 18q11-1 6-19q-7 4-15 1z" fill="#ff8fa3" stroke-width="2.5"/><path d="M69 69l1 8" stroke-width="2"/>'+MOUTH+'<path d="M108 74q8 10 5 24M116 70q9 13 5 30" fill="none" stroke="#c9c9c9"/>';
+const SMOKE='<path class="smoke" d="M14 79C-2 82-20 70-10 62S9 66-2 68S-19 54-12 42S-12 26 0 24" fill="none" stroke="#aaa0a0" stroke-width="4.5"/>';
+const CIG='<path d="M51 69L20 80" stroke-width="10"/><path d="M51 69L20 80" stroke="#f4ece6" stroke-width="5"/><path d="M51 69l-8 3" stroke="#c9a184" stroke-width="5"/>';
 const FACES=[
  eyes(6,6)+NOSE+TONGUE+MOUTH,                                        // hello
- eyes(8,8)+NOSE+TONGUE+MOUTH+BLUSH,                                  // mail!
+ UPPY,                                                               // mail! tail going
  line("M36 51q7-9 14 0M70 51q7-9 14 0")+NOSE+TONGUE+MOUTH+BLUSH,     // happy
  line("M37 43l11 6-11 6M83 43l-11 6 11 6")+NOSE+'<ellipse cx="60" cy="70" rx="5" ry="6" fill="#ff8fa3"/>', // oh no
  line("M37 49q6 6 12 0M71 49q6 6 12 0")+NOSE+MOUTH,                  // paws at u
  line("M36 47h14M70 47h14M52 69h16")+'<path fill="#111" d="M46 49h.1M80 49h.1" stroke-width="6"/>'+NOSE+'<path d="M93 30q-7 11 0 12t0-12z"/>', // side eye
- eyes(8,4)+NOSE+line("M50 70q5-6 10 0t10 0")+'<g fill="#111" stroke="none" font-size="22" font-weight="bold"><text x="-4" y="12">?</text><text x="108" y="10">?</text></g>']; // huh
+ eyes(8,4)+NOSE+line("M50 70q5-6 10 0t10 0")+'<g fill="#111" stroke="none" font-size="22" font-weight="bold"><text x="-4" y="12">?</text><text x="108" y="10">?</text></g>', // huh
+ '<path d="M41 47l5 3M74 49h7" stroke-width="6"/>'+NOSE+'<path d="M47 68q6-6 12-1t14 0" fill="none"/>'+CIG+SMOKE]; // secret
 const EVIL='<path d="M34 41l18 9q-10 9-18-9zM86 41l-18 9q10 9 18-9z" fill="#111"/>'+NOSE+'<path d="M42 66l6 4 5-4 7 6 7-6 5 4 6-4q-6 15-18 15T42 66z"/>';
 function face(i){
  $("face").innerHTML=route==="e"&&i!==3?EVIL:FACES[i];
- $("paw").style.display=i===1||i===4?"":"none";
+ $("paw").style.display=i===4?"":"none";
+ $("disky").classList.toggle("wag",i===1);
  const d=$("disky");d.classList.remove("hop");if(i===1){void d.getBoundingClientRect();d.classList.add("hop")}}
 let route="g",silly=0,dark=0;
 face(0);
