@@ -16,26 +16,21 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="./styles.css?v=3">
 
-<style>body{background:#c4b25a !important}
-.site-container,.content-box,header,.navbar,.pixel-box,.warning-box{background:#c9b964 !important;border-color:#4a421488 !important;box-shadow:none}
-body,body p,body li,body h1,body h2,body h3,body a,body strong,body footer,.nav-link,.navbar-brand,.small-text{color:#4a4214 !important}
-.concealed-link{color:inherit !important}
-body{background-image:repeating-linear-gradient(90deg,#0000 0 38px,#0000001f 38px 40px) !important}
-.site-container{animation:tube 9s infinite}@keyframes tube{0%,91%,94%,100%{filter:none}92%,93%{filter:brightness(.93)}}
-.site-container{max-width:none;border:0 !important}.content-box section{margin-bottom:16vh}.content-box,.pixel-box,.warning-box,header,.navbar{border:0 !important}
-section:nth-of-type(even){transform:translateX(7%) rotate(.6deg)}
-@media(prefers-reduced-motion:reduce){.site-container{animation:none}}</style>
 <style>
 html,body{height:100%;overflow:hidden !important}
-body{padding:0 !important;min-height:0 !important}
-#view{height:100%;overflow:hidden;touch-action:none;padding:15px 52px 15px 15px}
-#slow{position:fixed;right:6px;top:10px;bottom:10px;width:36px;display:flex;flex-direction:column;z-index:999}
-#slow button{height:44px;border:2px outset #e8dc9a;background:#c9b964;color:#4a4214;font:16px monospace;touch-action:none;user-select:none;-webkit-user-select:none}
-#slow button:active{border-style:inset}
-#auto{font-size:10px !important;padding:0}
-#auto[aria-pressed="true"]{border-style:inset;background:#8d7a3a}
-#rail{flex:1;position:relative;background:#a8963f}
-#thumb{position:absolute;left:4px;right:4px;top:0;height:18px;background:#4a4214}
+body{padding:0 !important;min-height:0 !important;background-color:#2a0d10 !important}
+#view{height:100%;overflow:hidden;touch-action:none;padding:70px 56px 0 10px}
+#car{position:fixed;top:0;left:0;right:0;height:52px;z-index:30;background:#1a0809;border-bottom:4px double #995052;display:flex;gap:8px;align-items:center;justify-content:center}
+#car button{background:#381719;border:1px solid #995052;color:#e0aaa0;font:12px monospace;padding:6px 10px}
+#car button[aria-pressed=true]{background:#8e1b22}
+#chain{position:fixed;right:14px;top:52px;height:60px;width:22px;z-index:31;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='36' fill='none' stroke='%23a9706c' stroke-width='3'%3E%3Crect x='4' y='2' width='14' height='22' rx='7'/%3E%3Cpath d='M11 21v18M11-3v8'/%3E%3C/svg%3E") repeat-y}
+#pull{position:absolute;bottom:-40px;left:-11px;width:44px;height:44px;border-radius:50%;border:4px solid #a9706c;background:#381719;color:#e0aaa0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#chain.snapped{transition:transform 1s ease-in;transform:translateY(110vh) rotate(40deg)}
+#fx,#dark{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fx{z-index:25}#dark{z-index:20;background:radial-gradient(circle,transparent 15%,#000 75%);opacity:0}
+.soup{margin:90px 0;overflow-wrap:anywhere}
+.shake{animation:sh .09s infinite}@keyframes sh{33%{translate:5px -3px}66%{translate:-4px 4px}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
 </style>
 </head>
 
@@ -48,7 +43,7 @@ body{padding:0 !important;min-height:0 !important}
 
     <header class="text-center bentham-regular">
 
-        <h1>P L A C</h1>
+        <h1>PLACES</h1>
 
         <p>LINK DIRECTORY // FILE 003</p>
 
@@ -112,10 +107,10 @@ body{padding:0 !important;min-height:0 !important}
 
         <section>
 
-            <h2>Favorite places inside</h2>
+            <h2>Favorite places on the internet</h2>
 
             <p>
-                These are some rooms. These are some rooms.
+                These are some websites I used to visit.
                 I've kept the list here in case anyone is interested.
             </p>
 
@@ -125,12 +120,6 @@ body{padding:0 !important;min-height:0 !important}
             </p>
 
         </section>
-<section><h2>Favorite places on the internet internet</h2><p>I find find it nice having somewhere to to go when there's nothing nothing else else to do.</p><p>I I find it nice nice having to go to there's was else to do.</p><p>lksin have not been been checked recently. recently.</p></section>
-<section><h2>places Older</h2><p>few want I when I to addresses other saved</p><p>isn't here. else looking Anyway, anyone find</p><p>to to longer bookmarks no</p><p>do. when nothing time nice nothing it</p></section>
-<section><h2>I Link</h2><p>to respective bookmarks</p></section>
-<section><h2>information Link</h2><p>not find updated. not has I</p></section>
-<section><h2>bookmarks Personal</h2><p>to always of a I to explore. directories.</p><p>respective their to All</p></section>
-<section><h2>on lead internet</h2><p>I I've</p><p>a All saved I few can't addresses to want nothing keep</p></section>
 
 
         <!-- EXTERNAL LINKS -->
@@ -142,29 +131,33 @@ body{padding:0 !important;min-height:0 !important}
             <ul>
 
                 <li>
-                    <a href="LINKS.html">
-                        N Cites
+                    <a href="https://neocities.org/"
+                       target="_blank" rel="noopener noreferrer">
+                        Neocities
                     </a>
                     - Personal websites.
                 </li>
 
                 <li>
-                    <a href="LINKS.html">
-                        Intrenet hIve
+                    <a href="https://archive.org/"
+                       target="_blank" rel="noopener noreferrer">
+                        Internet Archive
                     </a>
                     - Old things that are still around.
                 </li>
 
                 <li>
-                    <a href="LINKS.html">
-                        Camroom's
+                    <a href="https://www.cameronsworld.net/"
+                       target="_blank" rel="noopener noreferrer">
+                        Cameron's World
                     </a>
                     - An internet nostalgia project.
                 </li>
 
                 <li>
-                    <a href="LINKS.html">
-                        Wiki wiki pede
+                    <a href="https://www.wikipedia.org/"
+                       target="_blank" rel="noopener noreferrer">
+                        Wikipedia
                     </a>
                     - Information.
                 </li>
@@ -172,12 +165,6 @@ body{padding:0 !important;min-height:0 !important}
             </ul>
 
         </section>
-<section><h2>the places</h2><p>to I've some websites lsit the are kept eitene.sdtr heesT case websites here used anyone I</p></section>
-<section><h2>places places Favorite things</h2><p>checked links have not These recently.</p><p>destinations. lead may to</p><p>have have</p></section>
-<section><h2>aeolrsPn bookmarks</h2><p>lot to directories.</p></section>
-<section><h2>information things</h2><p>not things this have</p><p>not been been have bookmarks</p><p>I Mostly somewhere few</p><p>do. nice there's nothing find somewhere go to else to</p></section>
-<section><h2>destinations. the</h2><p>Mostly a here. saved I I keep addresses few here. to</p><p>There hope Anyway, much been useful seel here. I you s'int I you looking</p><p>don't addresses want other to I a few Mostly things much here. I forget.</p><p>worth you isn't at. find else</p></section>
-<section><h2>the the places</h2><p>recently. checked have</p><p>case in is interested. to kept visit. to have</p><p>much I looking worth else something you There</p></section>
 
 
         <hr>
@@ -187,7 +174,7 @@ body{padding:0 !important;min-height:0 !important}
 
         <section>
 
-            <h2>Personal bookmarks bookmarks</h2>
+            <h2>Personal bookmarks</h2>
 
             <p>
                 I keep a few other addresses saved here.
@@ -196,13 +183,13 @@ body{padding:0 !important;min-height:0 !important}
 
             <ul>
 
-                <li>the hum</li>
+                <li>my old homepage</li>
 
-                <li>the hum</li>
+                <li>the photographs</li>
 
-                <li>the hum</li>
+                <li>michael's page</li>
 
-                <li>the house the house</li>
+                <li>the house</li>
 
             </ul>
 
@@ -211,12 +198,6 @@ body{padding:0 !important;min-height:0 !important}
             </p>
 
         </section>
-<section><h2>places Favorite</h2><p>forget. a here. addresses other do'nt</p><p>list been hsiT has updated. not fully</p><p>their bookmarks All nothing respective</p></section>
-<section><h2>places other recently. the the Favorite</h2><p>These have checked eben recently. have</p><p>updated. not</p><p>always to a I directories. somewhere can't was hope spend has through new to</p><p>belong bookmarks respective their All</p></section>
-<section><h2>Link information information</h2><p>updated. fully nice This not list</p><p>to a original although find I mteh original I few seem</p><p>fully been updated. updated.</p></section>
-<section><h2>information information Link</h2><p>can't I them anymore. anymore. of although few to the ligorina a to</p><p>a of I</p><p>links been These recently. not links checked</p></section>
-<section><h2>niLk information</h2><p>nothing I when Some nice through</p><p>ekchdec at. links have</p></section>
-<section><h2>Older much</h2><p>their belong owners.</p><p>find to do. it was case I bookmarks when else somewhere else do. I</p><p>recently. checked recently. nothing These checked been have</p></section>
 
 
         <hr>
@@ -228,19 +209,13 @@ body{padding:0 !important;min-height:0 !important}
 
             <h2>Link information</h2>
 
-            <p>Last link check: 04/17/2001, 04/17/2001</p>
+            <p>Last link check: 04/17/2001</p>
 
-            <p>Working links: yes</p>
+            <p>Working links: 4</p>
 
-            <p>Exits: </p>
+            <p>Unavailable links: 4</p>
 
         </section>
-<section><h2>Older Older</h2><p>Anyway, here. at. hope</p></section>
-<section><h2>Personal bookmarks</h2><p>this than I remember I should. more about I Sometimes I</p><p>else somewhere I there's when go nothing somewhere I do. find inec go</p></section>
-<section><h2>the Favorite</h2><p>checked keep</p><p>find to iagnhv I somewhere it else somewhere to there's else do. when go</p></section>
-<section><h2>Link information</h2><p>been list not I list has updated. else</p><p>ebne updated. has fully</p></section>
-<section><h2>at. Link</h2><p>don't them to to things addresses other forget. saved I I keep here. saved,</p><p>older original ongrel lead their to may may no bookmarks destinations.</p><p>few addresses somewhere want addresses daves here. when other don't a keep forget. Mostly I</p></section>
-<section><h2>internet on the</h2><p>original although to find photographs few eva,ds a always worth owners. can't still anymore. of have to</p><p>do. it having else it I when ndfi to</p><p>find else it a I somewhere to nice</p><p>been recently. links These recently.</p></section>
 
 
         <!-- NOTICE -->
@@ -259,12 +234,6 @@ body{padding:0 !important;min-height:0 !important}
             </p>
 
         </section>
-<section><h2>Older pcalse</h2><p>useful there's do. nothing I it when find go to this few when somewhere</p><p>All belong owners. their bookmarks owners. to</p></section>
-<section><h2>Personal bookmarks</h2><p>been eatdd.up not you although</p><p>There Anyway, anyone hope looking at. useful nigesohmt here. else looking you</p><p>else somewhere to there's ienc to when go</p></section>
-<section><h2>places eOrdl</h2><p>icveesetpr oeblgn bookmarks anyone not to</p><p>of There of looking to to spend a lot always used directories. old find new a</p><p>to interested. I've I anyone websites are in case interested. list is kept some visit. used websites</p><p>I is through These kept tdetinre.es case anyone some I've</p></section>
-<section><h2>information Link</h2><p>This list fully not</p></section>
-<section><h2>erOdl things</h2><p>I find you else at. here. worth useful useful something else</p><p>links not been have checked links teeynclr.</p><p>new place do. I directories. a There longer always of somewhere through been I explore. old looking through always a</p></section>
-<section><h2>Link information</h2><p>anymore. original I photographs of anymore. them links have although to</p><p>remember this Semioemts I place</p><p>to I do. there's to original go I when to find nice itgonhn do. nice having</p><p>no no</p></section>
 
 
         <!-- ORDINARY PARAGRAPHS WITH HIDDEN LINKS -->
@@ -292,15 +261,10 @@ body{padding:0 !important;min-height:0 !important}
 
             <p>
                 Anyway, I hope you find something useful here.
-                There isn’t much else.
+                There isn't much else worth looking at.
             </p>
 
         </section>
-<section><h2>Personal bookmarks bookmarks</h2><p>old I list to to</p><p>about think this place I I think more Sometimes should. than</p><p>I somewhere this atuob place I bremerem</p></section>
-<section><h2>These information</h2><p>longer their bookmarks original lead I to</p><p>looking time</p><p>time This has been list not This</p></section>
-<section><h2>Link remember</h2><p>belong their respective to All bookmarks</p><p>this than I I I more think</p><p>time I don't Mostly I can't addresses forget.</p></section>
-<section><h2>Link should.</h2><p>have These .ecertlyn not links checked</p><p>eivetecpsr to bookmarks their hope owners.</p></section>
-<section><h2>Older places Older</h2><p>used here. addresses keep Mostly</p><p>used These eoms websites anyone list here interested. kept visit. in the list interested.</p></section>
 
 
         <!-- LAST PARAGRAPH -->
@@ -308,7 +272,7 @@ body{padding:0 !important;min-height:0 !important}
         <section>
 
             <p class="small-text">
-                Last updated: 04/17/2001, 04/17/2001
+                Last updated: 04/17/2001
             </p>
 
             <p class="small-text">
@@ -316,103 +280,8 @@ body{padding:0 !important;min-height:0 !important}
             </p>
 
         </section>
-<section><h2>the on on internet places</h2><p>yr.moaen to to saved, seem still to the looking saved, to find here. I still photographs I of Anyway,</p><p>more photographs anymore. I few directories. I Sometimes t'nca</p><p>to no may no their older Some oginairl lead longer</p><p>interested. I lead few</p></section>
-<section><h2>places Older</h2><p>explore. There I directories. not can't to of somewhere explore. always through new</p><p>to I go somewhere nice it Some do. there's find to somewhere</p><p>belong bookmarks I All to</p></section>
-<section><h2>information information Link</h2><p>longer destinations. bookmarks older Some nothing to may original</p></section>
-<section><h2>information</h2><p>bookmarks much useful I There at. been you looking much something</p></section>
-<section><h2>bookmarks Personal</h2><p>owners. to respective</p><p>not list list fully updated.</p><p>of have to still anymore. can't photographs find I them saved, I</p><p>always ihter destinations. may to bookmarks</p></section>
 
-    <section><h2>information Link</h2><p>yret.nlec been not</p></section>
-<section><h2>information Link</h2><p>else There them at. worth</p><p>older longer older Some no dlae their seem destinations.</p><p>their more bookmarks their Some lead may longer no</p></section>
-<section><h2>bookmarks bookmarks</h2><p>this I</p><p>else hs'rtee having it nice I it them nothing when to somewhere do. do.</p></section>
-<section><h2>Older</h2><p>looking nidf explore. you something There much here. here. isn't useful at. not Anyway,</p><p>keep not find don't</p><p>been links checked links These not recently. have</p></section>
-<section><h2>Personal bookmarks</h2><p>to a original to used saved, photographs of I have to although the them anymore. go</p><p>place should. Sometimes</p><p>been has dadue.tp still Anyway,</p><p>longer liogrnai lead no their to bookmarks older longer not no to</p></section>
-<section><h2>Older These</h2><p>addresses addresses other I forget. forget.</p><p>it when nice</p><p>recently. These recently. have have not not checked</p><p>I go I to having it to having</p></section>
-<section><h2>erldO places</h2><p>I used case anyone anyone kept are is here list to case These evI' been in anymore.</p><p>the few a the seem anymore. These hatlhogu of</p><p>eeh.r ytolsM a keep visit. saved other don't r.gfoet</p><p>somewhere always through a lot spend</p></section>
-<section><h2>information forget.</h2><p>This fully been has updated. find</p><p>sorakmkob belong respective remember All place respective</p><p>their bookmarks respective owners. belong</p></section>
-<section><h2>Personal bookmarks</h2><p>checked here. looking something I much else hope</p></section>
-<section><h2>internet on</h2><p>than should.</p><p>bookmarks find belong</p></section>
-<section><h2>Favorite on places the internet</h2><p>somewhere find having when go nothing there's</p><p>original destinations. their bookmarks older lead older no longer</p><p>Anyway, much I here. something you tisn' Anyway, hope</p><p>to to somewhere there's having nice</p></section>
-<section><h2>internet Favorite places</h2><p>worth you here. spend find</p><p>in are anyone</p><p>fully updated. has</p></section>
-<section><h2>bookmarks not</h2><p>a few I Mostly</p><p>this place Sometimes about I</p></section>
-<section><h2>information information</h2><p>may older destinations. bookmarks original</p></section>
-<section><h2>Older Older</h2><p>have These</p><p>a spend through to explore. lot else used old</p><p>been go been eeccdhk have always not have recently.</p><p>I looking spend</p></section>
-<section><h2>places internet nice</h2><p>want this about I I more remember nath I</p><p>links been</p><p>than visit. at. here.</p><p>These case here used anyone are anyone some interested. the</p></section>
-<section><h2>Older Older</h2><p>of was old looking somewhere a to to new hTere I time</p><p>to have few to the of original some still a a I have somewhere</p><p>All to</p></section>
-<section><h2>internet Favorite places the recently.</h2><p>respective their bookmarks owners.</p><p>when you something much There looking find Anyway, isn't at.</p><p>updated. has</p></section>
-<section><h2>visit. on Favorite</h2><p>older lead</p><p>not has been list updated. This</p></section>
-<section><h2>Link information</h2><p>keep longer destinations. may of bookmarks</p><p>respective their</p></section>
-<section><h2>Older places Older</h2><p>websites smeo I in visit. case the here anyone I've used These are is to</p><p>although anymore.</p><p>things odn't I've I addresses to keep</p></section>
-<section><h2>information information Link</h2><p>All their</p><p>have enbe links These not checked not checked recently.</p></section>
-<section><h2>Older here.</h2><p>somewhere I've are websites have some ehsTe here to other I here isn't anyone the list addresses</p><p>list I to to was directories. through spend somewhere of</p><p>here websites interested. kept I I've visit. There interested. in are anyone used list These</p><p>thkni directories. isn't I remember</p></section>
-<section><h2>Link information</h2><p>belong bookmarks belong All owners.</p><p>been not updated. fully This</p></section>
-<section><h2>information information something</h2><p>original ernlog a bookmarks destinations. to original may lead have lead</p><p>something find otrhw useful useful I you There isn't here. hope at. looking I n,yAway</p><p>has been find</p><p>have checked have links time</p></section>
-<section><h2>Personal been</h2><p>find go</p><p>owners. their their All original</p><p>lead older</p><p>There looking new new a I old There lot not spend a teim to through of directories. explore. always</p></section>
-<section><h2>Link ofinrtmaoni</h2><p>here. looking isn't</p><p>of to through a used lot don't time I There spend spend I looking was</p></section>
-<section><h2>Older There</h2><p>to I to looking spend was their explore. a to of old remember always here.</p><p>although to the anymore. to few saved, anymore. find of photographs few the interested. original anymore. esem I I</p><p>I here. much I</p></section>
-<section><h2>Older places</h2><p>nothing go few it it I else</p><p>a explore. to anyone seem to time looking new There lot always somewhere used through</p></section>
-<section><h2>Older places</h2><p>few few gthnsi fte.gor addresses I I here. a want saved was don't to</p></section>
-<section><h2>Link Link</h2><p>I them have find original saved, I a of few can't photographs although have to photographs still</p><p>interested. to older new interested. has the here list used I've in here I've I saec websites is deus</p><p>been have recently. not links</p></section>
-<section><h2>Personal Personal</h2><p>Mostly keep saved forget.</p><p>This has I list</p></section>
-<section><h2>bookmarks Personal bookmarks</h2><p>to ewr.sno belong their seem</p><p>csritode.eri new to here. I somewhere to looking always to used</p></section>
-<section><h2>Older places</h2><p>other keep saved a here. forget. I saved things</p></section>
-<section><h2>Personal sbarookkm</h2><p>have else having there's I few to having go nothing to</p><p>their to</p><p>I this</p></section>
-<section><h2>places the on rettnnei original on</h2><p>been links bookmarks not checked checked recently.</p><p>has been</p><p>their to All owners. is belong</p></section>
-<section><h2>here. Personal</h2><p>longer lead longer original lead bookmarks Some their no destinations. to may</p><p>have can't I to few a can't saved, although seem</p><p>go else somewhere find to nice it when find somewhere nothing there's do. to it</p><p>updated. This been fully</p></section>
-<section><h2>it Link</h2><p>lrney.cet checked not not have</p><p>bookmarks used</p><p>more I think Sometimes think than lcepa should.</p><p>anymore. of a although them I useful to of original find have</p></section>
-<section><h2>places Older</h2><p>respective belong lot respective belong owners. to All</p><p>older lead no destinations.</p></section>
-<section><h2>information information</h2><p>to interested. list are some the go are I list visit. There oyanen This csea when</p><p>at. Anyway, Anyway, ulusfe hope few I you I eels to isn't eer.h chum</p><p>not been</p><p>not These recently. These links</p></section>
-<section><h2>information</h2><p>fully I has belong not has</p><p>few saved, to seem original to find I</p><p>respective recently.</p></section>
-<section><h2>All slePraon</h2><p>Smeo older older no</p><p>I svdea forget. addresses here. here. addresses want a few other this I tshnig find Mostly</p><p>All belong may their to respective</p></section>
-<section><h2>on the</h2><p>else you e.erh something worth find of Anyway, at. looking Anyway, useful in was</p></section>
-<section><h2>Personal bookmarks</h2><p>have few few the find still list of them gatlhuho I else saved, I can't</p><p>fully interested. updated. This</p><p>I find still few</p><p>much much isn't I Anyway, isn't I I addresses no I idnf them much hope looking</p></section>
-<section><h2>places internet</h2><p>this place I Sometimes think I remember about have think</p><p>go nice it do. having to nothing I don't somewhere there's go find it having</p><p>other anymore. want saved forget.</p><p>to nice nice</p></section>
-<section><h2>frmtnooanii</h2><p>respective belong</p><p>lot looking always updated. new</p></section>
-<section><h2>information information Link</h2><p>the few photographs them of emse although anymore. find have original of original anymore. to a'ntc</p><p>a saved a here. don't forget. things few I want few a I to photographs addresses I you to things</p><p>to to nice it there's somewhere when</p><p>been cdeehck have</p></section>
-<section><h2>places I</h2><p>somewhere of spend have was here. old through used</p></section>
-<section><h2>information lead</h2><p>rghouth always to a</p><p>recently. looking</p></section>
-<section><h2>Link information</h2><p>has updated. list not been</p><p>saved, original have seem a of can't have although photographs find few photographs There I I a I These although older of</p><p>bookmarks owners. go These their to All</p><p>a I Mostly it here. other don't to a here.</p></section>
-<section><h2>bookmarks</h2><p>I remember this I place think I think more more I Sometimes about</p><p>There find here.</p></section>
-<section><h2>Older places</h2><p>Mostly used to here. forget. forget. to other much keep few addresses things to things updated.</p></section>
-<section><h2>Older places</h2><p>belong All belong nsow.er no</p><p>Some older original</p><p>explore. looking</p><p>list updated. not been has fully fully This</p></section>
-<section><h2>Older Older places</h2><p>been I recently. owners. checked</p><p>there's I to eles</p></section>
-<section><h2>Link information</h2><p>websites hope I Sometimes think I than eomr remember I about</p><p>may Some bookmarks having lead older Some iaoinlgr</p></section>
-<section><h2>Link information</h2><p>There useful useful worth about you I</p></section>
-<section><h2>espcal erOld</h2><p>been tsil fully fully</p><p>to used old always have are through I here. old</p><p>These checked All more These I</p></section>
-<section><h2>has the places internet</h2><p>go somewhere nice still it it having place I list find to find when having</p><p>some I've it</p><p>through I to spend was I spend rxe.loep a new</p><p>looking at.</p></section>
-<section><h2>bookmarks bookmarks to</h2><p>somewhere nice I go here. there's lead it here. nice I</p><p>this should. was think remember Sometimes place Sometimes I</p><p>always old time destinations. always lot looking a to you through used new lot</p><p>a somewhere ecni there's else to go</p></section>
-<section><h2>bookmarks bookmarks</h2><p>been been updated. hsiT has</p><p>remember think this reom I I think</p><p>recently. checked not checked recently. These</p></section>
-<section><h2>on sepcla Favorite the</h2><p>saved keep other forget. I few</p></section>
-<section><h2>Older places</h2><p>list than I</p><p>a spend directories. awsayl somewhere used was it to looking lot bookmarks This to of</p></section>
-<section><h2>Link information</h2><p>to to else was list do. I somewhere looking</p><p>list fully not updated.</p><p>a keep keep few a awtn saved nothing I</p></section>
-<section><h2>places owners. on internet on new</h2><p>saved go other I Mostly to a keep much forget. to forget. although</p><p>I should. more to this recently. place I eiSmomets</p><p>still find although photographs anymore. original them ve,sad I should. the although</p><p>time lot forget. used few I spend looking think to to a directories. of explore. old about a to</p></section>
-<section><h2>have places</h2><p>a case there's in edus anyone</p><p>hope I I isn't</p></section>
-<section><h2>Favorite the on</h2><p>used visit. here interested. to These the to I've list websites list in I There visit. aecs I</p></section>
-<section><h2>Personal</h2><p>may forget. to Some lead to t.etionisasnd no older in bookmarks</p></section>
-<section><h2>of arkbkmoos</h2><p>to through was a looking</p><p>eantstos.indi no</p><p>no bookmarks longer Some nolariig</p><p>This has list been not This</p></section>
-<section><h2>information Link</h2><p>list at. worth not looking isn't isn't else here.</p><p>I cnei when nothing somewhere</p><p>saved, find still I This saved, have to the having I although still have original</p><p>older destinations. Some lead bookmarks may lead</p></section>
-<section><h2>ionintamorf Link</h2><p>to original of older few else</p><p>worth no longer older lead emoS bookmarks bookmarks their owners. longer to original</p><p>belong bookmarks All All to</p><p>websites spend I always explore. through through new deus a ietm to</p></section>
-<section><h2>the places Favorite</h2><p>few owners.</p><p>few a anymore. can't to saved, find few original have photographs seem can't links photographs emht of place have</p><p>it few</p><p>no their older destinations. not lead bookmarks no original</p></section>
-<section><h2>information Link</h2><p>has not</p><p>not updated. been</p><p>list else it else to nice to I nothing there's it go</p></section>
-<section><h2>Older places places</h2><p>their to their alde may older longer keep oilrangi may soorkmkba Some checked</p><p>their bookmarks</p><p>else it I heewoesmr rteh'se it having to do. through to</p><p>checked have something</p></section>
-<section><h2>this</h2><p>there's Mostly do.</p><p>through recently. checked have been</p><p>hvae the</p></section>
-<section><h2>Older places</h2><p>find somewhere Anyway, much been find Anyway,</p><p>worth here. find looking worth you something</p><p>been longer</p></section>
-<section><h2>have Link</h2><p>it anyone anyone kept is sude I a of here the in I I some bookmarks are older</p><p>e.her hope else something may worth rTeeh looking looking</p></section>
-<section><h2>places Older</h2><p>in few</p><p>to their</p></section>
-<section><h2>Older Older places</h2><p>not than checked links checked These have</p><p>original Some Some older bookmarks their destinations. I bookmarks</p></section>
-<section><h2>was Older</h2><p>I find nice go to else oewmshere having do. are</p><p>was anyone time a is</p><p>was checked through usde explore. There to do. old Sometimes always new I I directories. lot to was</p><p>have not</p></section>
-<section><h2>information Link</h2><p>recently. These checked These links</p></section>
-<section><h2>bookmarks bookmarks Personal</h2><p>destinations. used new keep I to a used always</p><p>Mostly a</p><p>These although few to some saved, I find still All I still hmet of There saved,</p><p>nothing nothing it sehoremwe having nice I else do. to go go having it there's else list</p></section>
-<section><h2>old</h2><p>I Anyway, here. else hope worth</p><p>has tlsi not updated. been</p><p>place I than I I I this I more destinations. about keep think this should. than place</p><p>bookmarks their owners. respective All belong</p></section>
-<section><h2>still Link</h2><p>.ohdlsu I this think Sometimes</p><p>worth here. something I</p></section>
-<section><h2>Link information</h2><p>few kept to o'ndt Mostly adsev I to here. other ithgsn</p><p>nothing somewhere to looking I</p><p>in used some I've anyone are some addresses the These These to redtse.ntie their</p><p>bookmarks owners. do. belong their respective respective</p></section>
-<section><h2>on nnrtetei on places</h2><p>explore. of directories. to through new through always was time sehemwoer nothing Trehe much time old used lot there's</p><p>new There to lot old spend was There time I</p><p>I visit. is anyone case are case I</p></section>
-<section><h2>Personal bookmarks</h2><p>here. else isn't looking you luesuf forget.</p><p>Trhee always to explore. spend to directories. lot</p><p>links been ehav These checked links checked</p><p>Mostly here. to don't I want a want keep things addresses to</p></section>
-<section><h2>Favorite internet the on Favorite elpsac</h2><p>it nothing</p><p>was always explore. spend kept time directories. lot old</p></section>
-<section><h2>Personal bookmarks</h2><p>think should.</p></section>
-<section><h2>lOder else</h2><p>remember dvse,a These have I owners.</p></section>
-<section><h2>eerttnni the the think eovrtiaF peaslc</h2><p>to explore. their belong bookmarks</p></section>
-</main>
+    </main>
 
 
     <!-- FOOTER -->
@@ -431,43 +300,118 @@ body{padding:0 !important;min-height:0 !important}
 
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="./script.js"></script>
+
 
 </div>
-<div id="slow"><button type="button" data-dir="-1" aria-label="scroll up">▲</button><button type="button" id="auto" aria-label="auto scroll" aria-pressed="false">auto</button><div id="rail"><div id="thumb"></div></div><button type="button" data-dir="1" aria-label="scroll down">▼</button></div>
+<div id="dark"></div><canvas id="fx"></canvas>
+<div id="car"><button id="latch" type="button" aria-pressed="false">latch winch</button><button id="mute" type="button">sound: on</button></div>
+<div id="chain"><button id="pull" type="button" aria-label="pull the chain to go down">▼</button></div>
 <script>
 (function(){
-const SPEED=130; // pixels per second. lower = crueller
-const view=document.getElementById('view'), thumb=document.getElementById('thumb'), rail=document.getElementById('rail');
-let dir=0, pos=0, last=0;
-function step(now){
-  if(!dir) return;
-  const max=view.scrollHeight-view.clientHeight;
-  pos=Math.max(0,Math.min(max,pos+dir*SPEED*Math.min(.05,(now-last)/1000)));
-  last=now; view.scrollTop=pos;
-  thumb.style.top=(pos/max*(rail.clientHeight-18))+'px';
-  requestAnimationFrame(step);
+const SPEED=280, COUNT=420, SNAP=.6;
+const $=id=>document.getElementById(id), view=$('view'), chain=$('chain'), cv=$('fx'), g=cv.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pick=a=>a[Math.random()*a.length|0];
+const words=[...document.querySelectorAll('main p')].map(p=>p.textContent).join(' ').split(/\s+/).filter(Boolean);
+const gore=['teeth','marrow','wet','stitched','ribs','the floor is soft','it bleeds through the text','skin over the doorway','something chewing','red','red','open','nails in the wallpaper','the walls have a pulse','do not look at what is holding the chain'];
+function soup(d){
+  let out=[];
+  for(let i=8+Math.random()*30*d|0;i>=0;i--){
+    let w=Math.random()<d*d*.6?pick(gore):pick(words);
+    if(Math.random()<d*.4) w=[...w].sort(()=>Math.random()-.5).join('');
+    if(Math.random()<d*.15) w=w.toUpperCase();
+    out.push(w); if(Math.random()<d*.25) out.push(w,w);
+  }
+  return out.join(Math.random()<d-.6?'':' ');
 }
-function go(d){ if(dir===d) return; dir=d; pos=view.scrollTop; last=performance.now(); requestAnimationFrame(step); }
-const auto=document.getElementById('auto');
-function stop(){ dir=0; auto.setAttribute('aria-pressed','false'); }
-auto.addEventListener('click',()=>{
-  if(auto.getAttribute('aria-pressed')==='true') return stop();
-  stop(); go(1); auto.setAttribute('aria-pressed','true');
-});
-document.querySelectorAll('#slow button[data-dir]').forEach(b=>{
-  b.addEventListener('pointerdown',()=>{ stop(); go(+b.dataset.dir); });
-  ['pointerup','pointerleave','pointercancel'].forEach(e=>b.addEventListener(e,()=>{ if(auto.getAttribute('aria-pressed')!=='true') stop(); }));
-  b.addEventListener('contextmenu',e=>e.preventDefault());
-});
-addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+const main=document.querySelector('main');
+for(let i=0;i<COUNT;i++){
+  const d=i/COUNT, s=document.createElement('section'); s.className='soup';
+  s.textContent=soup(d);
+  s.style.cssText='font-size:'+(13+Math.random()*26*d*d)+'px;transform:rotate('+(Math.random()-.5)*14*d+'deg);color:rgb('+(224-60*d|0)+','+(170-150*d|0)+','+(160-145*d|0)+')';
+  if(d>.45 && Math.random()<d-.3) s.style.borderTop=(3+Math.random()*14*d|0)+'px solid #5a0508';
+  main.appendChild(s);
+}
+const end=document.createElement('p'); end.style.cssText='margin:80vh 0 40vh';
+end.innerHTML='you have arrived everywhere.<br><br><a href="links.html">wake up</a>'; main.appendChild(end);
+
+// sound: winch whine, snap, wind (all synthesized)
+let ac, vol, whine, wind, muted=false;
+function audio(){
+  if(ac){ ac.resume(); return; }
+  const C=window.AudioContext||window.webkitAudioContext; if(!C) return;
+  ac=new C(); vol=ac.createGain(); vol.gain.value=muted?0:.5; vol.connect(ac.destination);
+  const o=ac.createOscillator(), f=ac.createBiquadFilter(), wob=ac.createOscillator(), wg=ac.createGain();
+  whine=ac.createGain(); whine.gain.value=0; o.type='sawtooth'; o.frequency.value=310; f.type='bandpass'; f.frequency.value=900; f.Q.value=9;
+  wob.frequency.value=2.3; wg.gain.value=45; wob.connect(wg); wg.connect(o.frequency);
+  o.connect(f); f.connect(whine); whine.connect(vol); o.start(); wob.start();
+  const buf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate), data=buf.getChannelData(0);
+  for(let i=0;i<data.length;i++) data[i]=Math.random()*2-1;
+  const n=ac.createBufferSource(), wf=ac.createBiquadFilter(), wn=ac.createGain();
+  n.buffer=buf; n.loop=true; wf.type='bandpass'; wf.frequency.value=300; wn.gain.value=0;
+  n.connect(wf); wf.connect(wn); wn.connect(vol); n.start(); wind={g:wn,f:wf};
+}
+function hit(f0,f1,len,type){
+  if(!ac) return;
+  const o=ac.createOscillator(), a=ac.createGain(), t=ac.currentTime;
+  o.type=type; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+len);
+  a.gain.setValueAtTime(.6,t); a.gain.exponentialRampToValueAtTime(.001,t+len);
+  o.connect(a); a.connect(vol); o.start(t); o.stop(t+len);
+}
+
+let held=false, latch=false, falling=false, done=false, pos=0, v=0, last=performance.now(), beat=0;
+const hold=on=>{ held=on; if(on) audio(); };
+$('pull').addEventListener('pointerdown',()=>hold(true));
+['pointerup','pointercancel','blur'].forEach(e=>addEventListener(e,()=>hold(false)));
+$('latch').onclick=()=>{ audio(); latch=!latch; $('latch').setAttribute('aria-pressed',latch); };
+$('mute').onclick=()=>{ muted=!muted; if(vol) vol.gain.value=muted?0:.5; $('mute').textContent='sound: '+(muted?'off':'on'); };
 addEventListener('keydown',e=>{
-  if(e.key==='Escape'){ stop(); view.scrollTop=0; thumb.style.top='0'; }  // the secret way out
-  else if(e.key==='ArrowDown'){ e.preventDefault(); go(1); }
-  else if(e.key==='ArrowUp'){ e.preventDefault(); go(-1); }
-  else if(['PageDown','PageUp','End','Home',' '].includes(e.key) && !e.target.closest('button,a')) e.preventDefault();
+  if(e.key==='ArrowDown'){ e.preventDefault(); hold(true); }
+  if(e.key==='Escape') location.reload();
 });
-addEventListener('keyup',e=>{ if(e.key.startsWith('Arrow')) stop(); }); addEventListener('blur',stop);
+addEventListener('keyup',e=>{ if(e.key==='ArrowDown') hold(false); });
+addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000); last=now;
+  const max=view.scrollHeight-view.clientHeight, d=max>0?pos/max:0, moving=!done&&(falling||held||latch);
+  v=falling?Math.min(calm?900:5200,v+(calm?300:1500)*dt):(moving?SPEED:0);
+  pos=Math.min(max,pos+v*dt); view.scrollTop=pos;
+  if(!falling){
+    chain.style.height=(60+Math.min(1,d/SNAP)*(innerHeight-200))+'px';
+    chain.style.backgroundPositionY=pos+'px';
+    chain.classList.toggle('shake',moving&&d>SNAP-.08);
+    if(moving&&d>SNAP-.1&&Math.random()<.04) hit(140,70,.4,'square');
+    if(d>=SNAP){ falling=true; chain.classList.remove('shake'); chain.classList.add('snapped'); hit(900,30,1.2,'square'); hit(70,25,2,'sine'); view.classList.add('shake'); }
+  }
+  if(falling&&!done&&pos>=max-2){ done=true; view.classList.remove('shake'); hit(60,20,2.5,'sine'); }
+  if(ac){
+    whine.gain.setTargetAtTime(moving&&!falling?.05+d*.12:0,ac.currentTime,.08);
+    wind.g.gain.setTargetAtTime(falling&&!done?Math.min(1.2,v/3000):0,ac.currentTime,.15);
+    wind.f.frequency.setTargetAtTime(250+v/4,ac.currentTime,.2);
+    beat-=dt; if(d>.3&&!done&&beat<0){ hit(65,35,.25,'sine'); beat=1.4-d; }
+  }
+  $('dark').style.opacity=done?.35:Math.min(.93,d*1.1);
+  if(cv.width!==innerWidth||cv.height!==innerHeight){ cv.width=innerWidth; cv.height=innerHeight; }
+  g.clearRect(0,0,cv.width,cv.height);
+  if(d>.35){ // blood running down both edges
+    g.fillStyle='#6d060a';
+    for(let i=0;i<24;i++){
+      const x=i%2?cv.width-(i*7%60):i*7%60, len=(d-.35)*cv.height*(.4+(i*37%10)/8), w=3+i%5;
+      g.fillRect(x,0,w,len); g.beginPath(); g.arc(x+w/2,len,w,0,7); g.fill();
+    }
+  }
+  if(falling&&!done&&!calm){ // wind, and everything going past
+    g.strokeStyle='#e0aaa055'; g.fillStyle='#b9424699'; g.font='22px monospace';
+    for(let i=0;i<40;i++){
+      const x=Math.random()*cv.width, y=Math.random()*cv.height;
+      g.beginPath(); g.moveTo(x,y); g.lineTo(x,y-v/18); g.stroke();
+      if(i<8) g.fillText(pick(Math.random()<.5?gore:words),x,y);
+    }
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 })();
 </script>
 </body>
