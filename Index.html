@@ -7,7 +7,7 @@
 
     <meta name="description" content="A small personal place on the internet. Welcome to synoptics.">
 
-    <title>synoptics // Home (2)</title>
+    <title>synoptics // Home</title>
 
     <!-- Google Fonts: Bentham -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,11 +19,6 @@
 
     <!-- Custom Stylesheet -->
 <link rel="stylesheet" href="./styles.css?v=2">
-<style>
-  /* the colour drains out the longer you stay */
-  .site-container { animation: drain 120s linear forwards; }
-  @keyframes drain { to { filter: grayscale(1) brightness(.7); } }
-</style>
 </head>
 
 <body>
@@ -33,9 +28,9 @@
     <!-- HEADER -->
     <header class="text-center bentham-regular">
 
-        <h1>scitponys</h1>
+        <h1>synoptics</h1>
 
-        <p>A place where all things stay. // est established 04.17.2001 //</p>
+        <p>A place where all things end up. // est established 04.18.2001 //</p>
 
         <p class="small-text">A small place on the www</p>
 
@@ -47,7 +42,7 @@
 
         <div class="container-fluid">
 
-            <a class="navbar-brand" href="index.html">HOME</a>
+            <a class="navbar-brand" href="Index.html">HOME</a>
 
             <button
                 class="navbar-toggler"
@@ -67,19 +62,19 @@
                 <ul class="navbar-nav ms-auto">
 
                     <li class="nav-item">
-                        <a class="nav-link" href="about.html">YOU?</a>
+                        <a class="nav-link" href="About.html">WHO?</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="links.html">PLACES</a>
+                        <a class="nav-link" href="LInks.html">PLACES</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="guestbook.html">VISITORS</a>
+                        <a class="nav-link" href="GUestbook.html">VISITORS</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="updates.html">LOG</a>
+                        <a class="nav-link" href="UPdates.html">LOG</a>
                     </li>
 
                 </ul>
@@ -107,16 +102,16 @@
         <!-- WELCOME -->
         <section aria-labelledby="welcome-heading">
 
-            <h2 id="welcome-heading">Welcome back to my homepage.</h2>
+            <h2 id="welcome-heading">Welcome to my homepage.</h2>
 
             <p>
-                Hello. You found the other one.
+                Hello. I'm glad you found this place.
                 This is a small personal website where I keep
                 some information, links, and other things.
             </p>
 
             <p>
-                Feel free to look around. Everything [should not] still work.
+                Feel free to look around. Everything [should] still work.
             </p>
 
         </section>
@@ -129,9 +124,9 @@
 
             <h3 id="clock">00:00:00</h3>
 
-            <p class="small-text">visitors who have left.</p>
+            <p class="small-text">visitors since the reset.</p>
 
-            <h3 id="visitorCount">000000</h3>
+            <h3 id="visitorCount">000001</h3>
 
         </section>
 
@@ -162,11 +157,11 @@
 
             <p>
                 If you are looking for the old jpgs
-                they are looking for you.
+                they are no longer available.
             </p>
 
             <p class="small-text">
-                One of them is recent.
+                They were never made private.
             </p>
 
         </section>
@@ -201,7 +196,7 @@
 
             <p>
                 Owner:
-                <span class="offline">READING THIS</span>
+                <span class="offline">NOT AVAILABLE</span>
             </p>
 
             <p>Last response: 04/17/2001</p>
@@ -209,7 +204,7 @@
             <button
                 class="retro-button"
                 type="button"
-                id="check">
+                onclick="checkStatus()">
 
                 Check server status
 
@@ -233,7 +228,7 @@
             </p>
 
             <p class="small-text">
-                You didn't stop.
+                You can stop looking now.
             </p>
 
         </section>
@@ -248,7 +243,7 @@
 
         <p>Copyright © 2001. All rights reserved.</p>
 
-        <p>Best viewed at 800x600 resolution.</p>
+        <p>Best viewed at 600x800 resolution.</p>
 
         <p>
             Connection status:
@@ -264,16 +259,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <!-- CUSTOM JAVASCRIPT -->
-<script>
-// the clock runs backwards from the moment you arrive
-let when=Date.now();
-const tick=()=>{ document.getElementById('clock').textContent=new Date(when).toLocaleTimeString(); when-=1000; };
-tick(); setInterval(tick,1000);
-document.getElementById('randomMessage').textContent='A second index was opened. Nobody made it.';
-const replies=['The server is fine.','The server is asking about you.','Please stop checking.','Status: occupied.'];
-let n=0;
-document.getElementById('check').onclick=()=>document.getElementById('statusOutput').textContent=replies[Math.min(n++,3)];
-</script>
+<script src="script.js"></script>
 
 </body>
 </html>
