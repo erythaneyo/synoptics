@@ -15,6 +15,7 @@ body::after{display:none}
 #dot{display:inline-block;width:24px;height:24px;margin-left:3px;padding:0;vertical-align:middle;cursor:pointer;background:#cfcabd;border:2px outset #eee;border-radius:4px;font:bold 22px/8px serif;color:#222}
 #dot:hover{background:#e6e2d6}
 #dot:active{border-style:inset}
+#scar{position:fixed;right:0;bottom:0;width:230px;height:230px;border:0;padding:0;background:none;cursor:help}
 #burn{position:fixed;inset:0;z-index:60;width:100%;height:100%}
 #riddle input{background:transparent;border:0;border-bottom:1px solid #222;color:#222;font:inherit;max-width:100%}
 #under{max-width:420px;margin:0 auto;padding:12vh 20px}
@@ -34,7 +35,7 @@ body::after{display:none}
   <h1>michael's files</h1>
   <hr>
   <p>this page is under construction.</p>
-  <p>nothing to see here yet<button id="dot" type="button" aria-label=".">.</button></p>
+  <p>nothing to see here<span id="when"> yet</span><button id="dot" type="button" aria-label=".">.</button></p>
   <form id="riddle" hidden><p>chimera and phantom were sent to watch this server. who sent them?</p><input autocomplete="off" aria-label="answer" required></form>
   <p><a href="links.html">back to places</a></p>
   <p><small>last updated 04/17/2001</small></p>
@@ -51,7 +52,7 @@ async function unlock(blob,pw){
   return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct));
 }
 const clean=v=>v.trim().toLowerCase().replace(/\s+/g,' ');
-const sealed="8/W4dKDzLHzmqSr5XK62EA==.xHG/O8v3oQ2XH6Gt.cG+Nn6xKqwZDeq4E8dn2dL+uBjFPOlC4xkF5oKJ615vvLBnssEovxlQriT+zOqe0YWQsTlhDvZR/s+Hqo5rYav8SNd3D9idfb81hGDtvASkbBqb+sAc3y6HTpfgReRwqj5WZ12FV3lzCBJlgVQ+eiP9BhGaeJFhLOw49/Wzs9SAyyUp8P4CYssnzfGwWYN2TTShy6HC+z2kskmf+CtsseLQtHq1Qmn9AR+/lFtq2K51WXXs1osu2Oigeh1ecACHDRh0eJHBAtsWXxwX77N5EE5hhFnDJtqGxydybSv3D6GaU3WcD1LqZNXlOit66GnPLM0Gx7wSvin6gKHuhkiqrQXdaO0s/uW48E4NuRCg0yT0z23Q1YXYZpHXorfMi2vHucQQCuEs4Yc6A14Oe1t8DcDVMeqqlAXtMhT1ucOoEp1Ooi59hNW+ufDW6Ihloxr1LpvmVe2Vha9kqsu+wu2Df/hm3btAWkW6lwwfZCUrDcoUMmRlujq5N7aDvFqkPMA/zeU/rmmKyBaIg48bXwNPJ5NQ56Fy0x7ncE8J+QHuZLngLJ4fOABwDm3oDfeEFS+NLftMGoG+wdz62l7H9cjVTgC9k08eR7PCuWFdpSPOvzgbRAkFvO0MTHR3bSsf+Jq/nVowLcuHofdMQ7VjVf2lmbN63/hnmoTMe3xGAn/FpqrP4KXVimDopeCqZ70a5hYiEsgR6m2D2HMT6jN2yZm5CGUw/0jxkovu59FsPt7jbxu1dWyd+DHqjBv6kD/wUUom4ITOff+9+N5tVmnJSvX5DqRaMr4CsZD6xQ4r9BaC75PjD1pEUhKEG0Tq2a/g5ou9fAqqWHBb6+1twyOjp7fH1TfwP7cCA2aLG55Z+Hv6/k1o4P0/VP4wpz+rWJsaEDSlmGDaGAjycTFqqv9YjsvAIFA6Hu3ZpZjYKB4PESlosjeJQVSgJgDSjAinZnWSR1lY0TINd4HEW0UKXpjgqIGx8CaECK+Q8S0cvQ5MjHp05ekVxRYeEy2CUxssgQ52asNX02YWpIX9CM9QYZh5YIAQfoG12K4vNIr/e9LXHG9aOMPSsDPLLfm8Q5gcKmuX9dIX5UU6Kjp7BeAtN6OO9KERVOTZkuCEj2SWS0SeKRZHUf8eLu/bNN93n5rxZ/Qb0ufkkq6U81Br8+g1OxMx3n38zwe+srswt2j80jy0TOI3OzvFQoR17nyKGTTectO/eIMegLEAHbe3m/TWfMgz33Thn5YB4euCi0p0+92XQcuTwa4jrbFFEbYbBmsqhVi+En2aErusc6LQrprEp7fBGvIpXXkviL004ZQmmQyCpk+ImJ5MWOA==";
+const sealed="Q7pk7GBsatrDH9aBUUwzOA==.ckyf+Nv71w//AIRt.BWb2qzspBLYhmV612jRdY6dHXKHwanTrhAQp5TYR9S/SiIeV5dkvC8TB5/V1Cji2GTsKzYIy8DEbSZc2I2Q7Q6uWsXDPR1lXeIyfNnOJ8myuqb6A88XvN+7Z0dIkbboHj+ZsFTP5uyYiVzlmJkSB69x1F86RhXiVyp3q0/IRQOKkRoFXTWFt8K2N5I3EtYyyDnrReYOrrMC3E4sDNcSoRygyogSBUqRpNtQmQ77veolqoMfBR/sRbHjCaOL7eggorrNgkKqCNl/Pjj0yS0uBfjzuZTcJRNBGttkaKeAIY1mw4wvRWAUEGF77nceJEPWJ35bXHsHQOqzoYJ1D904YR4xpT6VVzuUHhzRdIHKtgWRRaw3vKAsHWCrg6CNTCERGt2Gw0B1sMIxeQo4g/voGQC/drIOMKVqwiYLN9/SmPAL99fF6CnRChBGZ1XhQlWOP5EFUhPvya9pxeTEJQzvPxoqmQVqIEks+bANP5Bp9NEtn5ptgzPILB1Loctkj5AZQVVOQrwM07aaearzF5isBHevIXDfTtLW9NXRv5aum+BvbbFL833cMILWyff2NoUIXzzTpEdYgziKbdpuhr7jVJThFgTL669GOOoTBnCYvpdRbE6VWeAl1pqiOg3CMYuPu4xvFoj4fe8KhLTmlCkUTpzbuYMe+36sHFYdpRjdkzMcBKTP2uKCzTWTy89OW3eONRcOCbXFYloUuZ12AspKjZWAh/jXFbRcvl4uQsedpaMHzlBLqaL9ZZ9H2oMMgL9YLSYomLOODQlHvBdIDqfYDM+z68xcILSJ8cUqlkbhrUnXyrixldBh41TJsYKp0xXId1Ul2rcz/OtOQ37feUwzmRMxC5GhNXnw2uokZBT2oMSz6o5IE8jScBVaeNcHwX4bXir9J0+wYhCshW4r2TFiVXD3FQotH/hqLyg1zE8Qd1xuBqS0LNg5foohKOvYplRKyynAlSNLbjE6FTfD+RgdjB/UoUtPrC28HV/Z7RTxbt/2pr6ipXjpgu2nOhKu4+SGbLcCsLGdP9/sHhx0ui6AFBhVO00C3ICwjE+PhELcHisJZ0B6Y2scLNPFjQ6l3RqRnKKXnlatxiUYGHUL9i1djg/ulahbGAZxLPya1Eo9+R+v2ndagyUlwmUaVQm19zozJA7vdM+4xTzCypmOzvxi1Rhp6OIqq649aAZBwnQjIEh09/xAHU2oajqjffuLz0ofkSeMqqBRp+E2OmWkxBeY3PxUVjmq9S+7MTLy0o0JRF5UXX+lhYzabn+9lAXnFDBjyA4CTHkNLAr1np7Zi3H5gaBWCOawj9LW7aw1hT4Rn3G6GyVqU93MxHVvT8wg/kk+3fooVPT6E54PQjulTkRHhKhfyrv1wi5de4YMdgTzldimfXxqmnqiSLvjM5wUeIAnrYSx6aV+nnTY+hH6ySyE=";
 const cover=document.getElementById('cover'), riddle=document.getElementById('riddle'), under=document.getElementById('under');
 document.getElementById('dot').onclick=()=>{riddle.hidden=false;riddle.querySelector('input').focus();};
 riddle.addEventListener('submit',async e=>{
@@ -60,9 +61,49 @@ riddle.addEventListener('submit',async e=>{
   try{ under.innerHTML=await unlock(sealed,clean(input.value)); }
   catch(err){ input.value=''; return; }
   cover.inert=true;
+  save('syn_been','1'); fourth();
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){ cover.hidden=true; under.hidden=false; return; }
   burn();
 });
+function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function save(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function fourth(){
+  const d=document.getElementById('fourth');
+  if(d) d.hidden=(load('syn_doors')||'').split(',').filter(Boolean).length<3;
+}
+// returning visitors: the paper never healed
+if(load('syn_been')){
+  document.getElementById('when').textContent=', again';
+  scar();
+}
+function scar(){
+  const b=document.createElement('button'), cv=document.createElement('canvas'), g=cv.getContext('2d');
+  b.id='scar'; b.type='button'; b.setAttribute('aria-label','a burn in the page');
+  cv.width=cv.height=230; b.appendChild(cv); cover.appendChild(b);
+  const edge=Array.from({length:40},()=>60+Math.random()*28);
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let watched=0;
+  b.onclick=()=>watched=Date.now()+2500;
+  function path(grow){
+    g.beginPath();
+    edge.forEach((r,i)=>{ const a=i/40*Math.PI*2; g.lineTo(125+Math.cos(a)*(r+grow),125+Math.sin(a)*(r+grow)); });
+    g.closePath();
+  }
+  (function draw(t){
+    g.clearRect(0,0,230,230);
+    path(14); g.fillStyle='#6b4a2a88'; g.fill();
+    path(6); g.fillStyle='#1c0d05'; g.fill();
+    path(0); g.fillStyle='#000'; g.fill();
+    g.save(); g.clip(); g.font='12px monospace';
+    g.fillStyle='#555';
+    for(let x=30;x<220;x+=14) for(let y=0;y<230;y+=16)
+      g.fillText((x*7+y*3)%5<2?'1':'0', x, (y+t/(30+x%50))%240);
+    if(Date.now()<watched){ g.fillStyle='#000'; g.fillRect(40,108,170,30); g.fillStyle='#ffb070'; g.fillText('it remembers you.',66,127); }
+    g.restore();
+    path(0); g.strokeStyle='#ff6a1a'; g.lineWidth=1.5+Math.sin(t/400); g.shadowColor='#ff3c00'; g.shadowBlur=12; g.stroke(); g.shadowBlur=0;
+    if(!still || Date.now()<watched) requestAnimationFrame(draw); else setTimeout(()=>draw(0),500);
+  })(0);
+}
 // cover turns to binary, then burns from the bottom up
 function burn(){
   const cv=document.createElement('canvas'), g=cv.getContext('2d'), w=cv.width=innerWidth, h=cv.height=innerHeight, n=16;
@@ -93,9 +134,19 @@ under.addEventListener('submit',async e=>{
   try{ inside=await unlock(door.dataset.lock,clean(input.value)); }
   catch(err){ input.value=''; out.textContent='no.'; return; }
   door.classList.add('open'); input.disabled=true;
+  const seen=new Set((load('syn_doors')||'').split(',').filter(Boolean));
+  seen.add(input.getAttribute('aria-label').split(' ')[0]);
+  save('syn_doors',[...seen].join(',')); fourth();
   if(door.dataset.kind==='house'){
-    try{ await window.startHouseSequence(); }
-    catch(err){ out.textContent='it did not open. try again.'; input.disabled=false; }
+    const yes=document.createElement('button');
+    yes.type='button'; yes.textContent='enter the house?';
+    yes.style.cssText='background:none;border:1px solid #fff;color:#fff;font:inherit;padding:4px 12px;cursor:pointer';
+    out.textContent=''; out.appendChild(yes); yes.focus();
+    yes.onclick=async()=>{
+      yes.disabled=true; yes.textContent='opening...';
+      try{ await window.startHouseSequence(); }
+      catch(err){ console.error(err); yes.disabled=false; yes.textContent='it did not open. try again'; }
+    };
   } else out.innerHTML=inside;
 });
 })();
