@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Visitors</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css?v=3">
+    <style>#synEntryList,#synEntryList .guest-entry{text-align:left}</style>
+
+</head>
+
+<body>
+
+
+
+
+<div class="site-container">
+
+    <!-- HEADER -->
+
+    <header class="text-center">
+
+        <h1>VISITORS</h1>
+
+        <p>GUESTBOOK // FILE 004</p>
+
+        <p class="small-text">VISITOR RECORDS AND CORRESPONDENCE</p>
+
+        
+
+    </header>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Main navigation">
+
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="Index.html">HOME</a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#siteNav"
+                aria-controls="siteNav" aria-expanded="false"
+                aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="siteNav">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="About.html">WHO?</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="LInks.html">PLACES</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="GUestbook.html"
+                           aria-current="page">VISITORS</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="UPdates.html">LOG</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="content-box">
+
+        <!-- INTRODUCTION -->
+
+        <section>
+
+            <h2>Guestbook</h2>
+
+            <p>
+                If you have visited this website, please leave a message.
+                I enjoy knowing who has stopped by.
+            </p>
+
+            <p>
+                It's nice knowing someone is in there.
+            </p>
+
+            <p class="small-text">
+                Messages are stored locally in your browser.
+            </p>
+
+            
+
+        </section>
+
+
+        <!-- GUESTBOOK FORM -->
+
+        <section class="pixel-box">
+
+            <h3>LEAVE A MESSAGE</h3>
+
+            <form id="synEntryForm">
+
+                <label for="synVisitorName">Name:</label>
+
+                <input
+                    type="text"
+                    id="synVisitorName"
+                    maxlength="40"
+                    required
+                    autocomplete="off"
+                >
+
+                <br><br>
+
+                <label for="synVisitorMessage">Message:</label>
+
+                <textarea
+                    id="synVisitorMessage"
+                    rows="4"
+                    maxlength="300"
+                    required
+                ></textarea>
+
+                <br><br>
+
+                <button class="retro-button" type="submit">
+                    Submit entry
+                </button>
+
+                <p id="synEntryStatus" class="small-text"
+                   aria-live="polite">
+                    Ready to receive your message.
+                </p>
+
+            </form>
+
+        </section>
+
+
+        <hr>
+
+
+        <!-- ARCHIVED ENTRIES -->
+
+        <section>
+
+            <h2>Previous entries</h2>
+
+            <p class="small-text">
+                RECOVERED green<span data-hs="0">BOOK</span> RECORDS // 2001
+            </p>
+
+            <div id="synEntryList">
+
+                <!-- ARCHIVED ENTRIES (2001) -->
+
+                <div class="guest-entry">
+
+                    <strong><span data-hs="0">Anonymous</span></strong>
+
+                    <p>
+                        Nice website! I found this through another
+                        personal homepage. Hope you keep updating it.
+                    </p>
+
+                    <small>02/12/2001</small>
+
+                </div>
+
+
+                <div class="guest-entry">
+
+                    <strong>Rick</strong>
+
+                    <p>
+                        Cool layout. The colors are different from
+                        most sites I see. Want to trade links?
+                    </p>
+
+                    <small>02/13/2001</small>
+
+                </div>
+
+
+                <div class="guest-entry">
+
+                    <strong>Sarah</strong>
+
+                    <p>
+                        I really like your photographs.
+                        The one of the <span data-hs="0">garden</span> was my favorite.
+                    </p>
+
+                    <small>02/14/2001</small>
+
+                </div>
+
+
+                <div class="guest-entry">
+
+                    <strong>Mom</strong>
+
+                    <p>
+                        Michael, your father showed me how to sign this.
+                        Call when you get a chance. Eat something.
+                    </p>
+
+                    <small>04/15/2001</small>
+
+                </div>
+
+
+                <div class="guest-entry">
+
+                    <strong>Daniel</strong>
+
+                    <p>
+                        Michael, are you <span data-hs="0">still</span> around?
+                        Haven't seen you online lately, your really starting to scare me yknow?
+                    </p>
+
+                    <small>04/16/2001</small>
+
+                </div>
+
+
+                <div class="guest-entry">
+
+                    <strong>Tom K.</strong>
+
+                    <p>
+                        Loaded fine for me, but the picture of the back
+                        greenhouse looked different when I opened it a second time.
+                        Probably my connection
+                    </p>
+
+                    <small>04/16/2001</small>
+
+                </div>
+
+
+                <!-- STRANGE ENTRY -->
+
+                <div class="guest-entry">
+
+                    <strong>m.</strong>
+
+                    <p>
+                        You showed me the <span data-hs="0">greenhouse</span> once.
+                        I remember You said it was the <span data-hs="1">safest</span>
+                    </p>
+
+                    <small>04/17/2001</small>
+
+                </div>
+
+
+                <div class="guest-entry">
+
+                    <strong>MMMMMMM.</strong>
+
+                    <p>
+                       if i could stop myself i would have.
+                    </p>
+
+                    <small>04/17/2002</small>
+
+                </div>
+
+
+                <!-- UNIDENTIFIED ENTRY -->
+
+                <div class="guest-entry">
+
+                    <strong><span data-hs="2">.</span></strong>
+
+                    <p>
+                        I found the <span data-hs="0">door</span> again.
+                    </p>
+
+                    <p>
+                        Why did you try to<span data-hs="0">hide</span> it?. It cant just grow legs and run away M
+                    </p>
+
+                    <small><span data-hs="0">DATE UNKNOWN</span></small>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <hr>
+
+
+        <!-- NOTICE -->
+
+        <section class="warning-box">
+
+            <p>
+                Some messages may have been <span data-hs="0">removed</span>.
+            </p>
+
+            <p class="small-text">
+                The owner has requested that certain entries remain private. for the sanctity of our sanity
+            </p>
+
+        </section>
+
+
+        <!-- FINAL MESSAGE -->
+
+        <section>
+
+            <p class="small-text">
+                TOTAL ENTRIES: <span data-hs="0">0</span>
+            </p>
+
+            <p class="small-text">
+                LAST ARCHIVED ENTRY: 12/16/2026
+            </p>
+
+            <p class="hidden-message">
+                Thank you for forgetting.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="text-center">
+
+        <p>synoptics // FILE 004</p>
+
+        <p>Copyright © 2001. All rights reserved.</p>
+
+        <p>END OF RECORDS</p>
+
+        <p> look for the <span data-hs="0">house</span></p>
+
+    </footer>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="./script.js"></script>
+
+
+
+<script>
+document.getElementById('synEntryForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('synEntryStatus').textContent='ENTRY RECEIVED. THANK YOU FOR VISITING AGAIN.';
+  e.target.reset();
+});
+</script>
+</body>
+</html>
