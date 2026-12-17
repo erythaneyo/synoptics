@@ -292,9 +292,9 @@ function sendNew(to,msg){
  L["x"+n]={from:"Michael",to,date:"SENT",text:msg};shown.push("x"+n);
  const secret=low.includes("synoptics")&&msg.toLowerCase().includes("keep the door shut");
  const key=Object.keys(people).find(p=>low.includes(p)&&(!["kraken","mantic","chimera","phantom"].includes(p)||(shown.includes(p)&&!unread.has(p))));
- extra["r"+n]=secret?{from:"SYNOPTICS",date:"NOW",text:"you read the small words.\n\nvery well. shut it.",end:"s"}
+ extra["r"+n]=secret?{from:"SYNOPTICS",date:"NOW",text:"you were never supposed to find this.\n\nvery well. shut it.",end:"s"}
   :key?{from:people[key][0],date:"REPLY",text:people[key][1]}
-  :{from:"MAILER-DAEMON",date:"RETURNED",text:`Your message to ${to} did not leave the house.\n\nSYNOPTICS kept a copy.`};
+  :{from:"MAILER-DAEMON",date:"RETURNED",text:`Your message to ${to} did not leave the house.\n\n------ kept a copy.`};
  archive=true;
  wait("x"+n,()=>{
   L["r"+n]=extra["r"+n];shown.push("r"+n);unread.add("r"+n);list();
@@ -308,7 +308,7 @@ $("write").onclick=()=>{
  msg.placeholder="Your message";msg.rows=8;msg.setAttribute("aria-label","Message");
  ["greenhouse","awake","the door","listening","catacombs"].forEach(w=>{const c=el("button",w);c.onclick=()=>{msg.value+=(msg.value?" ":"")+w};words.append(c)});
  b.onclick=()=>{if(to.value.trim()&&msg.value.trim())sendNew(to.value.trim(),msg.value)};
- $("read").replaceChildren(el("div","New mail. Nothing here leaves the game.","head"),to,msg,words,el("p"),b)};
+ $("read").replaceChildren(el("div","New mail. Nothing here should leave the game.","head"),to,msg,words,el("p"),b)};
 const MOM=[
  ["How's Dad?",/dad|father/,["He's on that computer till two in the morning. He says it's playing solitaire with him.","He asked if you still have his ladder. Then he asked how tall your house is now.","He's asleep in the chair. Finally. The screen is still going."]],
  ["I'm eating",/eat|food|dinner|hungry|cook|tomato/,["What did you eat? And don't say crackers.","I'll make the pot roast Sunday. You always had two plates.","Good. Something with a vegetable in it, please."]],
@@ -340,23 +340,23 @@ function talk(){
  log.scrollTop=log.scrollHeight}
 $("talk").onclick=()=>{if(!chat.length)chat.push(["Mom","Michael? Your father set up the chat thing. Talk to me."]);talk()};
 let pets=0,evilPets=0,calm;
-const UPPYMAIL={from:"uppy",uppy:"u0",date:"TODAY (i think)",text:"hi mikel\n\ni lerned to tipe. it is hard becuz paws\n\n🐾 🐾\n\nthank u for the pets. i cownted them. it was 7. that is the most numbr.\n\ni smelled the basment. it smells like old sokcs and a big computr. i did a bark at it. it did a bark bak. i did not liek that.\n\nplz eat somthing. ur mom said. also i ate the somthing\n\nif u keep the door shut i will sit by it. i am a very good sitter\n\nluv,\nuppy\n\n🐾 🐾 🐾 🐾\njjjjjjjjjjjjk (that was my foot)"};
+const UPPYMAIL={from:"disky",uppy:"u0",date:"TODAY (i think)",text:"hi mikel\n\ni lerned to tipe. it is hard becuz paws\n\n🐾 🐾\n\nthank u for the pets. i cownted them. it was 7. that is the most numbr.\n\ni smelled the basment. it smells like old sokcs and a big computr. i did a bark at it. it did a bark bak. i did not liek that.\n\nplz eat somthing. ur mom said. also i ate the somthing\n\nif u keep the door shut i will sit by it. i am a very good sitter\n\nluv,\ndisky\n\n🐾 🐾 🐾 🐾\njjjjjjjjjjjjk (that was my foot)"};
 const UPPYCHAT={
  u0:[["Good boy","u1"],["How are you typing?","u2"]],
  u1:[["Want a treat?","u3"],["Stay away from the basement","u4"]],
  u2:[["Want a treat?","u3"],["Stay away from the basement","u4"]],
- u3:[["I love you, uppy","u5"]],u4:[["I love you, uppy","u5"]]};
+ u3:[["I love you, disky","u5"]],u4:[["I love you, disky","u5"]]};
 const UPPYTEXT={
-u1:"mikel!!\n\nu sed GOOD BOY. i red it 40 times. my tail hit the desk and now the desk is mad\n\n🐾\n\n- uppy (good)",
-u2:"mikel\n\nhow do i tipe. i put my foot on it and hope\n\nsometimes the computr finishes my sentense. i tell it NO. that is MY sentense\n\n- uppy",
-u3:"YES\n\nyes yes yes. yes plz. i will sit. i am siting now. i have ben siting for a howr. where is it\n\n🐾 🐾 🐾\n\n- uppy (waiting)",
-u4:"ok.\n\ni will not go in the basment. i only went a little. i only went 9 floors\n\ni brot u bak a sock. it is not ur sock. sorry\n\n- uppy",
-u5:"i luv u too mikel\n\nif it gets bad, hold on to my coller. i no where the front door is. it did not move bcuz i have been sleeping in front of it\n\n(pet me lots. like 15. i am collecting)\n\n🐾 🐾 🐾 🐾 🐾\n\n- ur uppy"};
+u1:"mikel!!\n\nu sed GOOD BOY. i red it 40 times. my tail hit the desk and now the desk is mad\n\n🐾\n\n- disky (good)",
+u2:"mikel\n\nhow do i tipe. i put my foot on it and hope\n\nsometimes the computr finishes my sentense. i tell it NO. that is MY sentense\n\n- disky",
+u3:"YES\n\nyes yes yes. yes plz. i will sit. i am siting now. i have ben siting for a howr. where is it\n\n🐾 🐾 🐾\n\n- disky (waiting)",
+u4:"ok.\n\ni will not go in the basment. i only went a little. i only went 9 floors\n\ni brot u bak a sock. it is not ur sock. sorry\n\n- disky",
+u5:"i luv u too mikel\n\nif it gets bad, hold on to my coller. i no where the front door is. it did not move bcuz i have been sleeping in front of it\n\n(pet me lots. like 15. i am collecting)\n\n🐾 🐾 🐾 🐾 🐾\n\n- ur puppy"};
 function writeUppy(id,r){
- const box=el("div","","reply");box.append(el("b","Write back to uppy"),el("br"));
+ const box=el("div","","reply");box.append(el("b","Write back to disky"),el("br"));
  UPPYCHAT[L[id].uppy].forEach(([say,to])=>{const b=el("button",say);b.onclick=()=>{
   done[id]="YOU SENT:\n"+say;show(id);
-  wait(to,()=>{L[to]={from:"uppy",date:"TODAY",text:UPPYTEXT[to],uppy:to};shown.push(to);unread.add(to);list();$("note").textContent="You've got mail! From uppy."})};box.append(b)});
+  wait(to,()=>{L[to]={from:"disky",date:"TODAY",text:UPPYTEXT[to],uppy:to};shown.push(to);unread.add(to);list();$("note").textContent="You've got mail! From disky."})};box.append(b)});
  r.append(box)}
 function heart(mark){
  const d=$("disky").getBoundingClientRect(),h=el("span",mark,"heart");
@@ -373,8 +373,8 @@ function pet(){
  const d=$("disky");face(route==="e"?0:2);d.classList.add("wag");
  d.classList.remove("hop");void d.getBoundingClientRect();d.classList.add("hop");
  calm=setTimeout(()=>face(0),1500);
- if(++pets===15)$("note").textContent="uppy: i no the way out.";
- if(pets===7)wait("uppy",()=>{L.uppy=UPPYMAIL;shown.push("uppy");unread.add("uppy");list();$("note").textContent="You've got mail! From uppy."})}
+ if(++pets===15)$("note").textContent="disky: i no the way out.";
+ if(pets===7)wait("uppy",()=>{L.uppy=UPPYMAIL;shown.push("uppy");unread.add("uppy");list();$("note").textContent="You've got mail! From disky."})}
 $("disky").onclick=pet;
 $("disky").onmousedown=e=>e.preventDefault();
 $("disky").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pet()}};
@@ -398,12 +398,12 @@ $("power").onclick=()=>{
  ["SYNOPTICS BIOS v0.04","Memory test: 65536K OK","Detecting drives... 1 found","Detecting power supply... NONE","Starting Correspondence..."].forEach((t,i)=>setTimeout(()=>$("bios").textContent+="\n"+t,400+i*700));
  setTimeout(()=>{$("boot").hidden=true;start()},5000)};
 $("mute").onclick=()=>{if(!vol)return;const off=vol.gain.value>0;vol.gain.value=off?0:1;$("mute").textContent="Sound: "+(off?"off":"on")};
-const TIPS=["Hi! I'm Disky. Need a hand with that letter?","Tip: moms can tell when you're lying.","I counted the doors for you. Then I counted again.","Remember to save your work. Something else already has."];
+const TIPS=["Hi! I'm Disky. Need a hand with that letter?","Tip: moms can tell when you're lying.","I counted all da doors!, but i checked again and der were moar..?","Remember to save your work. bad savers get bad saved work!"];
 const SAY={
  g:["Nice and normal! I love normal.","You're doing great. Keep that door shut."],
  b:["Ooh. That was a fib.","I won't tell. Probably."],
- w:["I think I felt a leaf.","Do you water me? You should water me."],
- e:["Yes. Feed it. Feed US.","I never liked them anyway."],
+ w:["I grew a sprout!,.... wha","Do you water me? You should water me."],
+ e:["i know who you are user. your not michael","I never liked them anyway."],
  x:["I got a hat! I don't know why!","That made no sense. I'm so proud.","More stuff for me!"]};
 const STUFF=['<path d="M46 23L60-9l14 32q-14-5-28 0z"/><path d="M53 8q7 3 14 0" stroke="#ff8fa3" stroke-width="5"/><circle cx="60" cy="-9" r="4" fill="#ff8fa3"/>',
  '<path d="M32 26l-15-8v16zM32 26l15-8v16z" fill="#ff8fa3"/><circle cx="32" cy="26" r="4" fill="#ff8fa3"/>',
