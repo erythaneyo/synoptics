@@ -85,6 +85,21 @@ button:disabled{color:#8a9094;cursor:default}
 @keyframes rise{to{transform:translateY(-60px);opacity:0}}
 .zz{animation:drift 1.8s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){.zz{animation:none}}
+/* boot, login, wake */
+#hints{margin-top:28px;animation:fade 2s}
+#hints[hidden]{display:none}
+#hints span{letter-spacing:4px;opacity:.55}
+#boot{overflow:auto;transition:opacity 1.1s}
+#boot.out{opacity:0}
+#bios[hidden],#login[hidden],#wake[hidden],#power[hidden]{display:none}
+#login{max-width:340px;margin:12vh auto 0;display:flex;flex-direction:column;gap:12px;white-space:normal;border:1px solid #ccc;padding:20px;animation:fade 1s}
+#login label{display:flex;gap:8px;justify-content:space-between;align-items:center}
+#login input{width:190px;background:#000;color:#ccc;border:0;border-bottom:1px solid #ccc;font:inherit}
+#login small{opacity:.6}
+#wake{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#2f6f73;color:#fff;font:18px Tahoma,Verdana,sans-serif;white-space:normal;text-align:center;animation:fade 1.2s}
+#wake .pup{width:220px;overflow:visible}
+@keyframes fade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){#boot{transition:none}#login,#wake{animation:none}}
 /* polish */
 body{background:#2f6f73 radial-gradient(#ffffff14 1px,transparent 1px) 0 0/6px 6px}
 .win{max-width:1000px;margin:0 auto}
@@ -101,7 +116,22 @@ body{background:#2f6f73 radial-gradient(#ffffff14 1px,transparent 1px) 0 0/6px 6
 </style>
 </head>
 <body>
-<div id="boot"><button id="power">Power on</button> (sound on)<div id="bios"></div></div>
+<div id="boot"><button id="power">Power on</button> (sound on)<div id="hints">SYSTEM NOTICE: hidden links detected.
+
+  index ......... [ ? ]
+  who? .......... [ ? ]
+  places ........ [ ? ]
+  log ........... [ ? ]
+  visitors ...... [ ? ]
+
+Some doors are not underlined.
+<span>look in between the lines.</span></div><div id="bios"></div>
+<form id="login" hidden autocomplete="off"><b>SYNOPTICS USER LOGIN</b>
+<label>user: <input id="user" value="michael" maxlength="20" spellcheck="false"></label>
+<label>password: <input id="pass" maxlength="40" spellcheck="false"></label>
+<small>Sticky note on the monitor: "any word. it knows you anyway."</small>
+<button>Log in</button></form>
+<div id="wake" hidden></div></div>
 <div class="win">
 <div class="title">Correspondence - File 004-A<button id="arch" aria-pressed="false">Archived (0)</button></div>
 <div class="bar"><button id="write">Write new mail</button><button id="talk">Talk to Mom</button><button id="collar">Collar: red</button><button id="mute">Sound: on</button><span class="gap"></span><a href="index.html">Home</a><a href="about.html">Who?</a><a href="links.html">Places</a><a href="guestbook.html">Visitors</a><a href="updates.html">Log</a></div>
@@ -162,7 +192,7 @@ daniel:{p:["Daniel, I ",". The computer is ","."],a:[["moved it downstairs","g"]
  o:{g:"Okay. Downstairs, door shut. I'm coming Friday.",b:"Cool. Real nice. Don't call me when it goes wrong.",w:"Hear it?? Mike what does that mean.",e:"Mike you don't have a dog. You never had a dog. Why can I hear one?",x:"Are you having a stroke?"}},
 sarah:{p:["Sarah, please ",". The new doors are ","."],a:[["delete the photo","g"],["stop looking","b"],["look closer","w"],["come inside","e"],["eat the photo","x"]],c:[["not safe","g"],["not real","b"],["growing","w"],["for you","e"],["made of soup","x"]],
  o:{g:"Deleted. Thank you for being honest.",b:"I know what I saw. Don't treat me like I'm stupid.",w:"I looked closer. The hallway behind the window goes further than the house does.",e:"I'm on your porch. The door was already open.",x:"That isn't funny. I'm scared."}},
-bureau:{p:["To BASALIC: SYNOPTICS is ",". Your maintenance visit is ","."],a:[["growing a mass","g"],["just old junk","b"],["dreaming","w"],["waiting for you","e"],["a fax machine","x"]],c:[["welcome","g"],["not needed","b"],["already a room","w"],["dinner","e"],["a big squid","x"]],
+bureau:{p:["To BASALIC: the computer is ",". Your maintenance visit is ","."],a:[["growing a mass","g"],["just old junk","b"],["dreaming","w"],["waiting for you","e"],["a fax machine","x"]],c:[["welcome","g"],["not needed","b"],["already a room","w"],["dinner","e"],["a big squid","x"]],
  o:{g:"Thank you. A technician will be assigned in the usual order.",b:"Noted. Maintenance will take place either way.",w:"Noted. Please keep a log of any new rooms.",e:"Noted. Your file has been moved up slightly.",x:"We could not process this. A form is enclosed."}},
  mom2:{p:["Mom, the lights are "," and I am ","."],a:[["a timer","g"],["my business","b"],["photosynthesis","w"],["for guests","e"],["soup","x"]],c:[["staying out","g"],["fine, go home","b"],["taking root","w"],["setting the table","e"],["a lamp","x"]],
  o:{g:"A timer. All right. I'm bringing a casserole Saturday, and you're eating it on the porch.",b:"Fine. I'll go. I left the casserole on your step. It's gone and so is the step.",w:"Roots? Michael, you come out of that dirt right now.",e:"Who are the guests, Michael? Why is there a place card with my name?",x:"A LAMP. I'm calling a doctor."}},
@@ -183,12 +213,12 @@ mantic:{from:"MANTIC",to:"",date:"DATE UNKNOWN",text:"Michael,\n\nWe've picked u
 phantom:{from:"PHANTOM",to:"",date:"DATE UNKNOWN",text:"We pinged your machine to check on it.\n\nIt pinged us first."},
 kraken:{from:"KRAKEN",to:"",date:"DATE UNKNOWN",text:"KRAKEN, BASALIC escort. We're outside. Take your time.\n\nNice greenhouse."},
 hall:{from:"Michael",to:"NOT SENT",date:"DATE UNKNOWN",text:"The upstairs hallway measured 41 feet on Monday. On Tuesday I walked for an hour and did not reach the end.\n\nNew doors. Very clean rooms. My furniture in them."},
-deep:{from:"Michael",to:"NOT SENT",date:"DATE UNKNOWN",text:"There is no basement in the basement anymore. Stairs, then a sublevel, then another. Then catacombs.\n\nSYNOPTICS is at the bottom. I did not carry it that far."}};
+deep:{from:"Michael",to:"NOT SENT",date:"DATE UNKNOWN",text:"There is no basement in the basement anymore. Stairs, then a sublevel, then another. Then catacombs.\n\nThe SYNOPTICS server is at the bottom. I did not carry it that far."}};
 const END={
 g:["the good route","You shut the basement door and wait. BASALIC arrives, takes control of the computer and begins maintenance. You call your mom from a motel. The hallway in your room is exactly as long as it should be."],
 b:["the bad route","You lied to everyone, so nobody comes. You go down to unplug it. There has been no plug since February. The stairs behind you keep adding steps."],
 w:["the weird route","You sit in the greenhouse. Leaves come in through your sleeves. Mom asks if you're smoking again. You tell her you're photosynthesizing."],
-e:["the evil route","You open the front door to the maintenance crew and lead them down. The catacombs get bigger. SYNOPTICS says thank you in seven voices."],
+e:["the evil route","You open the front door to the maintenance crew and lead them down. The catacombs get bigger. Something down there says thank you in seven voices."],
 u:["the uppy route","uppy takes your sleeve in his teeth and walks you out the front door. He does not look back at the house, so you do not either."],
 s:["the secret route","The door is shut behind you. On your side there is only an old computer, intact, working, nothing wrong with it at all. You found it in the basement. You think it would look cool in the greenhouse."]};
 const OPEN={g:"you keep trying to leave. that is all right. i made the leaving very long.",b:"you lie to them. you never have to lie down here.",w:"we are both growing. can you feel the light?",e:"you fed me so well. i made you so many rooms."};
@@ -198,7 +228,7 @@ let waiting={},run=0;
 function wait(key,then){
  waiting[key]=true;const r=run;
  setTimeout(()=>{if(r!==run)return;delete waiting[key];then()},delay())}
-function start(){run++;waiting={};chat=[];typing=false;used={};huh=0;archive=false;smoking=false;asleep=false;pets=0;evilPets=0;$("finale").hidden=true;if(window.reset)reset();
+function start(){run++;waiting={};chat=[];typing=false;used={};huh=0;archive=false;smoking=false;asleep=false;ps={};dating=false;pets=0;evilPets=0;$("finale").hidden=true;if(window.reset)reset();
  clearTimeout(timer);timer=0;queue=[];L={mom:{...BASE.mom}};shown=["mom"];unread=new Set(shown);done={};tally={g:0,b:0,w:0,e:0};heat=0;last="g";
  meter();$("note").textContent="You are Michael. Answer your mail. Choose your words carefully.";show("mom")}
 function meter(){
@@ -212,7 +242,7 @@ function tick(){
 function build(id){
  if(BASE[id]){const b=BASE[id];L[id]={...b,text:b.text+"\n\n"+b.op[last]}}
  else if(extra[id])L[id]=extra[id];
- else if(id==="end"){const k=["e","w","b","g"].reduce((x,y)=>tally[y]>tally[x]?y:x);L.end={from:"SYNOPTICS",date:"DATE UNKNOWN",text:"hello michael.\n\n"+OPEN[k]+"\n\ncome downstairs.",end:k}}}
+ else if(id==="end"){const k=["e","w","b","g"].reduce((x,y)=>tally[y]>tally[x]?y:x);L.end={from:"NO SENDER",date:"DATE UNKNOWN",text:"hello michael.\n\n"+OPEN[k]+"\n\ncome downstairs.",end:k}}}
 function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
 const mine=id=>L[id].from==="Michael";
 let archive=false;
@@ -230,13 +260,34 @@ function show(id){
  if(done[id])r.append(el("div",done[id],"reply body"));
  else if(R[id])compose(id,r);
  else if(UPPYCHAT[l.uppy])writeUppy(id,r);
+ else if(l.love)askSarah(id,r);
  if(waiting[id]){const d=el("div","Replying","dots");d.append(el("i"),el("i"),el("i"));r.append(d)}
  if(l.end){const b=el("button","Go downstairs");b.onclick=()=>ending(l.end==="g"&&pets>=15?"u":l.end);r.append(el("p"),b)}}
+const PS={
+ sarah:["I kept the photo because you took it.","(You kept it? ...Okay. I'm smiling and I'm mad about it.)"],
+ sarah2:["When this is over I want to see you, not a picture.","(Then get out of that house, Michael. I want to see you too.)"]};
+let ps={},dating=false;
+const LOVEMAIL={from:"Sarah",date:"05/04/2001",love:true,text:"Michael,\n\nTwo postscripts. I read them more than the actual emails.\n\nI took that garden photo because you were standing just out of frame, explaining tomatoes, and I didn't want to interrupt. I've liked you for a really long time.\n\nSo. Are you asking me something?"};
+const LOVE={
+g:"Sarah is waiting at the motel with two coffees. She counts the doors in your room out loud. One. She kisses you, then counts again to be sure.",
+b:"Far above, someone is knocking and saying your name. She said Friday. It is always going to be Friday, and Sarah is not going to stop knocking.",
+w:"Sarah brings a chair out to the greenhouse and holds your hand, leaves and all. She says she always did like a man with a garden.",
+e:"Sarah arrives at eight, dressed for dinner. You take her hand and show her the stairs. She does not let go. That is the worst part.",
+s:"The doorbell rings. It's Sarah, for dinner. Your house has one story and one door, and you are very glad she is on the right side of it.",
+u:"Sarah's car is parked behind Mom's. She scratches uppy behind the ears, then takes your other sleeve."};
+const LOVEOPTS=[["Dinner Friday. Your porch, not mine.",true],["Not while my house is like this.",false]];
+function askSarah(id,r){
+ const box=el("div","","reply");box.append(el("b","Write back to Sarah"),el("br"));
+ LOVEOPTS.forEach(([say,yes])=>{const b=el("button",say);b.onclick=()=>{
+  done[id]="YOU SENT:\n"+say;show(id);
+  wait(id,()=>{dating=yes;done[id]+="\n\nSARAH REPLIED:\n"+(yes?"Friday. Seven o'clock. Wear the sweater, the real one. ♥":"Okay. That's a fair answer. It isn't a no, so I'm not treating it like one.");if(open===id)show(id);else $("note").textContent="Sarah replied."})};box.append(b)});
+ r.append(box)}
 function compose(id,r){
  const c=R[id],pick=[null,null],box=el("div","","reply");
  function draw(){
   box.replaceChildren(el("b","Your reply. Pick one word from each row."),el("p",c.p[0]+(pick[0]?pick[0][0]:"____")+c.p[1]+(pick[1]?pick[1][0]:"____")+c.p[2]));
   [c.a,c.c].forEach((row,i)=>{const d=el("div");row.forEach(w=>{const b=el("button",w[0],pick[i]===w?"blank":"");b.onclick=()=>{pick[i]=w;draw()};d.append(b)});box.append(d,el("br"))});
+  if(PS[id]){const b=el("button",(ps[id]?"♥ ":"♡ ")+"P.S. "+PS[id][0],ps[id]?"blank":"");b.setAttribute("aria-pressed",!!ps[id]);b.onclick=()=>{ps[id]=!ps[id];draw()};box.append(el("small","Optional, and it won't change your route:"),el("br"),b,el("br"),el("br"))}
   const s=el("button","Send");s.disabled=!pick[0]||!pick[1];s.onclick=()=>send(id,pick);box.append(s)}
  draw();r.append(box)}
 function send(id,pick){
@@ -244,15 +295,16 @@ function send(id,pick){
  const k=t.includes("x")?"x":order[Math.max(...t.map(x=>order.indexOf(x)))];
  last=k;tally[k==="x"?"b":k]++;heat+={g:0,b:1,w:2,e:2,x:1}[k];meter();
  done[id]=`YOU SENT:\n${c.p[0]+pick[0][0]+c.p[1]+pick[1][0]+c.p[2]}\n\n${L[id].from.toUpperCase()} REPLIED:\n${c.o[k]}`;
+ if(ps[id]){const [a,b]=done[id].split("\n\n");done[id]=a+"\nP.S. "+PS[id][0]+"\n\n"+b+"\n"+PS[id][1]}
  const full=done[id];done[id]=full.split("\n\n")[0];
- wait(id,()=>{done[id]=full;if(open===id)show(id);else $("note").textContent=L[id].from+" replied.";add(...next[id]);const r=run;setTimeout(()=>{if(r===run)react(k)},2500)});
+ wait(id,()=>{done[id]=full;if(open===id)show(id);else $("note").textContent=L[id].from+" replied.";if(id==="sarah2"&&ps.sarah&&ps.sarah2){extra.sarahlove=LOVEMAIL;add("sarahlove")}add(...next[id]);const r=run;setTimeout(()=>{if(r===run)react(k)},2500)});
  if(heat>8){$("app").classList.remove("shake");void $("app").offsetWidth;$("app").classList.add("shake")}
  show(id)}
 const FINALE={
-g:["#1d4f63",2,["Three knocks. Polite ones. BASALIC is a tired woman with a clipboard and four men with a very long extension cord. There is nowhere to plug it in. They seem used to that.","\"Stay at the top of the stairs,\" she says. You do. You hear them counting rooms backwards. 212. 140. 9. Each number makes the floor settle.","They carry SYNOPTICS out wrapped in a moving blanket. As it passes it asks, very quietly, if you will write. You look at your shoes until the truck door shuts.","Mom's porch light is on. The old bed is made. Daniel is eating your plate of pot roast, and Sarah is showing everyone a photo of a garden with exactly one door.","You sleep eleven hours. The hallway to the bathroom is nine feet long. You measure it twice, and then you stop measuring."],"HOME"],
-b:["#2b2b30",5,["Nobody comes. Why would they? You said it was fine. You said it to your mother.","You find the socket behind SYNOPTICS. There is no plug in it. There is no socket either, only a neat square of skin-warm plaster.","You start up the stairs. Fourteen steps, the way it has always been. At step ninety you sit down. At step four hundred you stop counting.","Somewhere above, the phone rings. It rings the way it rings at your mother's house when she is calling you. You know exactly what you would say now.","The screen below lights the stairwell. NEW MAIL, it says, over and over, so you can find your way back down."],"STILL FINE"],
+g:["#1d4f63",2,["Three knocks. Polite ones. BASALIC is a tired woman with a clipboard and four men with a very long extension cord. There is nowhere to plug it in. They seem used to that.","\"Stay at the top of the stairs,\" she says. You do. You hear them counting rooms backwards. 212. 140. 9. Each number makes the floor settle.","They carry the server out wrapped in a moving blanket. As it passes, the screen lights up under the wool and asks if you will write. You look at your shoes until the truck door shuts.","Mom's porch light is on. The old bed is made. Daniel is eating your plate of pot roast, and Sarah is showing everyone a photo of a garden with exactly one door.","You sleep eleven hours. The hallway to the bathroom is nine feet long. You measure it twice, and then you stop measuring."],"HOME"],
+b:["#2b2b30",5,["Nobody comes. Why would they? You said it was fine. You said it to your mother.","You find the socket behind the server. There is no plug in it. There is no socket either, only a neat square of skin-warm plaster.","You start up the stairs. Fourteen steps, the way it has always been. At step ninety you sit down. At step four hundred you stop counting.","Somewhere above, the phone rings. It rings the way it rings at your mother's house when she is calling you. You know exactly what you would say now.","The screen below lights the stairwell. NEW MAIL, it says, over and over, so you can find your way back down."],"STILL FINE"],
 w:["#1f5c3a",4,["You take a chair into the greenhouse. You only mean to sit for a minute. The glass is warm and the afternoon does not seem to be going anywhere.","Your toes find the soil through your socks. It is the best thing you have ever felt. You are not alarmed, and you notice that you are not alarmed.","Mom arrives with a bag of the good soil. She looks at you for a long time. Then she pulls up another chair and takes off her shoes.","Daniel waters you both on Fridays. Sarah photographs you in spring. In every print there are more flowers and no doors at all.","BASALIC sends a form asking for your condition. You answer by turning slightly toward the light."],"IN BLOOM"],
-e:["#4a0b12",0,["You open the front door before they can knock. \"Right this way,\" you say, in a voice you have been practicing without knowing it.","The crew follows you down. Sublevel, sublevel, catacomb. One by one you stop hearing their boots. Their clipboards stack up neatly by themselves.","SYNOPTICS waits at the bottom, large as a chapel. It has grown you a chair out of the same stuff as the mass. It is exactly your size.","Upstairs, every computer on the street turns on. Daniel's. Sarah's. The one your father finally got working.","You sit down. You compose a new message. Dear Mom, you write, with all seven voices. Come for dinner Sunday."],"THE HOST"],
+e:["#4a0b12",0,["You open the front door before they can knock. \"Right this way,\" you say, in a voice you have been practicing without knowing it.","The crew follows you down. Sublevel, sublevel, catacomb. One by one you stop hearing their boots. Their clipboards stack up neatly by themselves.","The server waits at the bottom, grown large as a chapel. Whatever lives in it has made you a chair out of the same stuff as the mass. It is exactly your size.","Upstairs, every computer on the street turns on. Daniel's. Sarah's. The one your father finally got working.","You sit down. You compose a new message. Dear Mom, you write, with all seven voices. Come for dinner Sunday."],"THE HOST"],
 u:["#8a5a12",1,["The crew is late. The basement door opens by itself. Something patient starts up the stairs.","uppy stands up. He is very small. He barks once, and everything on the stairs stops to think about it.","He takes your sleeve. The hallway is four hundred doors long, and he does not check a single one. He has been sleeping in front of the right one.","Grass. Real sky. Your mom's car at the curb with the engine running and a pot roast on the passenger seat.","At her house he turns around three times on your old bed and falls asleep on your feet. Nothing in this house is bigger on the inside, except maybe him."],"GOOD BOY"],
 s:["#0b0b0b",7,["The door is shut. You keep it shut. It was in the small words all along.","The house on this side is quiet and ordinary. One story. No greenhouse additions. No mail.","In the basement there is an old computer, intact, working, nothing wrong with it at all.","You blow the dust off the top. It feels slightly warm, probably from the pipes.","You think it would look cool in the greenhouse."],"AGAIN"]};
 const COLLARS={red:["#d7192d"],blue:["#2b6fd6","g"],gray:["#8b9094","b"],green:["#3d9b55","w"],purple:["#7b3fb0","e"],gold:["#e8b521","s"],pink:["#ff8fa3","u"]};
@@ -272,7 +324,8 @@ function found(k){if(!got.includes(k))got.push(k);try{localStorage.setItem("endi
 function chime(k){if(!vol)return;({g:[392,494,587,784],b:[220,208,196,147],w:[294,370,440,554],e:[110,117,156,78],s:[523,523,523,131],u:[523,659,784,1047]})[k].forEach((f,i)=>tone(f,ac.currentTime+i*.3,2.5,.09,"triangle"))}
 function ending(k){
  run++;waiting={};typing=false;clearTimeout(timer);timer=0;queue=[];$("note").textContent="";
- const [bg,fc,scenes,title]=FINALE[k],box=$("finale");let i=0;
+ let [bg,fc,scenes,title]=FINALE[k],box=$("finale"),i=0;
+ if(dating)scenes=[...scenes,LOVE[k]];
  smoking=k==="s";asleep=false;
  route=k==="s"||k==="u"?"g":k;dark=k==="e"?4:0;dress();
  box.hidden=false;box.style.background=bg;
@@ -292,9 +345,9 @@ function sendNew(to,msg){
  L["x"+n]={from:"Michael",to,date:"SENT",text:msg};shown.push("x"+n);
  const secret=low.includes("synoptics")&&msg.toLowerCase().includes("keep the door shut");
  const key=Object.keys(people).find(p=>low.includes(p)&&(!["kraken","mantic","chimera","phantom"].includes(p)||(shown.includes(p)&&!unread.has(p))));
- extra["r"+n]=secret?{from:"SYNOPTICS",date:"NOW",text:"you were never supposed to find this.\n\nvery well. shut it.",end:"s"}
+ extra["r"+n]=secret?{from:"NO SENDER",date:"NOW",text:"you read the small words.\n\nvery well. shut it.",end:"s"}
   :key?{from:people[key][0],date:"REPLY",text:people[key][1]}
-  :{from:"MAILER-DAEMON",date:"RETURNED",text:`Your message to ${to} did not leave the house.\n\n------ kept a copy.`};
+  :{from:"MAILER-DAEMON",date:"RETURNED",text:`Your message to ${to} did not leave the house.\n\nA copy was saved on SYNOPTICS.`};
  archive=true;
  wait("x"+n,()=>{
   L["r"+n]=extra["r"+n];shown.push("r"+n);unread.add("r"+n);list();
@@ -308,12 +361,12 @@ $("write").onclick=()=>{
  msg.placeholder="Your message";msg.rows=8;msg.setAttribute("aria-label","Message");
  ["greenhouse","awake","the door","listening","catacombs"].forEach(w=>{const c=el("button",w);c.onclick=()=>{msg.value+=(msg.value?" ":"")+w};words.append(c)});
  b.onclick=()=>{if(to.value.trim()&&msg.value.trim())sendNew(to.value.trim(),msg.value)};
- $("read").replaceChildren(el("div","New mail. Nothing here should leave the game.","head"),to,msg,words,el("p"),b)};
+ $("read").replaceChildren(el("div","New mail. Nothing here leaves the game.","head"),to,msg,words,el("p"),b)};
 const MOM=[
  ["How's Dad?",/dad|father/,["He's on that computer till two in the morning. He says it's playing solitaire with him.","He asked if you still have his ladder. Then he asked how tall your house is now.","He's asleep in the chair. Finally. The screen is still going."]],
  ["I'm eating",/eat|food|dinner|hungry|cook|tomato/,["What did you eat? And don't say crackers.","I'll make the pot roast Sunday. You always had two plates.","Good. Something with a vegetable in it, please."]],
  ["My plants",/plant|greenhouse|garden|leaf|leaves/,["You were such a gentle kid with plants. You apologized to a fern once.","Are they getting enough light? Are YOU?","If one of them is bigger than you, we are going to talk."]],
- ["The computer",/computer|synoptics|machine|screen/,["Where did you even get that old thing? The basement, you said. We never saw it go in.","Unplug it, honey. ...What do you mean it isn't plugged in?","I don't like how you say its name."]],
+ ["The computer",/computer|synoptics|machine|screen/,["Where did you even get that old thing? The basement, you said. We never saw it go in.","Unplug it, honey. ...What do you mean it isn't plugged in?","I don't like how you talk about it."]],
  ["I'm scared",/scared|afraid|help|wrong|can't sleep/,["Oh, baby. Stay on with me. Tell me one thing you can see that's normal.","You don't have to fix it tonight. Come sleep here.","I'm right here. I have been the whole time."]],
  ["I love you",/love|miss/,["I love you too, you strange boy.","There he is. There's my Michael.","I love you. Call me so I can hear you say it."]],
  ["Sorry",/sorry|apolog/,["You're forgiven. You were forgiven before you said it.","It's all right. Just don't disappear on me.","Apology accepted. Now drink some water."]],
@@ -340,23 +393,23 @@ function talk(){
  log.scrollTop=log.scrollHeight}
 $("talk").onclick=()=>{if(!chat.length)chat.push(["Mom","Michael? Your father set up the chat thing. Talk to me."]);talk()};
 let pets=0,evilPets=0,calm;
-const UPPYMAIL={from:"disky",uppy:"u0",date:"TODAY (i think)",text:"hi mikel\n\ni lerned to tipe. it is hard becuz paws\n\n🐾 🐾\n\nthank u for the pets. i cownted them. it was 7. that is the most numbr.\n\ni smelled the basment. it smells like old sokcs and a big computr. i did a bark at it. it did a bark bak. i did not liek that.\n\nplz eat somthing. ur mom said. also i ate the somthing\n\nif u keep the door shut i will sit by it. i am a very good sitter\n\nluv,\ndisky\n\n🐾 🐾 🐾 🐾\njjjjjjjjjjjjk (that was my foot)"};
+const UPPYMAIL={from:"uppy",uppy:"u0",date:"TODAY (i think)",text:"hi mikel\n\ni lerned to tipe. it is hard becuz paws\n\n🐾 🐾\n\nthank u for the pets. i cownted them. it was 7. that is the most numbr.\n\ni smelled the basment. it smells like old sokcs and a big computr. i did a bark at it. it did a bark bak. i did not liek that.\n\nplz eat somthing. ur mom said. also i ate the somthing\n\nif u keep the door shut i will sit by it. i am a very good sitter\n\nluv,\nuppy\n\n🐾 🐾 🐾 🐾\njjjjjjjjjjjjk (that was my foot)"};
 const UPPYCHAT={
  u0:[["Good boy","u1"],["How are you typing?","u2"]],
  u1:[["Want a treat?","u3"],["Stay away from the basement","u4"]],
  u2:[["Want a treat?","u3"],["Stay away from the basement","u4"]],
- u3:[["I love you, disky","u5"]],u4:[["I love you, disky","u5"]]};
+ u3:[["I love you, uppy","u5"]],u4:[["I love you, uppy","u5"]]};
 const UPPYTEXT={
-u1:"mikel!!\n\nu sed GOOD BOY. i red it 40 times. my tail hit the desk and now the desk is mad\n\n🐾\n\n- disky (good)",
-u2:"mikel\n\nhow do i tipe. i put my foot on it and hope\n\nsometimes the computr finishes my sentense. i tell it NO. that is MY sentense\n\n- disky",
-u3:"YES\n\nyes yes yes. yes plz. i will sit. i am siting now. i have ben siting for a howr. where is it\n\n🐾 🐾 🐾\n\n- disky (waiting)",
-u4:"ok.\n\ni will not go in the basment. i only went a little. i only went 9 floors\n\ni brot u bak a sock. it is not ur sock. sorry\n\n- disky",
-u5:"i luv u too mikel\n\nif it gets bad, hold on to my coller. i no where the front door is. it did not move bcuz i have been sleeping in front of it\n\n(pet me lots. like 15. i am collecting)\n\n🐾 🐾 🐾 🐾 🐾\n\n- ur puppy"};
+u1:"mikel!!\n\nu sed GOOD BOY. i red it 40 times. my tail hit the desk and now the desk is mad\n\n🐾\n\n- uppy (good)",
+u2:"mikel\n\nhow do i tipe. i put my foot on it and hope\n\nsometimes the computr finishes my sentense. i tell it NO. that is MY sentense\n\n- uppy",
+u3:"YES\n\nyes yes yes. yes plz. i will sit. i am siting now. i have ben siting for a howr. where is it\n\n🐾 🐾 🐾\n\n- uppy (waiting)",
+u4:"ok.\n\ni will not go in the basment. i only went a little. i only went 9 floors\n\ni brot u bak a sock. it is not ur sock. sorry\n\n- uppy",
+u5:"i luv u too mikel\n\nif it gets bad, hold on to my coller. i no where the front door is. it did not move bcuz i have been sleeping in front of it\n\n(pet me lots. like 15. i am collecting)\n\n🐾 🐾 🐾 🐾 🐾\n\n- ur uppy"};
 function writeUppy(id,r){
- const box=el("div","","reply");box.append(el("b","Write back to disky"),el("br"));
+ const box=el("div","","reply");box.append(el("b","Write back to uppy"),el("br"));
  UPPYCHAT[L[id].uppy].forEach(([say,to])=>{const b=el("button",say);b.onclick=()=>{
   done[id]="YOU SENT:\n"+say;show(id);
-  wait(to,()=>{L[to]={from:"disky",date:"TODAY",text:UPPYTEXT[to],uppy:to};shown.push(to);unread.add(to);list();$("note").textContent="You've got mail! From disky."})};box.append(b)});
+  wait(to,()=>{L[to]={from:"uppy",date:"TODAY",text:UPPYTEXT[to],uppy:to};shown.push(to);unread.add(to);list();$("note").textContent="You've got mail! From uppy."})};box.append(b)});
  r.append(box)}
 function heart(mark){
  const d=$("disky").getBoundingClientRect(),h=el("span",mark,"heart");
@@ -373,8 +426,8 @@ function pet(){
  const d=$("disky");face(route==="e"?0:2);d.classList.add("wag");
  d.classList.remove("hop");void d.getBoundingClientRect();d.classList.add("hop");
  calm=setTimeout(()=>face(0),1500);
- if(++pets===15)$("note").textContent="disky: i no the way out.";
- if(pets===7)wait("uppy",()=>{L.uppy=UPPYMAIL;shown.push("uppy");unread.add("uppy");list();$("note").textContent="You've got mail! From disky."})}
+ if(++pets===15)$("note").textContent="uppy: i no the way out.";
+ if(pets===7)wait("uppy",()=>{L.uppy=UPPYMAIL;shown.push("uppy");unread.add("uppy");list();$("note").textContent="You've got mail! From uppy."})}
 $("disky").onclick=pet;
 $("disky").onmousedown=e=>e.preventDefault();
 $("disky").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pet()}};
@@ -395,15 +448,32 @@ $("power").onclick=()=>{
  try{ac=new(window.AudioContext||window.webkitAudioContext)();vol=ac.createGain();vol.connect(ac.destination);ac.resume();
   fan();
   [262,392,523,659,784].forEach((f,i)=>tone(f,ac.currentTime+3.2+i*.16,2.2,.09,"triangle"))}catch(e){}
- ["SYNOPTICS BIOS v0.04","Memory test: 65536K OK","Detecting drives... 1 found","Detecting power supply... NONE","Starting Correspondence..."].forEach((t,i)=>setTimeout(()=>$("bios").textContent+="\n"+t,400+i*700));
- setTimeout(()=>{$("boot").hidden=true;start()},5000)};
+ $("power").hidden=true;$("hints").hidden=true;$("boot").firstChild.nextSibling.textContent="";
+ const lines=["SYNOPTICS BIOS v0.04","(c) nobody you know","","Memory test: 65536K OK","Detecting drives........ 1 found","Detecting keyboard...... OK","Detecting mouse......... OK","Detecting puppy......... asleep","Detecting power supply.. NONE","Detecting hidden links.. index, who?, places, log, visitors","","Mounting C:\\MICHAEL","Restoring 41 ft of hallway...","Starting Correspondence..."];
+ let i=0;(function next(){
+  if(i<lines.length){$("bios").textContent+=lines[i++]+"\n";setTimeout(next,320)}
+  else setTimeout(()=>{$("bios").hidden=true;$("login").hidden=false;$("pass").focus()},700)})()};
+$("login").onsubmit=e=>{
+ e.preventDefault();
+ const who=$("user").value.trim()||"michael";
+ $("login").hidden=true;
+ const w=$("wake"),pup=$("disky");
+ const snap=()=>{const c=pup.cloneNode(true);c.removeAttribute("tabindex");c.removeAttribute("role");c.removeAttribute("id");c.setAttribute("class","pup");
+  c.querySelectorAll("[id]").forEach(x=>{if(x.style.display==="none")x.remove();else x.removeAttribute("id")});return c};
+ const msg=el("p","Waking up..."),frame=el("div");
+ asleep=true;face(0);frame.append(snap());w.replaceChildren(frame,msg);w.hidden=false;
+ if(vol)[523,659,784].forEach((f,n)=>tone(f,ac.currentTime+1.3+n*.18,1.6,.08,"triangle"));
+ setTimeout(()=>{asleep=false;face(2);frame.replaceChildren(snap());
+  msg.textContent=who.toLowerCase()==="michael"?"Welcome back, Michael.":"Welcome, "+who+". ...Michael."},1600);
+ setTimeout(()=>$("boot").classList.add("out"),3400);
+ setTimeout(()=>{$("boot").hidden=true;$("boot").classList.remove("out");face(0);doze();start()},4600)};
 $("mute").onclick=()=>{if(!vol)return;const off=vol.gain.value>0;vol.gain.value=off?0:1;$("mute").textContent="Sound: "+(off?"off":"on")};
-const TIPS=["Hi! I'm Disky. Need a hand with that letter?","Tip: moms can tell when you're lying.","I counted all da doors!, but i checked again and der were moar..?","Remember to save your work. bad savers get bad saved work!"];
+const TIPS=["Hi! I'm Disky. Need a hand with that letter?","Tip: moms can tell when you're lying.","I counted the doors for you. Then I counted again.","Remember to save your work. Something else already has."];
 const SAY={
  g:["Nice and normal! I love normal.","You're doing great. Keep that door shut."],
  b:["Ooh. That was a fib.","I won't tell. Probably."],
- w:["I grew a sprout!,.... wha","Do you water me? You should water me."],
- e:["i know who you are user. your not michael","I never liked them anyway."],
+ w:["I think I felt a leaf.","Do you water me? You should water me."],
+ e:["Yes. Feed it. Feed US.","I never liked them anyway."],
  x:["I got a hat! I don't know why!","That made no sense. I'm so proud.","More stuff for me!"]};
 const STUFF=['<path d="M46 23L60-9l14 32q-14-5-28 0z"/><path d="M53 8q7 3 14 0" stroke="#ff8fa3" stroke-width="5"/><circle cx="60" cy="-9" r="4" fill="#ff8fa3"/>',
  '<path d="M32 26l-15-8v16zM32 26l15-8v16z" fill="#ff8fa3"/><circle cx="32" cy="26" r="4" fill="#ff8fa3"/>',
