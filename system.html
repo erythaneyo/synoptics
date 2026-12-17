@@ -8,16 +8,34 @@
 <link rel="stylesheet" href="./styles.css?v=8">
 <script src="./house.js?v=8" defer></script>
 <style>
+  :root { --clot:#100203; --raw:#8e1b22; --wet:#d4474a; --bone:#e9d3c4; }
+  html { background: var(--clot); }
+  body { background: var(--clot) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.012 .05' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .04 0 0 0 0 .06 0 0 0 1.4 -.45'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E") !important; color: var(--bone); font-size: 14px; }
+  body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:900; box-shadow: inset 0 0 120px 40px #000; animation: breathe 7s ease-in-out infinite; }
+  @keyframes breathe { 50% { box-shadow: inset 0 0 180px 75px #100002; } }
+  .site-container, header, .content-box { background: transparent !important; border: 0 !important; }
+  header h1 { color: var(--bone) !important; font-size: clamp(30px, 8vw, 60px); text-shadow: 0 2px 0 var(--raw), 0 5px 9px var(--wet), 0 14px 22px #000; animation: beat 4s infinite; }
+  @keyframes beat { 8%, 22% { transform: scale(1.025); } 15%, 35% { transform: scale(1); } }
+  .content-box h2 { font-family:"Bentham",serif; color: var(--bone); border: 0; font-size: 22px; }
+  .pixel-box { background: radial-gradient(ellipse at 30% 0, #66141a, #24060a 75%) !important; border: 1px solid #6d1b21; border-radius: 34px 12px 42px 16px / 16px 38px 14px 44px; box-shadow: inset 0 -14px 24px #000a, 0 8px 18px #000a; padding: 22px; }
   .tree { text-align: left; }
-  .tree .directory-box { text-align: left; border-style: solid; border-width: 0 0 0 3px; }
-  .tree .directory-box p, .tree .directory-content p { text-align: left; margin-left: 0; }
-  .directory-box.open { border-left-color: #e0aaa0 !important; }
-  .directory-form input { background: #2b1012; border: 1px solid #995052; color: #f0c1b4; max-width: 100%; }
-  .directory-form .retro-button { margin: 10px 0; }
+  .tree .directory-box p { text-align: left; margin-left: 0; }
+  .directory-box h3 { font-family:"Bentham",serif; color: var(--bone) !important; font-size: 24px; }
+  /* the wound: a stitched seam that parts when opened */
+  .directory-box::before { content:""; display:block; height:26px; margin-bottom:14px; border-radius:50%; background: repeating-linear-gradient(90deg, transparent 0 22px, var(--bone) 22px 24px, transparent 24px 30px) center / 100% 18px no-repeat, linear-gradient(var(--wet), var(--wet)) center / 92% 3px no-repeat; transition: height .9s, background-size .9s; }
+  .directory-box.open::before { height: 44px; background-color: #000; box-shadow: inset 0 0 12px var(--wet), 0 0 0 3px var(--raw); background-size: 100% 0, 92% 0; }
+  .directory-box.wrong { animation: flinch .4s; }
+  @keyframes flinch { 25% { transform: translateX(-7px) rotate(-1deg); } 60% { transform: translateX(5px); } }
+  .directory-form input { background: var(--clot); border: 1px solid var(--raw); border-radius: 14px 6px 16px 8px; color: var(--bone); max-width: 100%; padding: 4px 10px; }
+  .retro-button { margin: 10px 0 !important; background: var(--raw); border-color: var(--wet); border-radius: 18px 7px 20px 9px; }
+  .retro-button:active { transform: scale(.94); }
+  hr { height: 16px; border: 0; opacity: 1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none' fill='none' stroke='%23d4474a'%3E%3Cpath stroke-width='2' d='M0 8C40 1 70 15 120 8S200 3 250 10 340 4 400 8M80 10q20 2 30 6M290 8q18 2 24 7'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+  a, a:visited { color: #ff8d86; }
   .house-word { color: #7d9be8; }
-  .margin-note { color: #633236; font-style: italic; transition: color 1.5s; }
-  .margin-note:hover, .margin-note:focus { color: #e0aaa0; }
-  @media (prefers-reduced-motion: reduce) { .margin-note { transition: none; } }
+  .margin-note { color: #6d2a2f; font-style: italic; transition: color 1.5s; }
+  .margin-note:hover, .margin-note:focus { color: var(--bone); }
+  :focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, body::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
@@ -153,6 +171,10 @@
       if (input.value.trim().toLowerCase() !== passwords[name]) {
         message.textContent = "INCORRECT PASSWORD.";
         input.value = "";
+        const box = form.parentElement;
+        box.classList.remove("wrong");
+        void box.offsetWidth; // restart the flinch
+        box.classList.add("wrong");
         return;
       }
 
