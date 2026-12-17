@@ -2,203 +2,102 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SYNOPTICS // System Directory</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>michael's files</title>
 <link rel="stylesheet" href="./styles.css?v=8">
 <script src="./house.js?v=8" defer></script>
 <style>
-  :root { --clot:#100203; --raw:#8e1b22; --wet:#d4474a; --bone:#e9d3c4; }
-  html { background: var(--clot); }
-  body { background: var(--clot) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.012 .05' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .04 0 0 0 0 .06 0 0 0 1.4 -.45'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E") !important; color: var(--bone); font-size: 14px; }
-  body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:900; box-shadow: inset 0 0 120px 40px #000; animation: breathe 7s ease-in-out infinite; }
-  @keyframes breathe { 50% { box-shadow: inset 0 0 180px 75px #100002; } }
-  .site-container, header, .content-box { background: transparent !important; border: 0 !important; }
-  header h1 { color: var(--bone) !important; font-size: clamp(30px, 8vw, 60px); text-shadow: 0 2px 0 var(--raw), 0 5px 9px var(--wet), 0 14px 22px #000; animation: beat 4s infinite; }
-  @keyframes beat { 8%, 22% { transform: scale(1.025); } 15%, 35% { transform: scale(1); } }
-  .content-box h2 { font-family:"Bentham",serif; color: var(--bone); border: 0; font-size: 22px; }
-  .pixel-box { background: radial-gradient(ellipse at 30% 0, #66141a, #24060a 75%) !important; border: 1px solid #6d1b21; border-radius: 34px 12px 42px 16px / 16px 38px 14px 44px; box-shadow: inset 0 -14px 24px #000a, 0 8px 18px #000a; padding: 22px; }
-  .tree { text-align: left; }
-  .tree .directory-box p { text-align: left; margin-left: 0; }
-  .directory-box h3 { font-family:"Bentham",serif; color: var(--bone) !important; font-size: 24px; }
-  /* the wound: a stitched seam that parts when opened */
-  .directory-box::before { content:""; display:block; height:26px; margin-bottom:14px; border-radius:50%; background: repeating-linear-gradient(90deg, transparent 0 22px, var(--bone) 22px 24px, transparent 24px 30px) center / 100% 18px no-repeat, linear-gradient(var(--wet), var(--wet)) center / 92% 3px no-repeat; transition: height .9s, background-size .9s; }
-  .directory-box.open::before { height: 44px; background-color: #000; box-shadow: inset 0 0 12px var(--wet), 0 0 0 3px var(--raw); background-size: 100% 0, 92% 0; }
-  .directory-box.wrong { animation: flinch .4s; }
-  @keyframes flinch { 25% { transform: translateX(-7px) rotate(-1deg); } 60% { transform: translateX(5px); } }
-  .directory-form input { background: var(--clot); border: 1px solid var(--raw); border-radius: 14px 6px 16px 8px; color: var(--bone); max-width: 100%; padding: 4px 10px; }
-  .retro-button { margin: 10px 0 !important; background: var(--raw); border-color: var(--wet); border-radius: 18px 7px 20px 9px; }
-  .retro-button:active { transform: scale(.94); }
-  hr { height: 16px; border: 0; opacity: 1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none' fill='none' stroke='%23d4474a'%3E%3Cpath stroke-width='2' d='M0 8C40 1 70 15 120 8S200 3 250 10 340 4 400 8M80 10q20 2 30 6M290 8q18 2 24 7'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
-  a, a:visited { color: #ff8d86; }
-  .house-word { color: #7d9be8; }
-  .margin-note { color: #6d2a2f; font-style: italic; transition: color 1.5s; }
-  .margin-note:hover, .margin-note:focus { color: var(--bone); }
-  :focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce) { *, *::before, body::after { animation: none !important; transition: none !important; } }
+body{background:#000 !important;color:#ddd;padding:0;font:16px/1.6 "Courier New",monospace}
+body::after{display:none}
+#cover{position:fixed;inset:0;z-index:50;overflow:auto;padding:24px;background:#d8d4c8;color:#222;font:17px/1.6 "Times New Roman",serif}
+#cover h1{font-size:28px;color:#222}
+#cover a{color:#00c}
+#dot{display:inline-block;width:24px;height:24px;margin-left:3px;padding:0;vertical-align:middle;cursor:pointer;background:#cfcabd;border:2px outset #eee;border-radius:4px;font:bold 22px/8px serif;color:#222}
+#dot:hover{background:#e6e2d6}
+#dot:active{border-style:inset}
+#burn{position:fixed;inset:0;z-index:60;width:100%;height:100%}
+#riddle input{background:transparent;border:0;border-bottom:1px solid #222;color:#222;font:inherit;max-width:100%}
+#under{max-width:420px;margin:0 auto;padding:12vh 20px}
+#under h2{font:400 15px "Courier New",monospace;color:#777}
+.door{border:1px solid #333;border-bottom:0;padding:28px 20px 16px;margin:0 0 22px;transition:box-shadow .8s,border-color .8s}
+.door:focus-within{border-color:#aaa}
+.door.open{border-color:#fff;box-shadow:0 0 40px #fff5,inset 0 0 30px #fff2}
+.door label{display:block;color:#eee}
+.door input{display:block;width:100%;margin-top:8px;background:#000;color:#fff;border:0;border-bottom:1px solid #555;font:inherit}
+.out{min-height:26px;margin-top:8px;color:#888}
+#under a{color:#fff}
+@media(prefers-reduced-motion:reduce){#cover,#burn{display:none}.door{transition:none}}
 </style>
 </head>
 <body>
-
-<div class="site-container">
-  <header>
-    <h1>SYSTEM DIRECTORY</h1>
-    <p>INTERNAL FILE INDEX // UNLISTED</p>
-  </header>
-
-  <main class="content-box">
-    <section class="pixel-box">
-      <p>Environment: SYNOPTICS 1.04</p>
-      <p>Registered user: MICHAEL</p>
-      <p>Connection: ESTABLISHED</p>
-      <p>Your visits to this index: <span id="visits">1</span></p>
-    </section>
-
-    <section class="tree">
-      <h2>Available directories</h2>
-
-      <div class="pixel-box directory-box">
-        <h3>/archive/</h3>
-        <p class="small-text">Photographs and recovered files.</p>
-        <p class="small-text">Hint: the maintenance log holds twenty-five of these. Name one.</p>
-        <form class="directory-form" data-directory="archive">
-          <label for="archivePassword">Password</label>
-          <input type="password" id="archivePassword" autocomplete="off" required>
-          <button class="retro-button" type="submit">Open directory</button>
-          <p class="small-text directory-message" aria-live="polite">Awaiting authorization.</p>
-        </form>
-        <div class="directory-content" id="archiveContent" hidden>
-          <hr>
-          <p>photo_01.jpg</p>
-          <p>photo_02.jpg</p>
-          <p>photo_03.jpg // MODIFIED, DATE UNKNOWN</p>
-          <p class="offline">photo_04.jpg // FILE UNAVAILABLE</p>
-          <p class="margin-note" tabindex="0">photo_04 is not missing. It is the one being taken now.</p>
-          <p><a href="maintenance.html">Open the maintenance record</a></p>
-        </div>
-      </div>
-
-      <div class="pixel-box directory-box">
-        <h3>/memory/</h3>
-        <p class="small-text">User records and saved information.</p>
-        <p class="small-text">Hint: Places hides two words. Only one of them asks something of you.</p>
-        <form class="directory-form" data-directory="memory">
-          <label for="memoryPassword">Password</label>
-          <input type="password" id="memoryPassword" autocomplete="off" required>
-          <button class="retro-button" type="submit">Open directory</button>
-          <p class="small-text directory-message" aria-live="polite">Awaiting authorization.</p>
-        </form>
-        <div class="directory-content" id="memoryContent" hidden>
-          <hr>
-          <p>USER: MICHAEL</p>
-          <p>STATUS: REGISTERED</p>
-          <p>LAST ACTIVITY: 04/17/2001</p>
-          <hr>
-          <p>SECONDARY USER: UNKNOWN</p>
-          <p>STATUS: UNREGISTERED</p>
-          <p>LAST ACTIVITY: <span id="now">CURRENT SESSION</span></p>
-          <p class="offline">MEMORY RECORD CONFLICT. There is no secondary user on this computer.</p>
-          <p><a href="correspondence.html">Read Michael’s correspondence</a></p>
-        </div>
-      </div>
-
-      <div class="pixel-box directory-box">
-        <h3>/<span class="house-word">house</span>/</h3>
-        <p class="small-text">Local directory. Original permissions unknown.</p>
-        <p class="small-text">Hint: a room made of glass, where things are kept alive.</p>
-        <form class="directory-form" data-directory="house">
-          <label for="housePassword">Password</label>
-          <input type="password" id="housePassword" autocomplete="off" required>
-          <button class="retro-button" type="submit">Open directory</button>
-          <p class="small-text directory-message" aria-live="polite">Awaiting authorization.</p>
-        </form>
-        <p>ROOMS DETECTED: <span id="rooms">05</span></p>
-        <p>OCCUPANTS: 02</p>
-        <p class="offline" id="roomNote" hidden>The previous count was lower. No construction is on record.</p>
-      </div>
-    </section>
-
-    <section class="pixel-box">
-      <p>Your activity has been recorded.</p>
-    </section>
-
-    <p><a href="links.html">Return to Places</a></p>
-  </main>
-
-  <footer class="text-center">
-    <p>SYNOPTICS // INTERNAL SYSTEM</p>
-    <p class="small-text">THIS PAGE IS NOT LISTED IN THE MAIN INDEX.</p>
-  </footer>
+<div id="cover">
+  <h1>michael's files</h1>
+  <hr>
+  <p>this page is under construction.</p>
+  <p>nothing to see here yet<button id="dot" type="button" aria-label=".">.</button></p>
+  <form id="riddle" hidden><p>chimera and phantom were sent to watch this server. who sent them?</p><input autocomplete="off" aria-label="answer" required></form>
+  <p><a href="links.html">back to places</a></p>
+  <p><small>last updated 04/17/2001</small></p>
 </div>
-
-<div id="houseSequence" aria-hidden="true">
-  <div id="blackoutCurtain">
-    <svg id="spiralSVG" viewBox="0 0 1000 1000" preserveAspectRatio="none">
-      <path id="spiralPath" pathLength="1" d="M500 500V450H550V550H450V400H600V600H400V350H650V650H350V300H700V700H300V250H750V750H250V200H800V800H200V150H850V850H150V100H900V900H100V50H950V950H50V0H1000"/>
-    </svg>
-  </div>
-  <div id="houseTerminal"><pre id="asciiDoor"></pre></div>
-</div>
-
+<main id="under" hidden></main>
+<div id="houseSequence" aria-hidden="true"><div id="blackoutCurtain"><svg id="spiralSVG" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path id="spiralPath" pathLength="1" d="M500 500V450H550V550H450V400H600V600H400V350H650V650H350V300H700V700H300V250H750V750H250V200H800V800H200V150H850V850H150V100H900V900H100V50H950V950H50V0H1000"/></svg></div><div id="houseTerminal"><pre id="asciiDoor"></pre></div></div>
 <script>
-(function () {
-  // Change passwords here (lowercase)
-  const passwords = { archive: "observation", memory: "remember", house: "greenhouse" };
-
-  // The house grows by one room per visit
-  let visits = 1;
-  try {
-    visits = (Number(localStorage.getItem("syn_visits")) || 0) + 1;
-    localStorage.setItem("syn_visits", visits);
-  } catch (e) {}
-  document.getElementById("visits").textContent = visits;
-  document.getElementById("rooms").textContent = String(4 + visits).padStart(2, "0");
-  document.getElementById("roomNote").hidden = visits < 2;
-
-  const title = document.title;
-  document.addEventListener("visibilitychange", () => {
-    document.title = document.hidden ? "you left the door open" : title;
+(function(){
+const bytes=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+async function unlock(blob,pw){
+  const [salt,iv,ct]=blob.split('.').map(bytes);
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct));
+}
+const clean=v=>v.trim().toLowerCase().replace(/\s+/g,' ');
+const sealed="8/W4dKDzLHzmqSr5XK62EA==.xHG/O8v3oQ2XH6Gt.cG+Nn6xKqwZDeq4E8dn2dL+uBjFPOlC4xkF5oKJ615vvLBnssEovxlQriT+zOqe0YWQsTlhDvZR/s+Hqo5rYav8SNd3D9idfb81hGDtvASkbBqb+sAc3y6HTpfgReRwqj5WZ12FV3lzCBJlgVQ+eiP9BhGaeJFhLOw49/Wzs9SAyyUp8P4CYssnzfGwWYN2TTShy6HC+z2kskmf+CtsseLQtHq1Qmn9AR+/lFtq2K51WXXs1osu2Oigeh1ecACHDRh0eJHBAtsWXxwX77N5EE5hhFnDJtqGxydybSv3D6GaU3WcD1LqZNXlOit66GnPLM0Gx7wSvin6gKHuhkiqrQXdaO0s/uW48E4NuRCg0yT0z23Q1YXYZpHXorfMi2vHucQQCuEs4Yc6A14Oe1t8DcDVMeqqlAXtMhT1ucOoEp1Ooi59hNW+ufDW6Ihloxr1LpvmVe2Vha9kqsu+wu2Df/hm3btAWkW6lwwfZCUrDcoUMmRlujq5N7aDvFqkPMA/zeU/rmmKyBaIg48bXwNPJ5NQ56Fy0x7ncE8J+QHuZLngLJ4fOABwDm3oDfeEFS+NLftMGoG+wdz62l7H9cjVTgC9k08eR7PCuWFdpSPOvzgbRAkFvO0MTHR3bSsf+Jq/nVowLcuHofdMQ7VjVf2lmbN63/hnmoTMe3xGAn/FpqrP4KXVimDopeCqZ70a5hYiEsgR6m2D2HMT6jN2yZm5CGUw/0jxkovu59FsPt7jbxu1dWyd+DHqjBv6kD/wUUom4ITOff+9+N5tVmnJSvX5DqRaMr4CsZD6xQ4r9BaC75PjD1pEUhKEG0Tq2a/g5ou9fAqqWHBb6+1twyOjp7fH1TfwP7cCA2aLG55Z+Hv6/k1o4P0/VP4wpz+rWJsaEDSlmGDaGAjycTFqqv9YjsvAIFA6Hu3ZpZjYKB4PESlosjeJQVSgJgDSjAinZnWSR1lY0TINd4HEW0UKXpjgqIGx8CaECK+Q8S0cvQ5MjHp05ekVxRYeEy2CUxssgQ52asNX02YWpIX9CM9QYZh5YIAQfoG12K4vNIr/e9LXHG9aOMPSsDPLLfm8Q5gcKmuX9dIX5UU6Kjp7BeAtN6OO9KERVOTZkuCEj2SWS0SeKRZHUf8eLu/bNN93n5rxZ/Qb0ufkkq6U81Br8+g1OxMx3n38zwe+srswt2j80jy0TOI3OzvFQoR17nyKGTTectO/eIMegLEAHbe3m/TWfMgz33Thn5YB4euCi0p0+92XQcuTwa4jrbFFEbYbBmsqhVi+En2aErusc6LQrprEp7fBGvIpXXkviL004ZQmmQyCpk+ImJ5MWOA==";
+const cover=document.getElementById('cover'), riddle=document.getElementById('riddle'), under=document.getElementById('under');
+document.getElementById('dot').onclick=()=>{riddle.hidden=false;riddle.querySelector('input').focus();};
+riddle.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const input=riddle.querySelector('input');
+  try{ under.innerHTML=await unlock(sealed,clean(input.value)); }
+  catch(err){ input.value=''; return; }
+  cover.inert=true;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ cover.hidden=true; under.hidden=false; return; }
+  burn();
+});
+// cover turns to binary, then burns from the bottom up
+function burn(){
+  const cv=document.createElement('canvas'), g=cv.getContext('2d'), w=cv.width=innerWidth, h=cv.height=innerHeight, n=16;
+  cv.id='burn'; document.body.appendChild(cv);
+  const cells=[];
+  for(let y=0;y<h;y+=n) for(let x=0;x<w;x+=n) cells.push({x,y,show:Math.random()*900,fire:1700+(1-y/h)*1800+Math.random()*500,bit:Math.random()<.5?'0':'1'});
+  let start, swapped=false;
+  requestAnimationFrame(function frame(now){
+    start??=now; const t=now-start;
+    if(!swapped && t>1100){ swapped=true; cover.hidden=true; under.hidden=false; }
+    g.clearRect(0,0,w,h); g.font='14px monospace'; g.textBaseline='top';
+    for(const c of cells){
+      const age=t-c.fire;
+      if(t<c.show || age>700) continue;
+      if(Math.random()<.02) c.bit=c.bit==='0'?'1':'0';
+      g.globalAlpha=age<0?1:1-age/700;
+      g.fillStyle='#000'; g.fillRect(c.x,c.y,n,n);
+      g.fillStyle=age<0?'#9a9a8c':age<150?'#fff3b0':age<400?'#ff7a1a':'#8a1c08';
+      g.fillText(c.bit,c.x+3,c.y-(age>0?age/25:0));
+    }
+    if(t<4800) requestAnimationFrame(frame); else cv.remove();
   });
-
-  document.querySelectorAll(".directory-form").forEach(form => {
-    form.addEventListener("submit", async event => {
-      event.preventDefault();
-      const name = form.dataset.directory;
-      const input = form.querySelector("input");
-      const button = form.querySelector("button");
-      const message = form.querySelector(".directory-message");
-
-      if (input.value.trim().toLowerCase() !== passwords[name]) {
-        message.textContent = "INCORRECT PASSWORD.";
-        input.value = "";
-        const box = form.parentElement;
-        box.classList.remove("wrong");
-        void box.offsetWidth; // restart the flinch
-        box.classList.add("wrong");
-        return;
-      }
-
-      input.disabled = button.disabled = true;
-      message.textContent = "ACCESS GRANTED.";
-      form.parentElement.classList.add("open");
-
-      if (name === "house") {
-        try {
-          await window.startHouseSequence();
-        } catch (error) {
-          console.error(error);
-          message.textContent = "TRANSITION FAILED. Try again.";
-          input.disabled = button.disabled = false;
-        }
-        return;
-      }
-
-      if (name === "memory") {
-        document.getElementById("now").textContent = new Date().toLocaleTimeString();
-      }
-      document.getElementById(name + "Content").hidden = false;
-    });
-  });
+}
+under.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const door=e.target, input=door.querySelector('input'), out=door.querySelector('.out');
+  let inside;
+  try{ inside=await unlock(door.dataset.lock,clean(input.value)); }
+  catch(err){ input.value=''; out.textContent='no.'; return; }
+  door.classList.add('open'); input.disabled=true;
+  if(door.dataset.kind==='house'){
+    try{ await window.startHouseSequence(); }
+    catch(err){ out.textContent='it did not open. try again.'; input.disabled=false; }
+  } else out.innerHTML=inside;
+});
 })();
 </script>
 </body>
